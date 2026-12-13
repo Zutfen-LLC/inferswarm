@@ -1,7 +1,7 @@
 # Issue #354 — Qwen4-35B-A3B Q4_K_M two-node CPU network sensitivity
 
 Status: completed bounded experiment (120-minute budget), upstream-backend
-label applies (see Runtime). Evidence in `docs/implementation/issue354-evidence/`.
+label applies (see Runtime). Evidence in `tools/issue354-evidence/`.
 Issue left open; this branch is a draft PR for maintainer review. No merge intended by the author.
 
 ## Question
@@ -234,4 +234,4 @@ cmake --build build -j8 --target llama-server llama-cli ggml-rpc-server
 Elapsed wall time: 66 minutes to VM power-down (budget 120). VMs were
 powered off and retained unmodified (memory restored to 48 GiB) for owner
 disposition; guest shaping was removed before shutdown. Raw samples,
-graphs and harness: `docs/implementation/issue354-evidence/`.
+graphs and harness: `tools/issue354-evidence/`.
