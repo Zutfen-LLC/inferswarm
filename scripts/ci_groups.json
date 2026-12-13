@@ -242,7 +242,8 @@
     "test_run_full_cpu_suite",
     "test_merge_validation",
     "test_cross_cutting_smoke",
-    "test_ci_test_retention"
+    "test_ci_test_retention",
+    "test_issue354_evidence_correction"
    ]
   }
  },
