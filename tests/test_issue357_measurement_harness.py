@@ -376,5 +376,238 @@ class TestReviewProbes(unittest.TestCase):
         self.assertNotEqual(C.validate_plan([{"condition_label": "X", "rate_mbit": 100}, {"condition_label": "Y", "rate_mbit": 100, "action": "server"}]), [])
 
 
+def _fix1_calibration_eligible_claims(manifest, rows):
+    """Run the documented analyzer on a synthetic manifest+ledger; return
+    {claim_id: claim} and summary. Behavioral surface (no internal APIs)."""
+    import subprocess
+    with tempfile.TemporaryDirectory() as d:
+        mp = Path(d) / "manifest.json"; mp.write_text(json.dumps(manifest))
+        lp = Path(d) / "ledger.jsonl"
+        lp.write_text("".join(json.dumps(r) + "\n" for r in rows))
+        out = Path(d) / "out"
+        r = subprocess.run([sys.executable, str(ROOT / "tools/issue357-measurement/analyze_pilot.py"),
+                            "--ledger", str(lp), "--out", str(out), "--manifest", str(mp)],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            raise AssertionError(f"analyzer failed: {r.stderr}")
+        claims = {c["claim_id"]: c for c in json.loads((out / "claim-ledger.json").read_text())["claims"]}
+        summary = json.loads((out / "summary.json").read_text())
+        return claims, summary
+
+
+def _fix1_manifest():
+    conds = [{"id": "REF_S", "placement": "single", "rate_mbit": None, "backend_sampling": False},
+             {"id": "SPLIT0_S", "placement": "split", "rate_mbit": None, "backend_sampling": False},
+             {"id": "SPLIT100_S", "placement": "split", "rate_mbit": 100, "backend_sampling": False},
+             {"id": "SPLIT100BS_S", "placement": "split", "rate_mbit": 100, "backend_sampling": True},
+             {"id": "SPLIT250_S", "placement": "split", "rate_mbit": 250, "backend_sampling": False}]
+    comps = [{"id": "K-BS100", "numerator": "SPLIT100BS_S", "denominator": "SPLIT100_S", "formula": "pct"},
+             {"id": "K-100-UNSHAPED", "numerator": "SPLIT100_S", "denominator": "SPLIT0_S", "formula": "pct"},
+             {"id": "K-SPLIT0-REF", "numerator": "SPLIT0_S", "denominator": "REF_S", "formula": "pct"},
+             {"id": "K-250-UNSHAPED", "numerator": "SPLIT250_S", "denominator": "SPLIT0_S", "formula": "pct"}]
+    return {"schema_version": 1, "campaign_id": "fix1-campaign", "conditions": conds, "comparisons": comps}
+
+
+def _fix1_samples():
+    rows = []
+    specs = {"REF_S": (None, "single"), "SPLIT0_S": (None, "split"),
+             "SPLIT100_S": (100, "split"), "SPLIT100BS_S": (100, "split"), "SPLIT250_S": (250, "split")}
+    for cond, (rate, placement) in specs.items():
+        for i, v in enumerate([4.0, 5.0, 6.0]):
+            rows.append({"attempt_id": f"{cond}-{i}", "campaign_id": "fix1-campaign",
+                         "attempt_kind": "sample", "status": "valid", "condition_label": cond,
+                         "decode_tok_s": v, "configured_rate_mbit": rate, "placement": placement,
+                         "network_profile": {"placement": placement, "rate_mbit": rate},
+                         "calibration_refs": []})
+    return rows
+
+
+def _fix1_calibration(rate=100, campaign="fix1-campaign", status="valid",
+                      rates=(98.5, 97.25), explicit=True, aid=None):
+    aid = aid or f"fix1-campaign-CAL{rate}"
+    cal = {}
+    if rates[0] is not None: cal["lab01_to_lab02_mbps"] = rates[0]
+    if rates[1] is not None: cal["lab02_to_lab01_mbps"] = rates[1]
+    row = {"attempt_id": aid, "campaign_id": campaign, "attempt_kind": "calibration",
+           "status": status, "condition_label": f"CAL-SPLIT{rate}", "calibration": cal}
+    if explicit:
+        row["network_profile"] = {"placement": "split", "rate_mbit": rate}
+        row["configured_rate_mbit"] = rate
+        row["placement"] = "split"
+    return row
+
+
+class TestFix1CalibrationEligibility(unittest.TestCase):
+    """F01: calibration evidence must fail closed, bound by campaign+profile."""
+
+    def test_absent_calibration_blocks_shaped_claims_preserves_independent(self):
+        claims, summary = _fix1_calibration_eligible_claims(_fix1_manifest(), _fix1_samples())
+        self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+        self.assertFalse(claims["K-100-UNSHAPED"]["approved_for_narration"])
+        self.assertFalse(claims["K-250-UNSHAPED"]["approved_for_narration"])
+        # calibration-independent comparison (unshaped split vs single) stays approved
+        self.assertTrue(claims["K-SPLIT0-REF"]["approved_for_narration"])
+        # descriptive numerical estimates are preserved, not deleted
+        self.assertIn("pct_change", claims["K-BS100"]["point_estimates"])
+        reasons = " ".join(claims["K-BS100"]["calibration"]["reasons"]).lower()
+        self.assertIn("missing", reasons)
+        self.assertIn("configured", claims["K-BS100"]["limitations"].lower())
+        self.assertIn("unverified", claims["K-BS100"]["limitations"].lower())
+        self.assertEqual(claims["K-BS100"]["calibration"]["matched_calibration_ids"], [])
+        # summary carries the eligibility evaluation deterministically
+        self.assertFalse(summary["calibration"]["comparisons"]["K-BS100"]["eligible"])
+        self.assertTrue(summary["calibration"]["comparisons"]["K-SPLIT0-REF"]["eligible"])
+
+    def test_unrelated_profile_does_not_satisfy(self):
+        rows = _fix1_samples() + [_fix1_calibration(rate=250)]
+        claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+        self.assertFalse(claims["K-BS100"]["approved_for_narration"])   # 250 cal != 100 profile
+        self.assertTrue(claims["K-250-UNSHAPED"]["approved_for_narration"])
+
+    def test_wrong_campaign_does_not_satisfy(self):
+        rows = _fix1_samples() + [_fix1_calibration(rate=100, campaign="other-campaign")]
+        claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+        self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+        reasons = " ".join(claims["K-BS100"]["calibration"]["reasons"]).lower()
+        self.assertIn("campaign", reasons)
+
+    def test_failed_calibration_with_numeric_values_blocks(self):
+        rows = _fix1_samples() + [_fix1_calibration(rate=100, status="failed")]
+        claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+        self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+        reasons = " ".join(claims["K-BS100"]["calibration"]["reasons"]).lower()
+        self.assertTrue("failed" in reasons or "status" in reasons)
+
+    def test_one_missing_direction_blocks_and_names_it(self):
+        rows = _fix1_samples() + [_fix1_calibration(rate=100, rates=(98.5, None))]
+        claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+        self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+        reasons = " ".join(claims["K-BS100"]["calibration"]["reasons"])
+        self.assertIn("lab02_to_lab01", reasons)
+
+    def test_invalid_numeric_rates_rejected(self):
+        for bad in (True, 0, -5, float("nan"), float("inf")):
+            with self.subTest(bad=repr(bad)):
+                rows = _fix1_samples() + [_fix1_calibration(rate=100, rates=(bad, 97.25))]
+                claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+                self.assertFalse(claims["K-BS100"]["approved_for_narration"], bad)
+                reasons = " ".join(claims["K-BS100"]["calibration"]["reasons"])
+                self.assertIn("lab01_to_lab02", reasons, bad)
+
+    def test_partial_profile_coverage_and_fully_valid_coverage(self):
+        rows = _fix1_samples() + [_fix1_calibration(rate=100)]
+        claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+        self.assertTrue(claims["K-BS100"]["approved_for_narration"])
+        self.assertFalse(claims["K-250-UNSHAPED"]["approved_for_narration"])  # 250 uncovered
+        self.assertIn("fix1-campaign-CAL100", claims["K-BS100"]["calibration"]["matched_calibration_ids"])
+        lim = claims["K-BS100"]["limitations"].lower()
+        self.assertIn("achieved", lim); self.assertIn("verified", lim); self.assertIn("configured", lim)
+        rows2 = rows + [_fix1_calibration(rate=250)]
+        claims2, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows2)
+        self.assertTrue(claims2["K-BS100"]["approved_for_narration"])
+        self.assertTrue(claims2["K-250-UNSHAPED"]["approved_for_narration"])
+        self.assertTrue(claims2["K-100-UNSHAPED"]["approved_for_narration"])
+
+    def test_implicit_label_never_retroactively_assigned(self):
+        # Historical shape: condition_label CAL-SPLIT100 + numeric rates, but no
+        # explicit network-profile binding. Must fail closed.
+        rows = _fix1_samples() + [_fix1_calibration(rate=100, explicit=False)]
+        claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+        self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+
+    def test_per_condition_shaped_claim_gated_independent_preserved(self):
+        claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), _fix1_samples())
+        self.assertFalse(claims["C-SPLIT100_S"]["approved_for_narration"])
+        self.assertEqual(claims["C-SPLIT100_S"]["median"], 5.0)  # estimate preserved
+        self.assertTrue(claims["C-REF_S"]["approved_for_narration"])
+        self.assertTrue(claims["C-SPLIT0_S"]["approved_for_narration"])
+
+    def test_pilot_without_calibration_reproduction_and_medians_unchanged(self):
+        import subprocess
+        led = ROOT / "tools/issue357-measurement/pilot-evidence/attempt-ledger.jsonl"
+        rows = [json.loads(l) for l in led.read_text().splitlines() if l.strip()]
+        filt = [r for r in rows if r.get("attempt_kind") != "calibration"]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "no-cal.jsonl"; p.write_text("".join(json.dumps(r) + "\n" for r in filt))
+            out = Path(d) / "out"
+            r = subprocess.run([sys.executable, str(ROOT / "tools/issue357-measurement/analyze_pilot.py"),
+                                "--ledger", str(p), "--out", str(out)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            claims = {c["claim_id"]: c for c in json.loads((out / "claim-ledger.json").read_text())["claims"]}
+        self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+        self.assertFalse(claims["K-100-UNSHAPED"]["approved_for_narration"])
+        self.assertTrue(claims["K-SPLIT0-REF"]["approved_for_narration"])
+        # four published primary medians + three matched comparisons unchanged
+        self.assertAlmostEqual(claims["C-REF1_S"]["median"], 7.984301089768383, places=9)
+        self.assertAlmostEqual(claims["C-SPLIT0_S"]["median"], 6.828445918328968, places=9)
+        self.assertAlmostEqual(claims["C-SPLIT100_S"]["median"], 4.582082109747703, places=9)
+        self.assertAlmostEqual(claims["C-SPLIT100BS_S"]["median"], 7.476060585994989, places=9)
+        self.assertAlmostEqual(claims["K-BS100"]["point_estimates"]["pct_change"], 63.152, places=2)
+        self.assertAlmostEqual(claims["K-100-UNSHAPED"]["point_estimates"]["retention_pct"], 67.104, places=2)
+        self.assertAlmostEqual(claims["K-SPLIT0-REF"]["point_estimates"]["pct_change"], -14.478, places=2)
+
+    def test_collector_persists_binding_fields(self):
+        src = (ROOT / "tools/issue357-measurement/collect_pilot.py").read_text()
+        for needle in ("configured_rate_mbit", "network_profile", "calibration_refs"):
+            self.assertIn(needle, src, needle)
+        self.assertIn("is_valid_achieved_rate", src)
+
+
+class TestFix1StreamingGaps(unittest.TestCase):
+    """F02: inter_token_gaps_s from nonempty content events; visible gaps separate."""
+
+    def test_whitespace_between_visible_events(self):
+        r = M.streaming_measurements([(1.0, "a"), (1.5, " "), (2.0, "b")], request_start=0)
+        self.assertEqual(r["inter_token_gaps_s"], [0.5, 0.5])
+        self.assertEqual(r["inter_visible_content_gaps_s"], [1.0])
+        self.assertAlmostEqual(r["first_visible_s"], 1.0)
+        self.assertEqual(r["token_event_times"], [1.0, 1.5, 2.0])
+        self.assertEqual(r["visible_event_times"], [1.0, 2.0])
+
+    def test_leading_newlines_first_visible_skips_whitespace(self):
+        r = M.streaming_measurements([(1.0, "\n\n"), (2.0, "a")], request_start=0)
+        self.assertAlmostEqual(r["first_visible_s"], 2.0)
+        self.assertEqual(r["inter_token_gaps_s"], [1.0])
+        self.assertEqual(r["inter_visible_content_gaps_s"], [])
+
+    def test_consecutive_whitespace_events(self):
+        r = M.streaming_measurements([(1.0, "a"), (1.25, " "), (1.5, "\n"), (2.0, "b")], request_start=0)
+        self.assertEqual(r["inter_token_gaps_s"], [0.25, 0.25, 0.5])
+        self.assertEqual(r["inter_visible_content_gaps_s"], [1.0])
+
+    def test_whitespace_only_stream(self):
+        r = M.streaming_measurements([(1.0, " "), (1.5, "\n")], request_start=0)
+        self.assertIsNone(r["first_visible_s"])
+        self.assertEqual(r["inter_token_gaps_s"], [0.5])
+        self.assertEqual(r["inter_visible_content_gaps_s"], [])
+
+    def test_empty_metadata_events_excluded(self):
+        r = M.streaming_measurements([(1.0, "a"), (1.5, ""), (2.0, "b")], request_start=0)
+        self.assertEqual(r["token_event_times"], [1.0, 2.0])
+        self.assertEqual(r["inter_token_gaps_s"], [1.0])
+
+    def test_single_event_no_gaps(self):
+        r = M.streaming_measurements([(1.0, "a")], request_start=0)
+        self.assertEqual(r["inter_token_gaps_s"], [])
+        self.assertEqual(r["inter_visible_content_gaps_s"], [])
+        self.assertAlmostEqual(r["first_visible_s"], 1.0)
+
+    def test_ordinary_visible_stream(self):
+        r = M.streaming_measurements([(1.0, "a"), (1.5, "b"), (2.5, "c")], request_start=0)
+        self.assertEqual(r["inter_token_gaps_s"], [0.5, 1.0])
+        self.assertEqual(r["inter_visible_content_gaps_s"], [0.5, 1.0])
+
+    def test_prompt_processing_never_completion_substitute(self):
+        r = M.streaming_measurements([(1.0, "a"), (2.0, "b")], request_start=0)
+        self.assertIsInstance(r["prompt_processing_s"], dict)
+        self.assertIsNone(r["prompt_processing_s"]["value"])
+        joined = " ".join(r.get("timing_limitations", [])).lower()
+        self.assertIn("token", joined)
+        self.assertIn("prompt", joined)
+        doc = M.streaming_measurements.__doc__ or ""
+        self.assertIn("request_start", doc)
+        self.assertNotIn("(request_start, request_start) if prompt end is", doc)
+
+
 if __name__ == "__main__":
     unittest.main()
