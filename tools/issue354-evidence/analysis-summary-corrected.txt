@@ -1,0 +1,26 @@
+InferSwarm #354 corrected offline summary (deterministic; regenerate with analyze_corrected.py)
+Primary decode metric: upstream predicted_per_second = (predicted_n-1)/predicted_ms.
+Legacy harness decode_tok_s (predicted_n/predicted_ms) overstates by 64/63 and is superseded.
+
+profile      n  decode_med  range               prompt_med  wall_med
+B0           3  5.903202  5.4699-5.9275  13.2751  12.781
+WARMUP       1  6.348503  6.3485-6.3485  10.4132  11.861
+N0           3  6.582090  6.4532-7.2895  16.9394  11.124
+N0R          2  6.596326  6.3398-6.8529  16.7570  10.790
+N1           3  6.538155  6.3286-6.6227  15.0925  10.957
+N2           3  4.631927  4.6147-4.8006  5.1333  17.520
+N3           3  6.344678  6.1355-6.3608  13.2156  11.459
+N4           3  2.156413  1.5696-2.1691  1.6043  52.478
+WARMUPBS     1  6.147560  6.1476-6.1476  6.3398  13.420
+BS0          1  5.193954  5.1940-5.1940  4.3452  17.094
+N2BS         3  7.430354  7.3049-7.4337  5.1469  12.453
+MEM24WARM    1  2.239104  2.2391-2.2391  1.4405  42.233
+MEM24B1      2  6.379156  6.3742-6.3841  18.7010  11.006
+MEM24B0WARM  1  1.119127  1.1191-1.1191  1.1126  74.322
+MEM24B0      2  5.152673  3.6907-6.6147  7.0587  18.726
+
+Latency matched (N3 vs N1): penalty 2.959%, token-time diff 4.664 ms, measured RTT diff 5.165 ms.
+Backend sampling matched 100 Mbps (N2BS vs N2): decode +60.416%, wall 17.520 -> 12.453 s (28.921% reduction).
+Diagnostics: CPU-sampled decode tx 56001.94 B/tok, rx 995491.81 B/tok; BS decode tx 58195.35 B/tok, rx 1307.14 B/tok; factor 761.6x.
+Bandwidth model LSQ: c=140.07 ms B=994966.2 bytes; 90% threshold estimated 277.0 Mbps (interpolation).
+Attempts in ledger: 36 (32 samples + 4 diagnostics). All 32 contents byte-identical: True.

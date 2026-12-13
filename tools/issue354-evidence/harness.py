@@ -15,8 +15,48 @@ def ssh(host, cmd, timeout=120):
     r = subprocess.run(SSH+[f"hermes@{host}", cmd], capture_output=True, text=True, timeout=timeout)
     return r.returncode, r.stdout.strip(), r.stderr.strip()
 
+def legacy_decode_tok_s(timings):
+    """Original defective formula kept only to reproduce the historical
+    defect in regression tests: predicted_n / predicted_ms. Upstream
+    predicted_ms spans predicted_n-1 decode steps (first token comes
+    from prompt-batch logits), so this overstates decode by n/(n-1)."""
+    n = timings.get("predicted_n", 0)
+    ms = timings.get("predicted_ms", 0)
+    return round(n / (ms / 1000.0), 3) if ms else None
+
+
+def corrected_decode_tok_s(timings):
+    """Primary decode metric: upstream predicted_per_second.
+
+    Verified against (predicted_n - 1) / (predicted_ms/1000) — upstream
+    n_gen_steps() = n_gen - 1 (llama.cpp b12969
+    tools/server/server-common.h). Returns 0.0 for a 1-token request
+    (zero decode steps), matching upstream behaviour.
+    """
+    if timings.get("predicted_per_second") is not None:
+        return timings["predicted_per_second"]
+    n = timings.get("predicted_n", 0)
+    ms = timings.get("predicted_ms", 0)
+    if n > 1 and ms:
+        return (n - 1) / (ms / 1000.0)
+    return 0.0
+
+
+def _stat_faults(stat_text):
+    """Extract minflt/majflt from /proc/PID/stat (fields 10 and 12,
+    1-indexed; comm in field 2 may contain spaces/parens, so split
+    after the final ')'). The original harness grepped stat for the
+    literal names 'pgfault|pgmajfault', which never match."""
+    try:
+        rest = stat_text.rsplit(")", 1)[1].split()
+        # rest[0] is field 3 (state); field 10 -> rest[7], field 12 -> rest[9]
+        return int(rest[7]), int(rest[9])
+    except Exception:
+        return None, None
+
+
 def counters(host):
-    rc,out,_ = ssh(host, "cat /sys/class/net/eth1/statistics/rx_bytes /sys/class/net/eth1/statistics/tx_bytes; grep -E 'VmRSS|VmHWM' /proc/$(pgrep -o -f 'llama-server|ggml-rpc-server')/status 2>/dev/null; grep -E 'pgfault|pgmajfault' /proc/$(pgrep -o -f 'llama-server|ggml-rpc-server')/stat 2>/dev/null; cat /proc/pressure/memory 2>/dev/null | head -1; free -m | awk 'NR==3{print \"swap_used_mb=\" $3}'")
+    rc,out,_ = ssh(host, "cat /sys/class/net/eth1/statistics/rx_bytes /sys/class/net/eth1/statistics/tx_bytes; grep -E 'VmRSS|VmHWM' /proc/$(pgrep -o -f 'llama-server|ggml-rpc-server')/status 2>/dev/null; cat /proc/$(pgrep -o -f 'llama-server|ggml-rpc-server')/stat 2>/dev/null; cat /proc/pressure/memory 2>/dev/null | head -1; free -m | awk 'NR==3{print \\\"swap_used_mb=\\\" $3}'")
     return out
 
 def shape(profile):
@@ -55,14 +95,21 @@ def completion():
             "ignore_eos": True, "cache_prompt": False, "stream": False}
     req = urllib.request.Request(f"http://{L1}:8080/completion", data=json.dumps(body).encode(),
                                  headers={"Content-Type":"application/json"})
-    t0=time.time()
+    # stream=False: only the completed response is observable; no
+    # per-token arrival times exist, so first-observed-output latency
+    # cannot be derived from this harness (historical limitation).
+    # Wall interval uses time.monotonic() (original used time.time()).
+    t0=time.monotonic()
     with urllib.request.urlopen(req, timeout=600) as r:
         resp = json.load(r)
-    wall=time.time()-t0
+    wall=time.monotonic()-t0
     t = resp.get("timings", {})
     gen = t.get("predicted_n", 64)
+    n_steps = gen - 1 if gen else 0
     return {"wall_s": round(wall,3), "timings": t,
-            "decode_tok_s": round(gen/ (t.get("predicted_ms",1)/1000),3) if t else None,
+            "decode_tok_s": corrected_decode_tok_s(t) if t else None,
+            "decode_tok_s_crosscheck": round(n_steps / (t.get("predicted_ms",1)/1000),6) if t and n_steps else 0.0,
+            "decode_tok_s_legacy_defective": legacy_decode_tok_s(t) if t else None,
             "prompt_tok_s": round(t.get("prompt_n",0)/(t.get("prompt_ms",1)/1000),2) if t else None,
             "content": resp.get("content",""), "tokens_predicted": resp.get("tokens_predicted"),
             "truncated": resp.get("truncated"), "stopped_eos": resp.get("stopped_eos")}
@@ -93,6 +140,10 @@ def sample(profile_name, idx):
            "lab02_eth1_rx_bytes": (r2x2-r2x) if None not in (r2x,r2x2) else None,
            "lab02_eth1_tx_bytes": (r2t2-r2t) if None not in (r2t,r2t2) else None,
            "counters_lab01_after": c1_after, "counters_lab02_after": c2_after}
+    # NOTE: bytes_per_token_* below are whole-request interface totals
+    # divided by generated tokens. They are NOT decode slopes: decode
+    # slope requires differencing 1-token vs 64-token requests over
+    # 63 additional intervals (see diagnostic.json / analyze_corrected.py).
     rec["bytes_per_token_lab01_tx"] = rec["lab01_eth1_tx_bytes"]//gen if rec["lab01_eth1_tx_bytes"] else None
     rec["bytes_per_token_lab01_rx"] = rec["lab01_eth1_rx_bytes"]//gen if rec["lab01_eth1_rx_bytes"] else None
     print(json.dumps(rec, indent=1)[:1500]); sys.stdout.flush()

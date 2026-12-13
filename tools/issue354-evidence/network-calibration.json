@@ -1,0 +1,136 @@
+{
+  "description": "Sanitized per-profile network calibration recovered from contemporaneous terminal tool output in the original Hermes session (validate_net: iperf3 5s each direction + ping 20). These values were not saved as files in the retained evidence directory; source message ids are recorded per profile. Guest addresses are represented by role labels only.",
+  "session_id": "local-adb56930f7cde8dfc6a66aecf059569e534953dea0a9564d7a5a0e52411dfc3c",
+  "method": "harness shape(): tc qdisc on data NIC egress inside BOTH guests: tbf rate <R>mbit burst <R*10>kbit latency 100ms (in sanitized committed harness; original run used equivalent guest-local tc), or netem delay <d/2>ms rate <R>mbit for delay profiles. Achieved values below are iperf3 bits/s/1e6 and ping avg RTT as printed.",
+  "profiles": {
+    "N0": {
+      "configured": {"rate_mbit_per_direction": null, "added_rtt_ms": 0, "qdisc": "none (unshaped)"},
+      "achieved_mbps_lab01_to_lab02": 22074.1,
+      "achieved_mbps_lab02_to_lab01": 21129.3,
+      "ping_rtt_avg_ms": 0.270,
+      "ping_rtt_min_ms": 0.215,
+      "ping_rtt_max_ms": 0.355,
+      "source_message_id": 1368904,
+      "note": "Validation printed immediately before the two additional N0 samples at 16:54Z; the first N0 sample (16:52:57Z) preceded this re-validation and followed a warmup on freshly loaded split server."
+    },
+    "N0R": {
+      "configured": {"rate_mbit_per_direction": null, "added_rtt_ms": 0, "qdisc": "none (unshaped)"},
+      "achieved_mbps_lab01_to_lab02": 20066.1,
+      "achieved_mbps_lab02_to_lab01": 21328.4,
+      "ping_rtt_avg_ms": 0.354,
+      "ping_rtt_min_ms": 0.281,
+      "ping_rtt_max_ms": 0.500,
+      "source_message_id": 1368960
+    },
+    "N1": {
+      "configured": {"rate_mbit_per_direction": 1000, "added_rtt_ms": 0, "qdisc": "tbf"},
+      "achieved_mbps_lab01_to_lab02": 960.4,
+      "achieved_mbps_lab02_to_lab01": 960.4,
+      "ping_rtt_avg_ms": 0.225,
+      "ping_rtt_min_ms": 0.189,
+      "ping_rtt_max_ms": 0.273,
+      "source_message_id": 1368916
+    },
+    "N2": {
+      "configured": {"rate_mbit_per_direction": 100, "added_rtt_ms": 0, "qdisc": "tbf"},
+      "achieved_mbps_lab01_to_lab02": 97.5,
+      "achieved_mbps_lab02_to_lab01": 97.1,
+      "ping_rtt_avg_ms": 0.247,
+      "ping_rtt_min_ms": 0.180,
+      "ping_rtt_max_ms": 0.345,
+      "source_message_id": 1368921
+    },
+    "N3": {
+      "configured": {"rate_mbit_per_direction": 1000, "added_rtt_ms": 5, "qdisc": "netem delay 2.5ms/direction rate 1000mbit"},
+      "achieved_mbps_lab01_to_lab02": 956.8,
+      "achieved_mbps_lab02_to_lab01": 955.4,
+      "ping_rtt_avg_ms": 5.390,
+      "ping_rtt_min_ms": 5.218,
+      "ping_rtt_max_ms": 5.501,
+      "source_message_id": 1368936,
+      "note": "Matched control for latency is N1 (same configured 1000 Mbps, tbf, no added delay), NOT unshaped N0. qdisc implementation differs (netem vs tbf), which is a limitation of the matched comparison."
+    },
+    "N4": {
+      "configured": {"rate_mbit_per_direction": 25, "added_rtt_ms": 0, "qdisc": "tbf"},
+      "achieved_mbps_lab01_to_lab02": 24.7,
+      "achieved_mbps_lab02_to_lab01": 24.7,
+      "ping_rtt_avg_ms": 0.283,
+      "ping_rtt_min_ms": 0.238,
+      "ping_rtt_max_ms": 0.369,
+      "source_message_id": 1369028
+    },
+    "N2BS": {
+      "configured": {"rate_mbit_per_direction": 100, "added_rtt_ms": 0, "qdisc": "tbf"},
+      "achieved_mbps_lab01_to_lab02": 98.5,
+      "achieved_mbps_lab02_to_lab01": 96.6,
+      "ping_rtt_avg_ms": 0.255,
+      "ping_rtt_min_ms": 0.222,
+      "ping_rtt_max_ms": 0.337,
+      "source_message_id": 1368996
+    },
+    "BS0": {
+      "configured": {"rate_mbit_per_direction": null, "added_rtt_ms": 0, "qdisc": "none (unshaped)"},
+      "achieved_mbps_lab01_to_lab02": null,
+      "achieved_mbps_lab02_to_lab01": null,
+      "ping_rtt_avg_ms": null,
+      "source_message_id": null,
+      "note": "No validate_net call was recorded for the BS0 singleton (unshaped ~21 Gbps class by analogy to N0/N0R only; not measured for this profile). Null, not zero."
+    },
+    "WARMUP": {
+      "configured": {"rate_mbit_per_direction": null, "added_rtt_ms": 0, "qdisc": "none (unshaped)"},
+      "achieved_mbps_lab01_to_lab02": null,
+      "achieved_mbps_lab02_to_lab01": null,
+      "ping_rtt_avg_ms": null,
+      "source_message_id": null,
+      "note": "First completion after split server load; no calibration recorded for this attempt."
+    },
+    "WARMUPBS": {
+      "configured": {"rate_mbit_per_direction": null, "added_rtt_ms": 0, "qdisc": "none (unshaped)"},
+      "achieved_mbps_lab01_to_lab02": null,
+      "achieved_mbps_lab02_to_lab01": null,
+      "ping_rtt_avg_ms": null,
+      "source_message_id": null,
+      "note": "Warmup under -bs server after relaunch; no calibration recorded."
+    },
+    "MEM24WARM": {
+      "configured": {"rate_mbit_per_direction": null, "added_rtt_ms": 0, "qdisc": "none (unshaped)"},
+      "achieved_mbps_lab01_to_lab02": null,
+      "achieved_mbps_lab02_to_lab01": null,
+      "ping_rtt_avg_ms": null,
+      "source_message_id": null,
+      "note": "No per-profile calibration recorded in phase 8."
+    },
+    "MEM24B1": {
+      "configured": {"rate_mbit_per_direction": null, "added_rtt_ms": 0, "qdisc": "none (unshaped)"},
+      "achieved_mbps_lab01_to_lab02": null,
+      "achieved_mbps_lab02_to_lab01": null,
+      "ping_rtt_avg_ms": null,
+      "source_message_id": null,
+      "note": "No per-profile calibration recorded in phase 8."
+    },
+    "MEM24B0WARM": {
+      "configured": {"rate_mbit_per_direction": null, "added_rtt_ms": 0, "qdisc": "none (single-VM, no split traffic)"},
+      "achieved_mbps_lab01_to_lab02": null,
+      "achieved_mbps_lab02_to_lab01": null,
+      "ping_rtt_avg_ms": null,
+      "source_message_id": null,
+      "note": "Single-VM local run; data NIC idle (counter deltas ~0)."
+    },
+    "MEM24B0": {
+      "configured": {"rate_mbit_per_direction": null, "added_rtt_ms": 0, "qdisc": "none (single-VM, no split traffic)"},
+      "achieved_mbps_lab01_to_lab02": null,
+      "achieved_mbps_lab02_to_lab01": null,
+      "ping_rtt_avg_ms": null,
+      "source_message_id": null,
+      "note": "Single-VM local run; data NIC idle."
+    },
+    "B0": {
+      "configured": {"rate_mbit_per_direction": null, "added_rtt_ms": 0, "qdisc": "none (single-VM, no split traffic)"},
+      "achieved_mbps_lab01_to_lab02": null,
+      "achieved_mbps_lab02_to_lab01": null,
+      "ping_rtt_avg_ms": null,
+      "source_message_id": null,
+      "note": "Single-VM local reference at 48 GiB; data NIC idle (all counter deltas 0)."
+    }
+  }
+}
