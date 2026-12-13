@@ -1,0 +1,41 @@
+content identical to B0[0] for every profile:
+  B0: True (n=3)
+  BS0: True (n=1)
+  MEM24B0: True (n=2)
+  MEM24B0WARM: True (n=1)
+  MEM24B1: True (n=2)
+  MEM24WARM: True (n=1)
+  N0: True (n=3)
+  N0R: True (n=2)
+  N1: True (n=3)
+  N2: True (n=3)
+  N2BS: True (n=3)
+  N3: True (n=3)
+  N4: True (n=3)
+  WARMUP: True (n=1)
+  WARMUPBS: True (n=1)
+
+profile        n  decode_tok_s(med,range)        prompt_tok_s(med)   wall_s(med)
+B0           3  5.997 [6.022, 5.997, 5.557]  13.28  12.781
+N0           3  6.687 [6.687, 6.556, 7.405]  16.94  11.124
+N1           3  6.642 [6.728, 6.642, 6.429]  15.09  10.957
+N2           3  4.705 [4.705, 4.688, 4.877]  5.13  17.52
+N3           3  6.445 [6.445, 6.462, 6.233]  13.22  11.459
+N4           3  2.191 [1.594, 2.204, 2.191]  1.6  52.478
+N0R          2  6.701 [6.44, 6.962]  16.76  10.79
+N2BS         3  7.548 [7.548, 7.552, 7.421]  5.15  12.453
+BS0          1  5.276 [5.276]  4.35  17.094
+MEM24B1      2  6.48 [6.485, 6.475]  18.705  11.006
+MEM24B0      2  5.234 [3.749, 6.72]  7.06  18.726
+
+relative to N0 decode median: 6.687
+  N1: 0.993
+  N2: 0.704
+  N3: 0.964
+  N4: 0.328
+  N2BS: 1.129
+N0 bytes/token(med tx,rx): 94840 1476379
+N2 bytes/token(med tx,rx): 95912 1476418
+N2BS bytes/token(med tx,rx): 97486 482085
+
+wrote summary.json

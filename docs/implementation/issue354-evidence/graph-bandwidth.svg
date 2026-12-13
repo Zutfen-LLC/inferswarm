@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" font-family="sans-serif">
+<rect width="900" height="520" fill="white"/>
+<text x="450.0" y="24" font-size="19" text-anchor="middle" font-weight="bold">Qwen4-35B-A3B Q4_K_M distributed decode vs bandwidth</text>
+<text x="450.0" y="508" font-size="15" text-anchor="middle">shaped rate per direction (Mbps, log scale), symmetric, guest-local tc</text>
+<text x="22" y="260.0" font-size="15" text-anchor="middle" transform="rotate(-90 22 260.0)">decode tok/s (median, whiskers=range, n=3)</text>
+<text x="90" y="26" font-size="14" font-weight="bold">decode tok/s</text>
+<line x1="90" y1="440.0" x2="870" y2="440.0" stroke="#ddd"/>
+<text x="82" y="445.0" font-size="13" text-anchor="end">0</text>
+<line x1="90" y1="392.94117647058823" x2="870" y2="392.94117647058823" stroke="#ddd"/>
+<text x="82" y="397.94117647058823" font-size="13" text-anchor="end">1</text>
+<line x1="90" y1="345.88235294117646" x2="870" y2="345.88235294117646" stroke="#ddd"/>
+<text x="82" y="350.88235294117646" font-size="13" text-anchor="end">2</text>
+<line x1="90" y1="298.8235294117647" x2="870" y2="298.8235294117647" stroke="#ddd"/>
+<text x="82" y="303.8235294117647" font-size="13" text-anchor="end">3</text>
+<line x1="90" y1="251.76470588235296" x2="870" y2="251.76470588235296" stroke="#ddd"/>
+<text x="82" y="256.7647058823529" font-size="13" text-anchor="end">4</text>
+<line x1="90" y1="204.70588235294116" x2="870" y2="204.70588235294116" stroke="#ddd"/>
+<text x="82" y="209.70588235294116" font-size="13" text-anchor="end">5</text>
+<line x1="90" y1="157.6470588235294" x2="870" y2="157.6470588235294" stroke="#ddd"/>
+<text x="82" y="162.6470588235294" font-size="13" text-anchor="end">6</text>
+<line x1="90" y1="110.58823529411768" x2="870" y2="110.58823529411768" stroke="#ddd"/>
+<text x="82" y="115.58823529411768" font-size="13" text-anchor="end">7</text>
+<line x1="90" y1="63.52941176470591" x2="870" y2="63.52941176470591" stroke="#ddd"/>
+<text x="82" y="68.52941176470591" font-size="13" text-anchor="end">8</text>
+<line x1="176.17102644360943" y1="40" x2="176.17102644360943" y2="440" stroke="#eee"/>
+<text x="176.17102644360943" y="462" font-size="13" text-anchor="middle">25</text>
+<line x1="306.5427566109023" y1="40" x2="306.5427566109023" y2="440" stroke="#eee"/>
+<text x="306.5427566109023" y="462" font-size="13" text-anchor="middle">100</text>
+<line x1="523.0855132218046" y1="40" x2="523.0855132218046" y2="440" stroke="#eee"/>
+<text x="523.0855132218046" y="462" font-size="13" text-anchor="middle">1000</text>
+<line x1="809.4025241476107" y1="40" x2="809.4025241476107" y2="440" stroke="#eee"/>
+<text x="809.4025241476107" y="462" font-size="13" text-anchor="middle">unshaped</text>
+<line x1="90" y1="40" x2="90" y2="440" stroke="black"/><line x1="90" y1="440" x2="870" y2="440" stroke="black"/>
+<line x1="90" y1="156.78588235294114" x2="870" y2="156.78588235294114" stroke="#d33" stroke-dasharray="6,4"/>
+<text x="864" y="148.78588235294114" font-size="13" text-anchor="end" fill="#d33">90% of unrestricted (6.02 tok/s)</text>
+<path d="M176.2,336.9 L306.5,218.6 L523.1,127.4 L809.4,125.3" fill="none" stroke="#06c" stroke-width="2.5"/>
+<line x1="176.17102644360943" y1="364.98823529411766" x2="176.17102644360943" y2="336.28235294117644" stroke="#06c" stroke-width="2"/>
+<circle cx="176.17102644360943" cy="336.8941176470588" r="6" fill="#06c"/>
+<text x="176.17102644360943" y="322.8941176470588" font-size="14" text-anchor="middle" font-weight="bold">2.19</text>
+<line x1="306.5427566109023" y1="219.38823529411766" x2="306.5427566109023" y2="210.49411764705883" stroke="#06c" stroke-width="2"/>
+<circle cx="306.5427566109023" cy="218.58823529411762" r="6" fill="#06c"/>
+<text x="306.5427566109023" y="204.58823529411762" font-size="14" text-anchor="middle" font-weight="bold">4.71</text>
+<line x1="523.0855132218046" y1="137.45882352941175" x2="523.0855132218046" y2="123.38823529411769" stroke="#06c" stroke-width="2"/>
+<circle cx="523.0855132218046" cy="127.43529411764706" r="6" fill="#06c"/>
+<text x="523.0855132218046" y="113.43529411764706" font-size="14" text-anchor="middle" font-weight="bold">6.64</text>
+<line x1="809.4025241476107" y1="131.4823529411765" x2="809.4025241476107" y2="91.52941176470586" stroke="#06c" stroke-width="2"/>
+<circle cx="809.4025241476107" cy="125.31764705882352" r="6" fill="#06c"/>
+<text x="809.4025241476107" y="111.31764705882352" font-size="14" text-anchor="middle" font-weight="bold">6.69</text>
+<line x1="306.5427566109023" y1="90.77647058823527" x2="306.5427566109023" y2="84.61176470588236" stroke="#080" stroke-width="2"/>
+<circle cx="306.5427566109023" cy="84.80000000000001" r="6" fill="#080"/>
+<text x="358.5427566109023" y="88.80000000000001" font-size="14" fill="#080" font-weight="bold">7.55 backend sampling @100 Mbps</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" font-family="sans-serif">
+<rect width="900" height="520" fill="white"/>
+<text x="450.0" y="24" font-size="19" text-anchor="middle" font-weight="bold">Decode vs added RTT at 1000 Mbps</text>
+<text x="450.0" y="508" font-size="15" text-anchor="middle">measured RTT (ms), netem +2.5 ms/direction inside guests</text>
+<text x="22" y="260.0" font-size="15" text-anchor="middle" transform="rotate(-90 22 260.0)">decode tok/s (median)</text>
+<text x="90" y="26" font-size="14" font-weight="bold">decode tok/s</text>
+<line x1="90" y1="440.0" x2="870" y2="440.0" stroke="#ddd"/>
+<text x="82" y="445.0" font-size="13" text-anchor="end">5.5</text>
+<line x1="90" y1="322.3529411764706" x2="870" y2="322.3529411764706" stroke="#ddd"/>
+<text x="82" y="327.3529411764706" font-size="13" text-anchor="end">6.0</text>
+<line x1="90" y1="204.70588235294122" x2="870" y2="204.70588235294122" stroke="#ddd"/>
+<text x="82" y="209.70588235294122" font-size="13" text-anchor="end">6.5</text>
+<line x1="90" y1="87.05882352941182" x2="870" y2="87.05882352941182" stroke="#ddd"/>
+<text x="82" y="92.05882352941182" font-size="13" text-anchor="end">7.0</text>
+<text x="145.71428571428572" y="462" font-size="13" text-anchor="middle">0</text>
+<text x="257.1428571428571" y="462" font-size="13" text-anchor="middle">1</text>
+<text x="368.57142857142856" y="462" font-size="13" text-anchor="middle">2</text>
+<text x="480.0" y="462" font-size="13" text-anchor="middle">3</text>
+<text x="591.4285714285714" y="462" font-size="13" text-anchor="middle">4</text>
+<text x="702.8571428571429" y="462" font-size="13" text-anchor="middle">5</text>
+<text x="814.2857142857143" y="462" font-size="13" text-anchor="middle">6</text>
+<line x1="90" y1="40" x2="90" y2="440" stroke="black"/><line x1="90" y1="440" x2="870" y2="440" stroke="black"/>
+<path d="M175.8,160.7 L746.3,217.6" fill="none" stroke="#06c" stroke-width="2.5"/>
+<line x1="175.8" y1="191.5294117647059" x2="175.8" y2="-8.235294117647072" stroke="#06c" stroke-width="2"/>
+<circle cx="175.8" cy="160.7058823529411" r="6" fill="#06c"/>
+<text x="185.8" y="148.7058823529411" font-size="14" font-weight="bold">N0 unshaped: 6.69</text>
+<line x1="746.3142857142857" y1="267.52941176470597" x2="746.3142857142857" y2="213.64705882352948" stroke="#06c" stroke-width="2"/>
+<circle cx="746.3142857142857" cy="217.64705882352936" r="6" fill="#06c"/>
+<text x="756.3142857142857" y="205.64705882352936" font-size="14" font-weight="bold">N3 1Gbps +5ms: 6.45</text>
+<text x="100" y="62" font-size="14">+5.7 ms/token ~1 1 sequential RPC round trip/token</text>
+</svg>
