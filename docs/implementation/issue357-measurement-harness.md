@@ -39,7 +39,7 @@ implementing their sweeps or any runtime optimization.
 
 ## F01-F07 regression
 
-`tests/test_issue357_measurement_harness.py` (37 tests) reproduces from the
+`tests/test_issue357_measurement_harness.py` (38 tests) reproduces from the
 accepted #355 bytes: corrected medians B0 5.9032, N0 6.5821, N0R 6.5963
 (n=2 bracket), N1 6.5382, N2 4.6319, N3 6.3447, N4 2.1564, N2BS 7.4304;
 legacy 64/63 defect ratio; F02 matched latency -2.959% and backend-sampling
