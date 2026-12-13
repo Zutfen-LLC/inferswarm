@@ -53,6 +53,29 @@ Corrections in substance:
   deterministic regeneration scripts, and a sanitized `SHA256SUMS` manifest
   accompany this report. Historical instrumentation gaps are audited
   explicitly and not retroactively filled.
+- **Diagnostic intercept semantics (F06).** N generated tokens contain
+  N−1 subsequent decode intervals. Traffic is now expressed as
+  `B(N) = B1 + (N−1)·D` with `D = (B64 − B1)/63` per additional decode
+  interval (valid values preserved: default return D 995,491.81 B,
+  backend-sampled return D 1,307.14 B, 761.6× reduction). B1 is the
+  observed one-token request total. The former prefill-intercept
+  attribution (B1−D) is retained only as a clearly labeled mathematical
+  extrapolation to zero generated tokens; it is not an independent
+  measurement of prefill traffic, and no claim that isolated prefill
+  traffic is identical under both sampling modes is made. Measured
+  prompt-processing throughput (`prompt_per_second`) is reported
+  separately from inferred traffic composition.
+- **Claim-ledger statistical integrity (F07).** Every numerical claim
+  is generated from retained observations by `analyze_corrected.py`;
+  hardcoded narrative values were removed. Median/range appear only
+  for genuine per-condition distributions; derived comparisons are
+  point estimates with explicit per-condition statistics; inapplicable
+  pooled statistics are null with a stated reason. In particular the
+  24 GiB results are per-configuration chronologies with warmups kept
+  separate (no pooled median across the six-attempt chronological
+  comparison), and no point estimate is duplicated as an observed
+  range. Regression tests (including a source-mutation regeneration
+  test) guard these properties; F01–F05 corrections are unchanged.
 
 ## Question
 
@@ -157,20 +180,30 @@ corroborates — but does not replace — the single-pair slope.
 
 ## What crosses the link (interface counters; slopes from diagnostic pairs)
 
-Model: `bytes(n) = intercept + slope × n`, where
-`slope = (bytes64 − bytes1) / 63` — the 1-token request already contains
-prompt processing; each of the **63 additional** generated tokens adds one
-decode-step transfer. The intercept (`bytes1 − slope`) is the modeled
-20-token prompt-processing traffic. All figures are data-NIC interface
-counters (Ethernet/IP/TCP/RPC overhead included), not application payload
+Model: `B(N) = B1 + (N − 1) × D`, where `D = (B64 − B1) / 63` is the
+traffic per additional decode interval — N generated tokens contain
+N−1 subsequent decode intervals, and the 1-token request already
+contains prompt processing and first-token production. B1 is the
+observed one-token request total, including prompt processing,
+first-token production, request overhead and any other unresolved
+fixed traffic. The quantity `B1 − D` is the algebraic extrapolation
+of this line to zero generated tokens: a mathematical extrapolation
+only, not an independent measurement of prefill traffic, with no
+independently established phase attribution. It is retained below
+only under that label. All figures are data-NIC interface counters
+(Ethernet/IP/TCP/RPC overhead included), not application payload
 alone. Forward direction is lab01→lab02; return is lab02→lab01.
 
-| Mode | Direction | Decode slope (B/token) | Prefill intercept, 20 tok (B) |
-|---|---|---|---|
-| CPU-sampled (default) | lab01 → lab02 | 56,001.94 | 2,479,899.06 |
-| CPU-sampled (default) | lab02 → lab01 | 995,491.81 | 30,774,082.19 |
-| Backend-sampled (`-bs`) | lab01 → lab02 | 58,195.35 | 2,510,797.65 |
-| Backend-sampled (`-bs`) | lab02 → lab01 | 1,307.14 | 30,774,420.86 |
+| Mode | Direction | B1 observed 1-token total (B) | D per additional decode interval (B) | Zero-token extrapolated intercept B1−D (B) |
+|---|---|---|---|---|
+| CPU-sampled (default) | lab01 → lab02 | 2,535,901 | 56,001.94 | 2,479,899.06 |
+| CPU-sampled (default) | lab02 → lab01 | 31,769,574 | 995,491.81 | 30,774,082.19 |
+| Backend-sampled (`-bs`) | lab01 → lab02 | 2,568,993 | 58,195.35 | 2,510,797.65 |
+| Backend-sampled (`-bs`) | lab02 → lab01 | 30,775,728 | 1,307.14 | 30,774,420.86 |
+
+Reconstruction check: `B1 + (64 − 1)·D` reproduces each observed
+64-token total, and `B1 + (1 − 1)·D = B1` is the observed one-token
+total (regression-tested for both modes and directions).
 
 - Return-slope reduction: 995,491.81 / 1,307.14 = **761.6× (≈762×)**.
 - One FP32 vocab vector is 248,320 × 4 = 993,280 B. The CPU-sampled return
@@ -179,12 +212,14 @@ alone. Forward direction is lab01→lab02; return is lab02→lab01.
   with output projection on the worker and CPU-side sampling by default
   (source placement, claim `C-PLACEMENT`). This is an inference supported
   by source + size agreement, not a counter-volume identification.
-- Superseded original arithmetic: the original report published 995,650
-  B/token and a 30,773,924 B prefill return. From the recovered pair those
-  are (94,485,558 − 31,769,574)/63 = 995,491.81 and 31,769,574 − 995,491.81
-  = 30,774,082.19. The published pair is off by 158.19 B (0.016%) — likely
-  a mental-arithmetic slip in the original analysis. Conclusions are
-  unaffected; narration must use the corrected derived values.
+- Superseded original arithmetic: the original report published a return
+  D of 995,650 B per additional decode interval and a zero-token
+  extrapolated intercept of 30,773,924 B. From the recovered pair those
+  are (94,485,558 − 31,769,574)/63 = 995,491.81 B and
+  31,769,574 − 995,491.81 = 30,774,082.19 B. The published pair is off by
+  158.19 B (0.016%) — likely a mental-arithmetic slip in the original
+  analysis. Conclusions are unaffected; narration must use the corrected
+  derived values.
 - Forward decode traffic (56,002 B/token CPU-sampled; 58,195 B/token
   backend-sampled) is ~7× a single 2048-wide FP32 hidden vector (8,192 B).
   Exact per-tensor attribution of the forward and prefill streams was not
@@ -192,11 +227,16 @@ alone. Forward direction is lab01→lab02; return is lab02→lab01.
   totals. Note the forward slope is slightly *higher* under `-bs` in this
   single diagnostic pair; treat the difference as single-pair variation,
   not a `-bs` forward-traffic effect.
-- Prefill return is large (≈31 logits-sized vectors for a 20-token prompt)
-  and essentially unchanged by `-bs` (30,774,082 vs 30,774,421 B
-  intercepts). Composition unresolved. Prefill is therefore also
-  return-traffic-heavy, which the 100/25 Mbps prefill collapse below
-  confirms empirically.
+- The observed one-token return total B1 is large (≈31 logits-sized
+  vectors) in both modes (31,769,574 B CPU-sampled; 30,775,728 B
+  backend-sampled). Its composition — prompt processing, first-token
+  production, request overhead, and any other fixed traffic — is
+  unresolved, and no claim that isolated prefill
+  traffic is identical under both sampling modes is made: the extrapolated intercepts being numerically
+  close does not establish that. Separately, measured prompt-processing
+  throughput (`prompt_per_second`) collapses at 100/25 Mbps (below),
+  which is a throughput measurement, not an inferred traffic
+  composition.
 - No model weights move in steady-state decode (weights load to the owning
   side at startup). KV state stays with its layer devices.
 - First-request traffic anomalies (retained, mechanism unresolved):
@@ -204,7 +244,7 @@ alone. Forward direction is lab01→lab02; return is lab02→lab01.
   after a server (re)load show lab01 rx ≈31.8M B above steady in three
   cases (N0 first recorded sample 126,325,990 vs ≈94.48M; MEM24B1 first
   126,324,064 vs 94,477,162; BS0 62,690,926 vs ≈30.85M backend-sampled
-  steady) — roughly one prefill-return-sized extra transfer on the first
+  steady) — roughly one one-token-request-sized extra transfer on the first
   request after load. N4's first sample (after no-bs relaunch + 25 Mbps
   shaping) shows lab01 tx 178,689,821 B, prompt_ms 56,934 ms vs ≈12,430 ms
   subsequently. All anomalous samples are retained in the ledger and in
@@ -235,11 +275,14 @@ and singletons are never pooled into timed profiles.
 they are not a recovery claim. Full-precision medians, per-attempt values,
 IDs, and ranges are in `summary-corrected.json` / `attempt-ledger.jsonl`.
 
-Prefill (upstream `prompt_per_second`, median): unshaped/shaped-1Gbps
-≈15–17 tok/s, 100 Mbps ≈5.13 tok/s, 25 Mbps ≈1.60 tok/s. Backend sampling
-does not materially change prefill rate at 100 Mbps (N2 5.1333 vs N2BS
-5.1469 tok/s), consistent with the unchanged prefill traffic intercept.
-Prefill here is server `prompt_ms` over 20 prompt tokens; it is not
+Measured prompt-processing throughput (upstream `prompt_per_second`,
+median): unshaped/shaped-1Gbps ≈15–17 tok/s, 100 Mbps ≈5.13 tok/s,
+25 Mbps ≈1.60 tok/s. Backend sampling does not materially change
+measured prompt-processing throughput at 100 Mbps (N2 5.1333 vs N2BS
+5.1469 tok/s). That is a throughput measurement reported separately
+from inferred traffic composition; it does not establish identical
+isolated prefill traffic under both sampling modes. Prompt processing
+here is server `prompt_ms` over 20 prompt tokens; it is not
 first-observed-output latency (streaming was off).
 
 ### Bandwidth model
@@ -400,8 +443,8 @@ corrected copy committed) and retained records:
 1. Primarily bandwidth-sensitive below ~1 Gbps (via serial FP32
    logits-sized return under CPU sampling), compute-bound at/above
    1 Gbps in this dataset; added RTT is a minor term (matched penalty
-   2.959% for +5 ms RTT at 1000 Mbps). Prefill is return-traffic-heavy at
-   ≤100 Mbps regardless of sampling placement.
+   2.959% for +5 ms RTT at 1000 Mbps). Measured prompt-processing
+   throughput collapses at ≤100 Mbps regardless of sampling placement.
 2. ≥90% of unrestricted (N0) decode: 1000 Mbps configured is the lowest
    *tested* rate meeting it (99.333%); model-*estimated* threshold
    ≈277 Mbps (interpolation, sensitivity ≈472 Mbps under an alternative
@@ -435,14 +478,16 @@ corrected copy committed) and retained records:
 
 - Short prompt (20 tok) and 64-token greedy decode; long-context KV
   pressure, batching/serving concurrency, and prefill-dominated workloads
-  not characterized. Prefill return-traffic composition unresolved.
+  not characterized. Composition of the one-token request total (B1)
+  unresolved.
 - Single host, single CPU type (Xeon Silver 4210R, AVX-512), two guests
   sharing one host's memory bandwidth; physical-core pinning was not
   enforced (vCPU placement at host discretion, host otherwise idle:
   load ≈3–5 on 40 threads). Same-host CPU contention and emulated
   networking are limitations for any physical-LAN extrapolation.
-- Diagnostic payload slopes rest on a single pair per mode (n=1 pair);
-  forward/prefill tensor composition unresolved; no RPC-level tracing.
+- Diagnostic D values rest on a single pair per mode (n=1 pair);
+  forward and prompt-phase tensor composition unresolved; no RPC-level
+  tracing. The zero-token extrapolated intercept is not a measurement.
 - CPU tok/s numbers do not generalize to GPU backends (different compute,
   transfer overlap, and device topology); the portable findings are the
   placement/traffic structure and the sampling-placement fix.

@@ -126,18 +126,34 @@
  },
  "diagnostics": {
   "backend_sampled": {
+   "decode_rx_bytes_per_additional_decode_interval": 1307.142857142857,
    "decode_rx_bytes_per_token": 1307.142857142857,
+   "decode_tx_bytes_per_additional_decode_interval": 58195.34920634921,
    "decode_tx_bytes_per_token": 58195.34920634921,
-   "prefill_rx_intercept_bytes": 30774420.85714286,
-   "prefill_tx_intercept_bytes": 2510797.6507936507
+   "model": "B(N) = B1 + (N-1)*D",
+   "one_token_total_rx_bytes": 30775728,
+   "one_token_total_tx_bytes": 2568993,
+   "sixtyfour_token_total_rx_bytes": 30858078,
+   "sixtyfour_token_total_tx_bytes": 6235300,
+   "zero_token_extrapolated_intercept_rx_bytes": 30774420.85714286,
+   "zero_token_extrapolated_intercept_semantics": "B1 - D: mathematical extrapolation of the observed line B(N) = B1 + (N-1)*D to zero generated tokens; not independently measured prefill-traffic and no phase attribution is established",
+   "zero_token_extrapolated_intercept_tx_bytes": 2510797.6507936507
   },
   "default_cpu_sampled": {
+   "decode_rx_bytes_per_additional_decode_interval": 995491.8095238095,
    "decode_rx_bytes_per_token": 995491.8095238095,
+   "decode_tx_bytes_per_additional_decode_interval": 56001.93650793651,
    "decode_tx_bytes_per_token": 56001.93650793651,
-   "prefill_rx_intercept_bytes": 30774082.19047619,
-   "prefill_tx_intercept_bytes": 2479899.0634920634
+   "model": "B(N) = B1 + (N-1)*D",
+   "one_token_total_rx_bytes": 31769574,
+   "one_token_total_tx_bytes": 2535901,
+   "sixtyfour_token_total_rx_bytes": 94485558,
+   "sixtyfour_token_total_tx_bytes": 6064023,
+   "zero_token_extrapolated_intercept_rx_bytes": 30774082.19047619,
+   "zero_token_extrapolated_intercept_semantics": "B1 - D: mathematical extrapolation of the observed line B(N) = B1 + (N-1)*D to zero generated tokens; not independently measured prefill-traffic and no phase attribution is established",
+   "zero_token_extrapolated_intercept_tx_bytes": 2479899.0634920634
   },
-  "fp32_logits_bytes_248320x4": 993280,
+  "fp32_logits_bytes_vocab_x4": 993280,
   "reduction_factor_rx": 761.5784335154826,
   "rx_slope_minus_fp32_bytes": 2211.8095238094684,
   "rx_slope_over_fp32_pct": 0.2226773441335241

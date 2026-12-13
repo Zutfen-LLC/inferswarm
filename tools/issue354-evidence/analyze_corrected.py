@@ -166,7 +166,7 @@ def main():
             "source": "diagnostic.json (recovered from contemporaneous session tool output; not in retained evidence files)",
             "lab01_tx_bytes_total": obs["lab01_tx_bytes"],
             "lab01_rx_bytes_total": obs["lab01_rx_bytes"],
-            "phase_split": "whole-request totals only; prefill/decode split is derived in analysis (see claim ledger)",
+            "phase_split": "whole-request totals only; B(N)=B1+(N-1)*D diagnostic model derived in analysis (see claim ledger)",
             "decode_tok_s_upstream": None,
             "decode_note": "not printed for 1-token requests (upstream n_gen_steps=0); 64-token values were printed by scripts but are not per-sample source fields here",
             "status": "completed",
@@ -310,36 +310,57 @@ def main():
     def slope(pair, key):
         return (pair["sixtyfour_token"][key] - pair["one_token"][key]) / 63.0
 
-    def intercept(pair, key):
-        return pair["one_token"][key] - slope(pair, key)
+    # --- diagnostic model: B(N) = B1 + (N-1)*D, D = (B64 - B1) / 63.
+    # B1 is the observed one-token request total (prompt processing,
+    # first-token production, request overhead, and any other unresolved
+    # fixed traffic). The B1-D intercept is the algebraic extrapolation
+    # of that line to zero generated tokens; it is NOT independently
+    # measured prefill traffic, and no phase attribution is established.
+    INTERCEPT_SEMANTICS = (
+        "B1 - D: mathematical extrapolation of the observed line "
+        "B(N) = B1 + (N-1)*D to zero generated tokens; not independently "
+        "measured prefill-traffic and no phase attribution is established")
+
+    def diag_entry(pair):
+        tx1 = pair["one_token"]["lab01_tx_bytes"]
+        rx1 = pair["one_token"]["lab01_rx_bytes"]
+        d_tx = slope(pair, "lab01_tx_bytes")
+        d_rx = slope(pair, "lab01_rx_bytes")
+        return {
+            "model": "B(N) = B1 + (N-1)*D",
+            "one_token_total_tx_bytes": tx1,
+            "one_token_total_rx_bytes": rx1,
+            "decode_tx_bytes_per_additional_decode_interval": d_tx,
+            "decode_rx_bytes_per_additional_decode_interval": d_rx,
+            "decode_tx_bytes_per_token": d_tx,
+            "decode_rx_bytes_per_token": d_rx,
+            "zero_token_extrapolated_intercept_tx_bytes": tx1 - d_tx,
+            "zero_token_extrapolated_intercept_rx_bytes": rx1 - d_rx,
+            "zero_token_extrapolated_intercept_semantics": INTERCEPT_SEMANTICS,
+            "sixtyfour_token_total_tx_bytes": pair["sixtyfour_token"]["lab01_tx_bytes"],
+            "sixtyfour_token_total_rx_bytes": pair["sixtyfour_token"]["lab01_rx_bytes"],
+        }
 
     cpu_pair = diagnostics["default_cpu_sampled"]
     bs_pair = diagnostics["backend_sampled"]
     diag_calc = {
-        "default_cpu_sampled": {
-            "decode_tx_bytes_per_token": slope(cpu_pair, "lab01_tx_bytes"),
-            "decode_rx_bytes_per_token": slope(cpu_pair, "lab01_rx_bytes"),
-            "prefill_tx_intercept_bytes": intercept(cpu_pair, "lab01_tx_bytes"),
-            "prefill_rx_intercept_bytes": intercept(cpu_pair, "lab01_rx_bytes"),
-        },
-        "backend_sampled": {
-            "decode_tx_bytes_per_token": slope(bs_pair, "lab01_tx_bytes"),
-            "decode_rx_bytes_per_token": slope(bs_pair, "lab01_rx_bytes"),
-            "prefill_tx_intercept_bytes": intercept(bs_pair, "lab01_tx_bytes"),
-            "prefill_rx_intercept_bytes": intercept(bs_pair, "lab01_rx_bytes"),
-        },
+        "default_cpu_sampled": diag_entry(cpu_pair),
+        "backend_sampled": diag_entry(bs_pair),
     }
     diag_calc["reduction_factor_rx"] = (
-        diag_calc["default_cpu_sampled"]["decode_rx_bytes_per_token"]
-        / diag_calc["backend_sampled"]["decode_rx_bytes_per_token"])
-    diag_calc["fp32_logits_bytes_248320x4"] = 248320 * 4
+        diag_calc["default_cpu_sampled"]["decode_rx_bytes_per_additional_decode_interval"]
+        / diag_calc["backend_sampled"]["decode_rx_bytes_per_additional_decode_interval"])
+    vocab_fp32_bytes = manifest["model"]["geometry"]["n_vocab"] * 4
+    diag_calc["fp32_logits_bytes_vocab_x4"] = vocab_fp32_bytes
     diag_calc["rx_slope_minus_fp32_bytes"] = (
-        diag_calc["default_cpu_sampled"]["decode_rx_bytes_per_token"] - 248320 * 4)
-    diag_calc["rx_slope_over_fp32_pct"] = 100 * diag_calc["rx_slope_minus_fp32_bytes"] / (248320 * 4)
+        diag_calc["default_cpu_sampled"]["decode_rx_bytes_per_additional_decode_interval"] - vocab_fp32_bytes)
+    diag_calc["rx_slope_over_fp32_pct"] = 100 * diag_calc["rx_slope_minus_fp32_bytes"] / vocab_fp32_bytes
 
     # --- bandwidth model: token_time = c + B * 8 / achieved_rate (LSQ on
     # shaped-profile medians N4/N2/N1 at achieved mean rates)
-    rates = {"N1": (960.4 + 960.4) / 2, "N2": (97.5 + 97.1) / 2, "N4": (24.7 + 24.7) / 2}
+    rates = {p: (calibration[p]["achieved_mbps_lab01_to_lab02"]
+                 + calibration[p]["achieved_mbps_lab02_to_lab01"]) / 2
+             for p in ("N1", "N2", "N4")}
     xs = [8 / (rates[p] * 1e6) for p in ("N1", "N2", "N4")]
     ys = [1 / pmed(p) for p in ("N1", "N2", "N4")]
     mx = sum(xs) / len(xs)
@@ -357,6 +378,14 @@ def main():
         }
     target90 = 0.9 * pmed("N0")
     threshold90 = Bfit * 8 / (1 / target90 - cfit) / 1e6
+    # Sensitivity parameterization: B fixed at the diagnostic return slope,
+    # c taken from the unrestricted N0 token time at its achieved mean rate.
+    b_diag_rx = diag_calc["default_cpu_sampled"]["decode_rx_bytes_per_additional_decode_interval"]
+    rate_n0_bps = ((calibration["N0"]["achieved_mbps_lab01_to_lab02"]
+                    + calibration["N0"]["achieved_mbps_lab02_to_lab01"]) / 2) * 1e6
+    c_alt = 1 / pmed("N0") - b_diag_rx * 8 / rate_n0_bps
+    threshold90_alt = b_diag_rx * 8 / (1 / target90 - c_alt) / 1e6
+    fit_vs_diag_pct = 100 * abs(Bfit - b_diag_rx) / b_diag_rx
 
     # --- matched comparisons
     wall = lambda p: summary[p]["wall_s"]["median"]  # noqa: E731
@@ -379,7 +408,7 @@ def main():
                  "attempt_ids": summary[p]["attempt_ids"]}
                 for p in ("N4", "N2", "N1", "N0", "N2BS")
             ],
-            "unrestricted_mbps_note": "N0 unshaped achieved 22074.1/21129.3 Mbps by direction (network-calibration.json); plotted at mean of the two directions and labeled unshaped, not a shaped rate.",
+            "unrestricted_mbps_note": (f"N0 unshaped achieved {calibration['N0']['achieved_mbps_lab01_to_lab02']}/" f"{calibration['N0']['achieved_mbps_lab02_to_lab01']} Mbps by direction " "(network-calibration.json); plotted at mean of the two directions and labeled unshaped, not a shaped rate."),
             "n0_median_tok_s": pmed("N0"),
             "ninety_pct_of_n0_tok_s": target90,
             "model_threshold_90pct_mbps_estimated": threshold90,
@@ -402,23 +431,65 @@ def main():
             "fit_profiles": ["N1", "N2", "N4"],
             "residuals": residuals,
             "threshold_90pct_of_n0_mbps": threshold90,
-            "threshold_classification": "ESTIMATED interpolation between tested 100 and 1000 Mbps configured rates; lowest tested configured rate at/above 90% of N0 is 1000 Mbps (achieved 960.4)",
+            "threshold_classification": (f"ESTIMATED interpolation between tested 100 and 1000 Mbps configured rates; lowest tested configured rate at/above 90% of N0 is 1000 Mbps (achieved {rates['N1']})"),
         },
         "diagnostics": diag_calc,
     }
     (EV / "chart-data.json").write_text(json.dumps(chart_data, indent=1, sort_keys=True) + "\n")
 
     # --- claim ledger
+    # Statistical discipline (F07): every numerical value is generated
+    # from the retained observations above. A median/range is reported
+    # only for a genuine per-condition sample distribution (n>=2 within
+    # one condition). Derived comparison values are point estimates.
+    # Inapplicable pooled statistics are null with an explicit reason;
+    # no confidence intervals, replicates, or distributions are invented.
     def ids(profile):
         return summary[profile]["attempt_ids"]
 
+    def n_ids(*profiles):
+        return sum(len(ids(p)) for p in profiles)
+
+    def per_condition(profile):
+        s = summary[profile]
+        n = s["n_attempted"]
+        return {
+            "decode_median_tok_s": s["decode_tok_s"]["median"] if n >= 2 else None,
+            "decode_point_estimate_tok_s": s["decode_tok_s"]["median"] if n == 1 else None,
+            "decode_range_tok_s": s["decode_tok_s"]["range"] if n >= 2 else None,
+            "decode_values_in_ts_order": s["decode_tok_s"]["values_in_ts_order"],
+            "prompt_median_tok_s_upstream": s["prompt_tok_s_upstream"]["median"],
+            "wall_median_s": s["wall_s"]["median"],
+            "n": n,
+            "attempt_ids": s["attempt_ids"],
+        }
+
+    POINT_MEDIAN_REASON = ("no pooled median: this claim is a derived point "
+                           "estimate from per-condition statistics, not a "
+                           "sample distribution over one condition")
+    POINT_RANGE_REASON = ("no observed range: a single derived point estimate "
+                          "must not be duplicated as a range; per-condition "
+                          "ranges are reported in per_condition")
+
     def prof_claim(profile, metric="decode rate", units="tok/s (upstream predicted_per_second; (n-1)/predicted_ms)"):
         s = summary[profile]
+        single = s["n_valid_decode"] < 2
         return {
             "metric": metric, "units": units, "source_ids": s["attempt_ids"],
-            "baseline": None, "formula": "median of upstream predicted_per_second over valid samples",
+            "baseline": None,
+            "formula": ("single observed upstream predicted_per_second value"
+                        if single else
+                        "median of upstream predicted_per_second over valid samples"),
             "attempted": s["n_attempted"], "valid": s["n_valid_decode"],
-            "median": s["decode_tok_s"]["median"], "range": s["decode_tok_s"]["range"],
+            "median": None if single else s["decode_tok_s"]["median"],
+            "median_null_reason": ("single observation; a median over n=1 is "
+                                   "reported as a point estimate, not a median"
+                                   ) if single else None,
+            "range": None if single else s["decode_tok_s"]["range"],
+            "range_null_reason": ("single observation; no observed range exists"
+                                  ) if single else None,
+            "point_estimates": ({"decode_tok_s": s["decode_tok_s"]["median"]}
+                                if single else None),
             "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
             "limitations": None}
     claims = []
@@ -442,80 +513,191 @@ def main():
         else:
             approved = True
             status = "corrected"
-        add(f"C-{profile}", status, "DERIVED", approved,
-            f"{profile} median decode rate is {pc['median']:.4f} tok/s (range {pc['range'][0]:.4f}--{pc['range'][1]:.4f}, n={pc['valid']}).",
-            **pc)
+        if pc["median"] is None:
+            text = (f"{profile} single observed decode rate is "
+                    f"{pc['point_estimates']['decode_tok_s']:.4f} tok/s (n={pc['valid']}; "
+                    "no median or range statistic for a single observation).")
+        else:
+            text = (f"{profile} median decode rate is {pc['median']:.4f} tok/s "
+                    f"(range {pc['range'][0]:.4f}--{pc['range'][1]:.4f}, n={pc['valid']}).")
+        add(f"C-{profile}", status, "DERIVED", approved, text, **pc)
 
     add("C-LATENCY", "corrected", "DERIVED", True,
         f"At equal configured 1000 Mbps, adding 5 ms RTT (N3, netem) vs no added delay (N1, tbf) reduces median decode by {latency_penalty_pct:.3f}%; median token time increases by {token_time_diff_ms:.3f} ms.",
         metric="decode penalty and token-time difference, N3 vs matched N1",
         units="percent; ms/token",
         source_ids=ids("N1") + ids("N3"),
-        baseline="N1 median decode 6.5382 tok/s (1000 Mbps tbf, measured RTT avg 0.225 ms, achieved 960.4/960.4 Mbps)",
+        baseline=(f"N1 median decode {pmed('N1'):.4f} tok/s (1000 Mbps tbf, measured RTT avg "
+                  f"{calibration['N1']['ping_rtt_avg_ms']} ms, achieved "
+                  f"{calibration['N1']['achieved_mbps_lab01_to_lab02']}/{calibration['N1']['achieved_mbps_lab02_to_lab01']} Mbps)"),
         formula="100*(medN1-medN3)/medN1; 1000/medN3 - 1000/medN1",
-        attempted=6, valid=6, median=latency_penalty_pct, range=[latency_penalty_pct, latency_penalty_pct],
+        attempted=n_ids("N1", "N3"), valid=n_ids("N1", "N3"),
+        median=None, median_null_reason=POINT_MEDIAN_REASON,
+        range=None, range_null_reason=POINT_RANGE_REASON,
+        point_estimates={"decode_penalty_pct": latency_penalty_pct,
+                         "token_time_difference_ms": token_time_diff_ms,
+                         "measured_rtt_difference_ms": rtt_diff_ms},
+        per_condition={"N1": per_condition("N1"), "N3": per_condition("N3")},
         exclusions="none",
-        limitations="qdisc implementations differ (N1 tbf vs N3 netem+rate); achieved rates 960.4/960.4 (N1) vs 956.8/955.4 Mbps (N3); measured RTT difference is 5.165 ms while token-time difference is 4.664 ms, consistent with roughly one serial round trip per token but NOT an exact serial dependency count")
+        limitations=(f"qdisc implementations differ (N1 tbf vs N3 netem+rate); achieved rates "
+                     f"{calibration['N1']['achieved_mbps_lab01_to_lab02']}/{calibration['N1']['achieved_mbps_lab02_to_lab01']} (N1) vs "
+                     f"{calibration['N3']['achieved_mbps_lab01_to_lab02']}/{calibration['N3']['achieved_mbps_lab02_to_lab01']} Mbps (N3); "
+                     f"measured RTT difference is {rtt_diff_ms:.3f} ms while token-time difference is {token_time_diff_ms:.3f} ms, "
+                     "consistent with roughly one serial round trip per token but NOT an exact serial dependency count"))
 
     add("C-BS100", "corrected", "DERIVED", True,
-        f"Matched 100 Mbps comparison (N2BS vs N2, both tbf): backend sampling improves median decode by {bs_improvement_pct:.3f}% (4.6319 -> 7.4304 tok/s); median wall time 17.520 s -> 12.453 s ({wall_reduction_pct:.3f}% reduction).",
+        f"Matched 100 Mbps comparison (N2BS vs N2, both tbf): backend sampling improves median decode by {bs_improvement_pct:.3f}% ({pmed('N2'):.4f} -> {pmed('N2BS'):.4f} tok/s); median wall time {wall('N2'):.3f} s -> {wall('N2BS'):.3f} s ({wall_reduction_pct:.3f}% reduction).",
         metric="backend-sampling decode improvement and wall-time reduction at 100 Mbps",
         units="percent; tok/s; seconds",
         source_ids=ids("N2") + ids("N2BS"),
-        baseline="N2 median decode 4.6319 tok/s, median wall 17.520 s (100 Mbps tbf, achieved 97.5/97.1 Mbps)",
+        baseline=(f"N2 median decode {pmed('N2'):.4f} tok/s, median wall {wall('N2'):.3f} s "
+                  f"(100 Mbps tbf, achieved {calibration['N2']['achieved_mbps_lab01_to_lab02']}/{calibration['N2']['achieved_mbps_lab02_to_lab01']} Mbps)"),
         formula="100*(medN2BS-medN2)/medN2; wall from harness time.time() wall_s medians",
-        attempted=6, valid=6, median=bs_improvement_pct, range=[bs_improvement_pct, bs_improvement_pct],
+        attempted=n_ids("N2", "N2BS"), valid=n_ids("N2", "N2BS"),
+        median=None, median_null_reason=POINT_MEDIAN_REASON,
+        range=None, range_null_reason=POINT_RANGE_REASON,
+        point_estimates={"decode_improvement_pct": bs_improvement_pct,
+                         "wall_time_reduction_pct": wall_reduction_pct,
+                         "n2_decode_median_tok_s": pmed("N2"),
+                         "n2bs_decode_median_tok_s": pmed("N2BS"),
+                         "n2_wall_median_s": wall("N2"),
+                         "n2bs_wall_median_s": wall("N2BS")},
+        per_condition={"N2": per_condition("N2"), "N2BS": per_condition("N2BS")},
         exclusions="none",
-        limitations="wall_s is controller wall-clock (time.time) including prompt+decode+HTTP overhead; decode medians are upstream server timings. Prefill medians are essentially unchanged (N2 5.1333 vs N2BS 5.1469 tok/s), as backend sampling does not change the measured prefill traffic intercept materially")
+        limitations=(f"wall_s is controller wall-clock (time.time) including prompt+decode+HTTP overhead; "
+                     f"decode medians are upstream server timings. Measured prompt-processing throughput "
+                     f"(upstream prompt_per_second median) at 100 Mbps is essentially unchanged "
+                     f"(N2 {summary['N2']['prompt_tok_s_upstream']['median']:.4f} vs "
+                     f"N2BS {summary['N2BS']['prompt_tok_s_upstream']['median']:.4f} tok/s); that is a "
+                     "throughput measurement reported separately from inferred traffic composition, and no "
+                     "claim that isolated prefill-traffic is identical under both sampling modes is made"))
 
     add("C-BS-UNRESTRICTED", "corrected", "DERIVED", True,
-        "Reported separately from C-BS100: unrestricted CPU-sampled N0 median is 6.5821 tok/s; N2BS median 7.4304 tok/s is 112.89% of that CPU-sampled unrestricted median, and the unrestricted backend-sampled singleton BS0 is 5.1940 tok/s (exploratory).",
+        f"Reported separately from C-BS100: unrestricted CPU-sampled N0 median is {pmed('N0'):.4f} tok/s; "
+        f"N2BS median {pmed('N2BS'):.4f} tok/s is {100 * pmed('N2BS') / pmed('N0'):.2f}% of that CPU-sampled "
+        f"unrestricted median, and the unrestricted backend-sampled singleton BS0 is {pmed('BS0'):.4f} tok/s "
+        f"({100 * pmed('BS0') / pmed('N0'):.2f}% of N0, exploratory).",
         metric="cross-condition unrestricted comparison (separate reporting)",
         units="tok/s; percent of N0",
         source_ids=ids("N0") + ids("N2BS") + ids("BS0"),
-        baseline="N0 median 6.5821 tok/s (unshaped, CPU-sampled)",
-        formula="100*med/median(N0)",
-        attempted=7, valid=7, median=100 * pmed("N2BS") / pmed("N0"),
-        range=[100 * pmed("BS0") / pmed("N0"), 100 * pmed("N2BS") / pmed("N0")],
+        baseline=f"N0 median {pmed('N0'):.4f} tok/s (unshaped, CPU-sampled)",
+        formula="100*med/median(N0), computed per condition",
+        attempted=n_ids("N0", "N2BS", "BS0"), valid=n_ids("N0", "N2BS", "BS0"),
+        median=None,
+        median_null_reason=("no pooled median: percentages are per-condition point estimates against "
+                            "the N0 baseline across unlike conditions (shaped N2BS, singleton BS0)"),
+        range=None,
+        range_null_reason=("no observed range: min/max across unlike conditions (a singleton and a "
+                           "shaped triple) is not an observed range of one quantity"),
+        point_estimates={"n0_decode_median_tok_s": pmed("N0"),
+                         "n2bs_pct_of_n0": 100 * pmed("N2BS") / pmed("N0"),
+                         "bs0_pct_of_n0": 100 * pmed("BS0") / pmed("N0"),
+                         "bs0_decode_tok_s": pmed("BS0")},
+        per_condition={"N0": per_condition("N0"), "N2BS": per_condition("N2BS"),
+                       "BS0": per_condition("BS0")},
         exclusions="BS0 retained as singleton exploratory; not pooled",
         limitations="Do NOT describe this as recovery of unrestricted backend-sampled throughput: the only unrestricted backend-sampled observation is the BS0 singleton (first-request anomaly profile), which is below N0. No unrestricted backend-sampled triple exists.")
 
+    bw_pct = {p: 100 * pmed(p) / pmed("N0") for p in ("N1", "N2", "N4", "N0R")}
     add("C-BW-PCT", "corrected", "DERIVED", True,
-        "Decode as percent of opening unrestricted N0 median (6.5821 tok/s): N1 99.333%, N2 70.372%, N4 32.762%, N0R bracket 100.216%.",
+        f"Decode as percent of opening unrestricted N0 median ({pmed('N0'):.4f} tok/s): "
+        + ", ".join(f"{p} {bw_pct[p]:.3f}%" for p in ("N1", "N2", "N4"))
+        + f", N0R bracket {bw_pct['N0R']:.3f}%.",
         metric="decode retention vs unrestricted split baseline",
         units="percent",
         source_ids=ids("N0") + ids("N1") + ids("N2") + ids("N4") + ids("N0R"),
         baseline="N0 median (opening, unshaped CPU-sampled)",
-        formula="100*median(profile)/median(N0); N0R shown separately to expose drift, not pooled into baseline",
-        attempted=14, valid=14, median=None, range=None,
+        formula="100*median(profile)/median(N0), computed per profile; N0R shown separately to expose drift, not pooled into baseline",
+        attempted=n_ids("N0", "N1", "N2", "N4", "N0R"), valid=n_ids("N0", "N1", "N2", "N4", "N0R"),
+        median=None,
+        median_null_reason="no pooled median: each percentage is a per-profile point estimate against the N0 baseline",
+        range=None,
+        range_null_reason="no observed range: percentages span unlike shaping conditions, not replicates of one quantity",
+        point_estimates={f"{p}_pct_of_n0": bw_pct[p] for p in ("N1", "N2", "N4", "N0R")},
+        per_condition={p: per_condition(p) for p in ("N0", "N1", "N2", "N4", "N0R")},
         exclusions="none; all attempted samples retained including N4 first-request anomaly",
         limitations="Percentages use corrected upstream decode medians; original report percentages (99.3/70.4/32.8) were numerically similar because the 64/63 defect partially cancels in ratios, but absolute tok/s and token times were wrong")
 
+    cpu_diag = diag_calc["default_cpu_sampled"]
+    bs_diag = diag_calc["backend_sampled"]
     add("C-PAYLOAD", "corrected", "DERIVED", True,
-        f"Diagnostic slopes (63 additional decode intervals from the 1-token pair): CPU-sampled forward {diag_calc['default_cpu_sampled']['decode_tx_bytes_per_token']:.2f} B/token, return {diag_calc['default_cpu_sampled']['decode_rx_bytes_per_token']:.2f} B/token; backend-sampled forward {diag_calc['backend_sampled']['decode_tx_bytes_per_token']:.2f} B/token, return {diag_calc['backend_sampled']['decode_rx_bytes_per_token']:.2f} B/token; return reduction factor {diag_calc['reduction_factor_rx']:.1f}x (approximately 762x).",
-        metric="interface-counter bytes per decode token by direction and sampling mode",
-        units="bytes/token (interface counters, overhead included)",
+        f"Diagnostic traffic model B(N) = B1 + (N-1)*D over {cpu_pair['sixtyfour_token']['max_tokens'] - cpu_pair['one_token']['max_tokens']} "
+        f"additional decode intervals: CPU-sampled B1 tx/rx "
+        f"{cpu_diag['one_token_total_tx_bytes']}/{cpu_diag['one_token_total_rx_bytes']} B, D tx "
+        f"{cpu_diag['decode_tx_bytes_per_additional_decode_interval']:.2f} B/interval, rx "
+        f"{cpu_diag['decode_rx_bytes_per_additional_decode_interval']:.2f} B/interval; backend-sampled B1 tx/rx "
+        f"{bs_diag['one_token_total_tx_bytes']}/{bs_diag['one_token_total_rx_bytes']} B, D tx "
+        f"{bs_diag['decode_tx_bytes_per_additional_decode_interval']:.2f} B/interval, rx "
+        f"{bs_diag['decode_rx_bytes_per_additional_decode_interval']:.2f} B/interval; return D reduction factor "
+        f"{diag_calc['reduction_factor_rx']:.1f}x (approximately 762x).",
+        metric="interface-counter bytes per additional decode interval by direction and sampling mode",
+        units="bytes (interface counters, overhead included)",
         source_ids=["DIAG-CPU-1", "DIAG-CPU-64", "DIAG-BS-1", "DIAG-BS-64"],
         baseline="paired 1-token vs 64-token diagnostic requests, same server/prompt, no reshaping between pair members",
-        formula="slope=(bytes64-bytes1)/63; intercept=bytes1-slope (model bytes(n)=intercept+slope*n)",
-        attempted=4, valid=4, median=diag_calc['default_cpu_sampled']['decode_rx_bytes_per_token'],
-        range=[diag_calc['backend_sampled']['decode_rx_bytes_per_token'], diag_calc['default_cpu_sampled']['decode_rx_bytes_per_token']],
+        formula="D=(bytes64-bytes1)/63 per direction/mode; B(N)=B1+(N-1)*D with B1 the observed one-token total; zero-token extrapolated intercept = B1-D (mathematical extrapolation only, not measured prefill-traffic)",
+        attempted=4, valid=4,
+        median=None,
+        median_null_reason=("no pooled median: slopes are per-mode point estimates from a single "
+                            "diagnostic pair per mode; pooling the two modes would invent a median "
+                            "across unlike sampling conditions"),
+        range=None,
+        range_null_reason=("no observed range: the two mode slopes are unlike conditions with n=1 pair "
+                           "each, not replicates of one quantity"),
+        point_estimates={"reduction_factor_rx": diag_calc["reduction_factor_rx"]},
+        per_mode_diagnostics={"default_cpu_sampled": cpu_diag, "backend_sampled": bs_diag},
         exclusions="none available: exactly one diagnostic pair per mode exists in recovered record",
-        limitations="n=1 pair per mode; interface counters include Ethernet/IP/TCP/RPC overhead and are not application payload alone; forward-traffic tensor composition unresolved; prefill intercepts: CPU-sampled tx/rx " f"{diag_calc['default_cpu_sampled']['prefill_tx_intercept_bytes']:.2f}/{diag_calc['default_cpu_sampled']['prefill_rx_intercept_bytes']:.2f} B, backend-sampled tx/rx {diag_calc['backend_sampled']['prefill_tx_intercept_bytes']:.2f}/{diag_calc['backend_sampled']['prefill_rx_intercept_bytes']:.2f} B for the 20-token prompt")
+        limitations=("n=1 pair per mode; interface counters include Ethernet/IP/TCP/RPC overhead and are not "
+                     "application payload alone; forward-traffic tensor composition unresolved. B1 includes "
+                     "prompt processing, first-token production, request overhead and any other unresolved "
+                     "fixed traffic. The zero-token extrapolated intercept (B1-D) is a mathematical "
+                     "extrapolation to zero generated tokens, not independently measured prefill-traffic, "
+                     "and no phase attribution is established; no claim that isolated prefill-traffic is "
+                     "identical under both sampling modes is made. Measured prompt-processing throughput "
+                     "(upstream prompt_per_second per profile) is reported separately in per-profile claims "
+                     "and is not an inferred traffic-composition quantity"))
 
+    published_rx_d = 995650.0
+    published_rx_intercept = 30773924.0
+    corrected_rx_d = cpu_diag["decode_rx_bytes_per_additional_decode_interval"]
+    corrected_rx_intercept = cpu_diag["zero_token_extrapolated_intercept_rx_bytes"]
+    orig_delta = published_rx_d - corrected_rx_d
     add("C-PAYLOAD-ORIGINAL", "superseded", "UNVERIFIED", False,
-        "Original published default return slope 995650 B/token and prefill return 30773924 B are superseded: recovered pair yields 995491.81 and 30774082.19 B (difference 158.19 B/token, 0.016%).",
-        metric="original published diagnostic slopes", units="bytes/token; bytes",
+        f"Original published default return D {published_rx_d:.0f} B per additional decode interval and published "
+        f"zero-token extrapolated intercept {published_rx_intercept:.0f} B are superseded: recovered pair yields "
+        f"D_rx {corrected_rx_d:.2f} B and extrapolated intercept {corrected_rx_intercept:.2f} B "
+        f"(difference {orig_delta:.2f} B/interval, {100 * orig_delta / corrected_rx_d:.3f}%).",
+        metric="original published diagnostic slopes", units="bytes per additional decode interval; bytes",
         source_ids=["DIAG-CPU-1", "DIAG-CPU-64"], baseline="recovered diagnostic pair arithmetic",
-        formula="(94485558-31769574)/63", attempted=2, valid=2, median=995650.0, range=[995650.0, 995650.0],
+        formula=(f"({cpu_pair['sixtyfour_token']['lab01_rx_bytes']}-"
+                 f"{cpu_pair['one_token']['lab01_rx_bytes']})/63"),
+        attempted=2, valid=2,
+        median=None,
+        median_null_reason="superseded published point estimate; not an observed distribution statistic",
+        range=None,
+        range_null_reason="superseded published point estimate; no observed range exists",
+        point_estimates={"published_return_d_bytes": published_rx_d,
+                         "published_zero_token_extrapolated_intercept_rx_bytes": published_rx_intercept,
+                         "corrected_return_d_bytes": corrected_rx_d,
+                         "corrected_zero_token_extrapolated_intercept_rx_bytes": corrected_rx_intercept,
+                         "difference_bytes_per_interval": orig_delta},
         exclusions="n/a (superseded arithmetic)", limitations="effect on conclusions is negligible (<0.02%) but exact narration must use corrected derived values")
 
     add("C-LOGITS-SIZE", "corrected", "DERIVED", True,
-        "One FP32 vocab vector is 248320*4 = 993280 B; recovered CPU-sampled return slope exceeds it by 2211.81 B (0.223%), consistent with one full-vocabulary FP32 logits-sized transfer per decode step plus interface/protocol overhead.",
-        metric="FP32 logits vector size vs measured return slope", units="bytes; percent",
-        source_ids=["DIAG-CPU-1", "DIAG-CPU-64"], baseline="248320 vocab (server log geometry)",
-        formula="248320*4; slope-993280; 100*(slope-993280)/993280",
-        attempted=1, valid=1, median=993280.0, range=[993280.0, 993280.0],
+        f"One FP32 vocab vector is {manifest['model']['geometry']['n_vocab']}*4 = {vocab_fp32_bytes} B; recovered CPU-sampled return D "
+        f"{corrected_rx_d:.2f} B exceeds it by {diag_calc['rx_slope_minus_fp32_bytes']:.2f} B "
+        f"({diag_calc['rx_slope_over_fp32_pct']:.3f}%), consistent with one full-vocabulary FP32 "
+        "logits-sized transfer per decode step plus interface/protocol overhead.",
+        metric="FP32 logits vector size vs measured return D", units="bytes; percent",
+        source_ids=["DIAG-CPU-1", "DIAG-CPU-64"], baseline=f"{manifest['model']['geometry']['n_vocab']} vocab (server log geometry, campaign-manifest.json)",
+        formula=f"{manifest['model']['geometry']['n_vocab']}*4; D_rx-{vocab_fp32_bytes}; 100*(D_rx-{vocab_fp32_bytes})/{vocab_fp32_bytes}",
+        attempted=1, valid=1,
+        median=None,
+        median_null_reason="constant geometry-derived size compared against one per-mode point estimate; no sample distribution",
+        range=None, range_null_reason=POINT_RANGE_REASON,
+        point_estimates={"fp32_vocab_bytes": vocab_fp32_bytes,
+                         "cpu_sampled_return_d_bytes": corrected_rx_d,
+                         "excess_bytes": diag_calc["rx_slope_minus_fp32_bytes"],
+                         "excess_pct": diag_calc["rx_slope_over_fp32_pct"]},
         exclusions="none",
         limitations="Traffic volume alone does not identify a tensor (issue #354 prohibition). Tensor placement is INFERRED from pinned upstream source (see C-PLACEMENT), not measured from counters")
 
@@ -525,36 +707,94 @@ def main():
         source_ids=["DIAG-CPU-1", "DIAG-CPU-64", "DIAG-BS-1", "DIAG-BS-64"] + ids("N0") + ids("N2BS"),
         baseline="pinned upstream commit 74e7f44650e264c311e777cd894e24f9847dc050",
         formula="source inspection: src/llama-model.cpp get_layer_buft_list/dev_output; common/arg.cpp -bs; common/common.cpp backend sampler registration; src/llama-sampler.cpp greedy argmax graph",
-        attempted=4, valid=4, median=None, range=None, exclusions="none",
+        attempted=4, valid=4, median=None,
+        median_null_reason="qualitative placement inference; no numerical sample distribution",
+        range=None,
+        range_null_reason="qualitative placement inference; no observed numerical range",
+        exclusions="none",
         limitations="No RPC-level tracing was performed; per-tensor attribution of forward and prefill streams remains unresolved. Wording must say 'consistent with / supported by source placement', not 'counters prove tensor X'")
 
     add("C-BW-MODEL", "corrected", "ESTIMATED", True,
-        f"Serial-transfer model token_time = {cfit*1000:.2f} ms + {Bfit:.0f} B * 8 / rate fits shaped medians with residuals N1 {residuals['N1']['residual_measured_vs_predicted_pct']:+.2f}%, N2 {residuals['N2']['residual_measured_vs_predicted_pct']:+.2f}%, N4 {residuals['N4']['residual_measured_vs_predicted_pct']:+.2f}%. Estimated 90%-of-N0 threshold is {threshold90:.0f} Mbps (interpolation); lowest tested configured rate at/above 90% is 1000 Mbps (achieved 960.4 Mbps, 99.333% of N0).",
+        f"Serial-transfer model token_time = {cfit*1000:.2f} ms + {Bfit:.0f} B * 8 / rate fits shaped medians with residuals N1 {residuals['N1']['residual_measured_vs_predicted_pct']:+.2f}%, N2 {residuals['N2']['residual_measured_vs_predicted_pct']:+.2f}%, N4 {residuals['N4']['residual_measured_vs_predicted_pct']:+.2f}%. Estimated 90%-of-N0 threshold is {threshold90:.0f} Mbps (interpolation); lowest tested configured rate at/above 90% is 1000 Mbps (achieved {rates['N1']} Mbps, {bw_pct['N1']:.3f}% of N0).",
         metric="bandwidth serial-transfer model and 90% threshold", units="tok/s; Mbps (achieved, per direction)",
         source_ids=ids("N4") + ids("N2") + ids("N1") + ids("N0"),
-        baseline="90% of opening N0 median = 5.9239 tok/s",
-        formula="least-squares token_time = c + B*8/rate on N4/N2/N1 medians at achieved mean rates (24.7, 97.3, 960.4 Mbps)",
-        attempted=12, valid=12, median=threshold90, range=[threshold90, threshold90],
+        baseline=f"90% of opening N0 median = {target90:.4f} tok/s",
+        formula=(f"least-squares token_time = c + B*8/rate on N4/N2/N1 medians at achieved mean rates "
+                 f"({rates['N4']}, {rates['N2']}, {rates['N1']} Mbps)"),
+        attempted=n_ids("N4", "N2", "N1", "N0"), valid=n_ids("N4", "N2", "N1", "N0"),
+        median=None,
+        median_null_reason="model-derived point estimate from three per-condition medians; not a sample median",
+        range=None, range_null_reason=POINT_RANGE_REASON,
+        point_estimates={"threshold_90pct_mbps_estimated": threshold90,
+                         "threshold_90pct_mbps_sensitivity_fixed_diag_slope": threshold90_alt,
+                         "c_seconds": cfit, "B_bytes": Bfit},
+        per_condition={p: per_condition(p) for p in ("N4", "N2", "N1", "N0")},
         exclusions="none; N4 first-request anomaly retained in median of 3",
-        limitations="ESTIMATED interpolation between tested 100 and 1000 Mbps configured rates, not a tested rate. Model-form sensitivity: fixing B at diagnostic slope with c from N0 token time gives ~472 Mbps; fitted B (994966 B) agrees with diagnostic return slope (995492 B) within 0.06%. Some transfer/compute overlap is absorbed into fitted c")
+        limitations=(f"ESTIMATED interpolation between tested 100 and 1000 Mbps configured rates, not a tested rate. "
+                     f"Model-form sensitivity: fixing B at the diagnostic return D ({b_diag_rx:.0f} B) with c from the N0 token "
+                     f"time gives ~{threshold90_alt:.0f} Mbps; fitted B ({Bfit:.0f} B) agrees with the diagnostic return D "
+                     f"({b_diag_rx:.0f} B) within {fit_vs_diag_pct:.2f}%. Some transfer/compute overlap is absorbed into fitted c"))
+
+    def chrono(profile):
+        return summary[profile]["decode_tok_s"]["values_in_ts_order"]
+
+    def fmt_vals(vals):
+        return "/".join(f"{v:.4f}" for v in vals)
 
     add("C-MEM24", "corrected", "DERIVED", True,
-        "24 GiB chronology (separate configurations, never pooled): split MEM24WARM warmup 2.2391 tok/s (singleton, first request after resize/reload), then MEM24B1 6.3841/6.3742 tok/s (median 6.3792, n=2); single-VM MEM24B0WARM warmup 1.1191 tok/s (singleton), then MEM24B0 3.6907 then 6.6147 tok/s (n=2, not pooled with warmup).",
+        f"24 GiB chronology (separate configurations, never pooled): split MEM24WARM warmup "
+        f"{fmt_vals(chrono('MEM24WARM'))} tok/s (singleton, first request after resize/reload), then "
+        f"MEM24B1 in chronological order {fmt_vals(chrono('MEM24B1'))} tok/s; single-VM MEM24B0WARM "
+        f"warmup {fmt_vals(chrono('MEM24B0WARM'))} tok/s (singleton), then MEM24B0 in chronological "
+        f"order {fmt_vals(chrono('MEM24B0'))} tok/s (not pooled with warmup). No pooled median across "
+        "the chronological sequence is reported.",
         metric="24 GiB decode chronology by configuration", units="tok/s",
         source_ids=ids("MEM24WARM") + ids("MEM24B1") + ids("MEM24B0WARM") + ids("MEM24B0"),
         baseline="within-configuration chronological sequence from warmup through every subsequent sample",
-        formula="upstream predicted_per_second per attempt; medians only within MEM24B1/MEM24B0 post-warmup pairs",
-        attempted=6, valid=6, median=2.239103801191466, range=[1.1191267826757043, 6.614687819808344],
+        formula=("upstream predicted_per_second per attempt in timestamp order; warmups listed "
+                 "separately from timed samples; per-configuration chronology only"),
+        attempted=n_ids("MEM24WARM", "MEM24B1", "MEM24B0WARM", "MEM24B0"),
+        valid=n_ids("MEM24WARM", "MEM24B1", "MEM24B0WARM", "MEM24B0"),
+        median=None,
+        median_null_reason=("pooled median inapplicable: the chronological attempts span two "
+                            "configurations and include warmups; a pooled median would invent a "
+                            "statistic for a sequence that is not one sample distribution. "
+                            "Per-configuration chronology is reported instead"),
+        range=None,
+        range_null_reason=("pooled range inapplicable for the same reason: min/max across both "
+                           "configurations and warmups is not an observed range of one condition"),
+        per_configuration_chronology={
+            "split": {"warmup_decode_tok_s_in_ts_order": chrono("MEM24WARM"),
+                      "timed_decode_tok_s_in_ts_order": chrono("MEM24B1")},
+            "single_vm": {"warmup_decode_tok_s_in_ts_order": chrono("MEM24B0WARM"),
+                          "timed_decode_tok_s_in_ts_order": chrono("MEM24B0")}},
         exclusions="none; warmups listed explicitly, not excluded silently and not counted as steady-state timed samples",
         limitations="Measured feasibility only: both configurations executed the workload at 24 GiB guest RAM. Single-VM model file (35.17 GB) exceeds guest RAM, so execution necessarily involves file-backed mappings/page cache; guest RSS/HWM and pressure lines are recorded per attempt but host caching cannot be separated from guest file cache in this data. No sustained-duration steady-state, cache-churn, or residency-stability claim is supported (see withdrawn claims)")
 
+    content_lengths = [a["output_check"]["content_length_chars"] for a in sample_attempts]
+    all_identical = all(a["output_check"]["content_equals_b0_reference"] for a in sample_attempts)
+    all_start_85 = all(a["output_check"]["content_stripped_starts_with_85"] for a in sample_attempts)
+    unique_lengths = sorted(set(content_lengths))
     add("C-CORRECTNESS", "corrected", "MEASURED", True,
-        "All 32 committed 64-token contents are byte-identical to one another and to the B0 reference (175 chars each); stripped content begins with '85' and continues with additional generated material. Exact content-text agreement is established; token-ID equivalence is not (no token IDs recorded).",
+        f"All {len(sample_attempts)} committed 64-token contents are byte-identical to one another and to the "
+        f"B0 reference (content length {unique_lengths} chars); stripped content begins with '85' "
+        f"(all_start_with_85={all_start_85}) and continues with additional generated material. Exact "
+        "content-text agreement is established; token-ID equivalence is not (no token IDs recorded).",
         metric="exact output agreement and arithmetic-answer presence", units="attempts; characters",
         source_ids=[a["attempt_id"] for a in sample_attempts],
         baseline="B0 first sample content",
-        formula="string equality over all 32 records; lstrip().startswith('85') as separate presence check",
-        attempted=32, valid=32, median=175, range=[175, 175],
+        formula="string equality over all records; lstrip().startswith('85') as separate presence check",
+        attempted=len(sample_attempts), valid=len(sample_attempts),
+        median=None,
+        median_null_reason=("content length is a constant observed value across records, not a "
+                            "sample distribution; reported as an observation, not a median"),
+        range=None,
+        range_null_reason=("no observed range: lengths are constant across all records; a duplicated "
+                           "point value must not be presented as a range"),
+        point_estimates={"n_contents": len(sample_attempts),
+                         "unique_content_lengths_chars": unique_lengths,
+                         "all_byte_identical": all_identical,
+                         "all_stripped_start_with_85": all_start_85},
         exclusions="none",
         limitations="Instruction adherence (answer-only) is NOT established: output begins with 85 after whitespace but continues with further generated text (additional arithmetic prompts/answers), so exact-output agreement must not be narrated as instruction-following success. Token-ID equivalence: UNVERIFIED (see U-TOKENID)")
 
@@ -562,25 +802,42 @@ def main():
         "Exact serial RPC dependency count per decode token (original: approximately 1 RTT/token as an exact structural count) is withdrawn as an exact claim.",
         metric="serial RPC dependencies per token", units="count (dimensionless)",
         source_ids=ids("N1") + ids("N3"), baseline="N1 matched control",
-        formula="token-time difference 4.664 ms vs measured RTT difference 5.165 ms",
-        attempted=6, valid=6, median=None, range=None, exclusions="none",
-        limitations="Difference is consistent with roughly one round-trip-scale serial term, but qdisc implementations differ (tbf vs netem), achieved rates differ slightly (960.4 vs 956.1 Mbps mean), and no RPC tracing exists. Do not narrate an exact dependency count")
+        formula=f"token-time difference {token_time_diff_ms:.3f} ms vs measured RTT difference {rtt_diff_ms:.3f} ms",
+        attempted=n_ids("N1", "N3"), valid=n_ids("N1", "N3"),
+        median=None, median_null_reason="withdrawn qualitative count claim; no numerical sample distribution",
+        range=None, range_null_reason="withdrawn qualitative count claim; no observed numerical range",
+        exclusions="none",
+        limitations="Difference is consistent with roughly one round-trip-scale serial term, but qdisc implementations differ (tbf vs netem), achieved rates differ slightly, and no RPC tracing exists. Do not narrate an exact dependency count")
 
     add("U-MEM24-STEADY", "withdrawn", "UNVERIFIED", False,
-        "Withdrawn: immediate full-speed split operation at first 24 GiB request, absence of cache churn, sustained single-VM steady state, and proven residency stability. MEM24WARM (2.2391 tok/s) directly contradicts immediate full-speed first-request split operation; only two post-warmup samples per 24 GiB configuration exist.",
+        f"Withdrawn: immediate full-speed split operation at first 24 GiB request, absence of cache churn, sustained single-VM steady state, and proven residency stability. MEM24WARM ({fmt_vals(chrono('MEM24WARM'))} tok/s) directly contradicts immediate full-speed first-request split operation; only {len(chrono('MEM24B1'))} and {len(chrono('MEM24B0'))} post-warmup samples per 24 GiB configuration exist.",
         metric="24 GiB warmup/steady-state characterization", units="tok/s; n/a",
         source_ids=ids("MEM24WARM") + ids("MEM24B1") + ids("MEM24B0WARM") + ids("MEM24B0"),
         baseline="within-configuration chronology",
         formula="per-attempt upstream decode rates",
-        attempted=6, valid=6, median=None, range=None, exclusions="none",
-        limitations="Short post-warmup series (n=2 each) cannot establish sustained steady state, churn absence, or stability. Guest memory vs file-backed mapping vs host caching are not separable in retained counters")
+        attempted=n_ids("MEM24WARM", "MEM24B1", "MEM24B0WARM", "MEM24B0"),
+        valid=n_ids("MEM24WARM", "MEM24B1", "MEM24B0WARM", "MEM24B0"),
+        median=None,
+        median_null_reason="withdrawn claim; chronological attempts span two configurations and include warmups, so no pooled median is reported",
+        range=None,
+        range_null_reason="withdrawn claim; no pooled range across unlike configurations/warmups is reported",
+        exclusions="none",
+        limitations="Short post-warmup series cannot establish sustained steady state, churn absence, or stability. Guest memory vs file-backed mapping vs host caching are not separable in retained counters")
 
     add("U-BS-RECOVERY", "withdrawn", "UNVERIFIED", False,
-        "Withdrawn: any claim that backend sampling recovers unrestricted backend-sampled throughput. The sole unrestricted -bs observation (BS0, 5.1940 tok/s) is a first-request-anomaly singleton below CPU-sampled N0.",
+        f"Withdrawn: any claim that backend sampling recovers unrestricted backend-sampled throughput. The sole unrestricted -bs observation (BS0, {pmed('BS0'):.4f} tok/s) is a first-request-anomaly singleton below CPU-sampled N0 ({pmed('N0'):.4f} tok/s).",
         metric="unrestricted backend-sampled decode rate", units="tok/s",
-        source_ids=ids("BS0") + ids("WARMUPBS"), baseline="N0 CPU-sampled unrestricted median",
+        source_ids=ids("BS0") + ids("WARMUPBS"), baseline=f"N0 CPU-sampled unrestricted median {pmed('N0'):.4f} tok/s",
         formula="upstream predicted_per_second (singleton)",
-        attempted=2, valid=2, median=5.193953776119817, range=[5.193953776119817, 6.147560179735143],
+        attempted=n_ids("BS0", "WARMUPBS"), valid=n_ids("BS0", "WARMUPBS"),
+        median=None,
+        median_null_reason=("no pooled median: one exploratory singleton plus one warmup are unlike "
+                            "attempt kinds, not a timed sample distribution"),
+        range=None,
+        range_null_reason=("no observed range: min/max across a warmup and a singleton would pool "
+                           "unlike attempt kinds"),
+        point_estimates={"bs0_decode_tok_s": pmed("BS0"),
+                         "warmupbs_decode_tok_s": pmed("WARMUPBS")},
         exclusions="none; BS0 labeled exploratory singleton",
         limitations="BS0 remains exploratory. WARMUPBS is a warmup, not a timed sample. No unrestricted -bs triple exists")
 
@@ -589,7 +846,11 @@ def main():
         metric="token-ID agreement", units="n/a",
         source_ids=[a["attempt_id"] for a in sample_attempts], baseline="B0 reference",
         formula="unavailable (field absent)",
-        attempted=32, valid=32, median=None, range=None, exclusions="n/a",
+        attempted=len(sample_attempts), valid=len(sample_attempts), median=None,
+        median_null_reason="unavailable measurement; field absent from retained records, null not zero",
+        range=None,
+        range_null_reason="unavailable measurement; no observed values exist to range over",
+        exclusions="n/a",
         limitations="Byte-identical text under greedy decoding is strong content evidence but is not token-ID evidence")
 
     add("U-FIRSTOUTPUT", "withdrawn", "UNVERIFIED", False,
@@ -597,7 +858,11 @@ def main():
         metric="first observed output time", units="seconds (unavailable)",
         source_ids=[a["attempt_id"] for a in sample_attempts], baseline="n/a",
         formula="unavailable (no streaming timestamps)",
-        attempted=32, valid=32, median=None, range=None, exclusions="n/a",
+        attempted=len(sample_attempts), valid=len(sample_attempts), median=None,
+        median_null_reason="unavailable measurement; field absent from retained records, null not zero",
+        range=None,
+        range_null_reason="unavailable measurement; no observed values exist to range over",
+        exclusions="n/a",
         limitations="Nonstreaming limitation is a historical instrumentation gap; do not retroactively assert TTFT from prompt_ms, predicted_ms, or wall_s")
 
     add("U-CPU-FAULTS", "withdrawn", "UNVERIFIED", False,
@@ -605,11 +870,15 @@ def main():
         metric="CPU utilization; minflt/majflt", units="percent (unavailable); counts (unavailable)",
         source_ids=[a["attempt_id"] for a in sample_attempts], baseline="n/a",
         formula="unavailable (grep pattern cannot match /proc/PID/stat format; fields 10=minflt, 12=majflt would be required)",
-        attempted=32, valid=32, median=None, range=None, exclusions="n/a",
+        attempted=len(sample_attempts), valid=len(sample_attempts), median=None,
+        median_null_reason="unavailable measurement; field absent from retained records, null not zero",
+        range=None,
+        range_null_reason="unavailable measurement; no observed values exist to range over",
+        exclusions="n/a",
         limitations="Memory pressure lines and VmRSS/VmHWM were captured and are in the ledger; they are not CPU utilization or fault evidence")
 
     claim_ledger = {
-        "description": "Narration claim ledger for InferSwarm #354 corrected evidence. Every claim carries metric, units, source attempt IDs, baseline, formula, attempted/valid counts, median, range, exclusions, limitations, classification (MEASURED/DERIVED/ESTIMATED/INFERRED/UNVERIFIED), and approved_for_narration. Withdrawn claims (U-*) must not appear in narration or graphics.",
+        "description": "Narration claim ledger for InferSwarm #354 corrected evidence. Every claim carries metric, units, source attempt IDs, baseline, formula, attempted/valid counts, median, range, exclusions, limitations, classification (MEASURED/DERIVED/ESTIMATED/INFERRED/UNVERIFIED), and approved_for_narration. All numerical values are generated from retained observations by analyze_corrected.py. Median/range are reported only for genuine per-condition distributions (n>=2 within one condition); derived comparisons are point_estimates with per_condition statistics; inapplicable pooled statistics are null with median_null_reason/range_null_reason. Withdrawn claims (U-*) and superseded claims must not appear in narration or graphics.",
         "campaign_id": CAMPAIGN,
         "claims": claims,
     }
@@ -633,10 +902,17 @@ def main():
     lines.append("")
     lines.append(f"Latency matched (N3 vs N1): penalty {latency_penalty_pct:.3f}%, token-time diff {token_time_diff_ms:.3f} ms, measured RTT diff {rtt_diff_ms:.3f} ms.")
     lines.append(f"Backend sampling matched 100 Mbps (N2BS vs N2): decode +{bs_improvement_pct:.3f}%, wall {wall('N2'):.3f} -> {wall('N2BS'):.3f} s ({wall_reduction_pct:.3f}% reduction).")
-    lines.append(f"Diagnostics: CPU-sampled decode tx {diag_calc['default_cpu_sampled']['decode_tx_bytes_per_token']:.2f} B/tok, rx {diag_calc['default_cpu_sampled']['decode_rx_bytes_per_token']:.2f} B/tok; "
-                 f"BS decode tx {diag_calc['backend_sampled']['decode_tx_bytes_per_token']:.2f} B/tok, rx {diag_calc['backend_sampled']['decode_rx_bytes_per_token']:.2f} B/tok; factor {diag_calc['reduction_factor_rx']:.1f}x.")
+    lines.append(f"Diagnostics: CPU-sampled decode tx {diag_calc['default_cpu_sampled']['decode_tx_bytes_per_additional_decode_interval']:.2f} B/interval, rx {diag_calc['default_cpu_sampled']['decode_rx_bytes_per_additional_decode_interval']:.2f} B/interval; "
+                 f"BS decode tx {diag_calc['backend_sampled']['decode_tx_bytes_per_additional_decode_interval']:.2f} B/interval, rx {diag_calc['backend_sampled']['decode_rx_bytes_per_additional_decode_interval']:.2f} B/interval; factor {diag_calc['reduction_factor_rx']:.1f}x.")
+    lines.append("Diagnostic model: B(N) = B1 + (N-1)*D, D = (B64-B1)/63. B1 is the observed one-token request total.")
+    for mode_name, mode_key in (("CPU-sampled", "default_cpu_sampled"), ("Backend-sampled", "backend_sampled")):
+        d = diag_calc[mode_key]
+        lines.append(f"{mode_name}: B1 tx {d['one_token_total_tx_bytes']} B, rx {d['one_token_total_rx_bytes']} B; "
+                     f"D tx {d['decode_tx_bytes_per_additional_decode_interval']:.2f} B/interval, rx {d['decode_rx_bytes_per_additional_decode_interval']:.2f} B/interval; "
+                     f"zero-token extrapolated intercept tx {d['zero_token_extrapolated_intercept_tx_bytes']:.2f} B, rx {d['zero_token_extrapolated_intercept_rx_bytes']:.2f} B "
+                     "(mathematical extrapolation to zero generated tokens only; not independently measured prefill-traffic, no phase attribution established).")
     lines.append(f"Bandwidth model LSQ: c={cfit*1000:.2f} ms B={Bfit:.1f} bytes; 90% threshold estimated {threshold90:.1f} Mbps (interpolation).")
-    lines.append(f"Attempts in ledger: {len(attempts)} (32 samples + 4 diagnostics). All 32 contents byte-identical: True.")
+    lines.append(f"Attempts in ledger: {len(attempts)} ({len(sample_attempts)} samples + {len(attempts) - len(sample_attempts)} diagnostics). All {len(sample_attempts)} contents byte-identical: {all_identical}.")
     (EV / "analysis-summary-corrected.txt").write_text("\n".join(lines) + "\n")
     # analysis-summary.txt is the historical derived filename; regenerate
     # corrected so the defective legacy table is not left as current truth.

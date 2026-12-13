@@ -21,6 +21,9 @@ MEM24B0      2  5.152673  3.6907-6.6147  7.0587  18.726
 
 Latency matched (N3 vs N1): penalty 2.959%, token-time diff 4.664 ms, measured RTT diff 5.165 ms.
 Backend sampling matched 100 Mbps (N2BS vs N2): decode +60.416%, wall 17.520 -> 12.453 s (28.921% reduction).
-Diagnostics: CPU-sampled decode tx 56001.94 B/tok, rx 995491.81 B/tok; BS decode tx 58195.35 B/tok, rx 1307.14 B/tok; factor 761.6x.
+Diagnostics: CPU-sampled decode tx 56001.94 B/interval, rx 995491.81 B/interval; BS decode tx 58195.35 B/interval, rx 1307.14 B/interval; factor 761.6x.
+Diagnostic model: B(N) = B1 + (N-1)*D, D = (B64-B1)/63. B1 is the observed one-token request total.
+CPU-sampled: B1 tx 2535901 B, rx 31769574 B; D tx 56001.94 B/interval, rx 995491.81 B/interval; zero-token extrapolated intercept tx 2479899.06 B, rx 30774082.19 B (mathematical extrapolation to zero generated tokens only; not independently measured prefill-traffic, no phase attribution established).
+Backend-sampled: B1 tx 2568993 B, rx 30775728 B; D tx 58195.35 B/interval, rx 1307.14 B/interval; zero-token extrapolated intercept tx 2510797.65 B, rx 30774420.86 B (mathematical extrapolation to zero generated tokens only; not independently measured prefill-traffic, no phase attribution established).
 Bandwidth model LSQ: c=140.07 ms B=994966.2 bytes; 90% threshold estimated 277.0 Mbps (interpolation).
 Attempts in ledger: 36 (32 samples + 4 diagnostics). All 32 contents byte-identical: True.

@@ -17,7 +17,11 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import shutil
 import statistics
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -145,7 +149,7 @@ class PayloadDiagnosticTests(unittest.TestCase):
         ratio = self.slope(doc["default_cpu_sampled"], "lab01_rx_bytes") / self.slope(bs, "lab01_rx_bytes")
         self.assertAlmostEqual(ratio, 761.6, places=1)
 
-    def test_prefill_intercepts(self):
+    def test_zero_token_extrapolated_intercepts(self):
         doc = self.diag()
         self.assertAlmostEqual(
             self.intercept(doc["default_cpu_sampled"], "lab01_rx_bytes"),
@@ -216,6 +220,225 @@ class BandwidthModelTests(unittest.TestCase):
         n0 = statistics.median(upstream_decode(r) for r in grouped["N0"])
         threshold = slope * 8 / (1 / (0.9 * n0) - intercept) / 1e6
         self.assertAlmostEqual(threshold, 277.0, places=0)
+
+
+
+class DiagnosticInterceptSemanticsTests(unittest.TestCase):
+    """F06: B(N) = B1 + (N-1)*D. B1 is the observed one-token total;
+    the zero-token intercept is an extrapolation, not measured prefill."""
+
+    EXPECTED_B1 = {
+        "default_cpu_sampled": (2535901, 31769574),
+        "backend_sampled": (2568993, 30775728),
+    }
+
+    def chart_diag(self):
+        return json.loads((EV / "chart-data.json").read_text())["diagnostics"]
+
+    def test_b1_plus_n_minus_1_d_reconstruction_both_modes_directions(self):
+        diag = json.loads((EV / "diagnostic.json").read_text())
+        chart = self.chart_diag()
+        for mode, (b1_tx, b1_rx) in self.EXPECTED_B1.items():
+            pair = diag[mode]
+            self.assertEqual(pair["one_token"]["lab01_tx_bytes"], b1_tx, mode)
+            self.assertEqual(pair["one_token"]["lab01_rx_bytes"], b1_rx, mode)
+            entry = chart[mode]
+            for direction, key, b1, b64 in (
+                ("tx", "lab01_tx_bytes", b1_tx, pair["sixtyfour_token"]["lab01_tx_bytes"]),
+                ("rx", "lab01_rx_bytes", b1_rx, pair["sixtyfour_token"]["lab01_rx_bytes"]),
+            ):
+                d = (b64 - b1) / 63.0
+                self.assertAlmostEqual(
+                    entry[f"one_token_total_{direction}_bytes"], b1, msg=f"{mode} B1 {direction}")
+                self.assertAlmostEqual(
+                    entry[f"decode_{direction}_bytes_per_additional_decode_interval"],
+                    d, places=6, msg=f"{mode} D {direction}")
+                # Reconstruction at N=1 and N=64 from the chart-data model.
+                self.assertAlmostEqual(b1 + (1 - 1) * d, b1)
+                self.assertAlmostEqual(b1 + (64 - 1) * d, b64, places=6)
+                # Intercept retained only as zero-token extrapolation: B1 - D.
+                self.assertAlmostEqual(
+                    entry[f"zero_token_extrapolated_intercept_{direction}_bytes"],
+                    b1 - d, places=6, msg=f"{mode} intercept {direction}")
+        # Preserved derived values: slopes and reduction factor.
+        self.assertAlmostEqual(
+            chart["default_cpu_sampled"]["decode_rx_bytes_per_additional_decode_interval"],
+            995491.81, places=2)
+        self.assertAlmostEqual(
+            chart["backend_sampled"]["decode_rx_bytes_per_additional_decode_interval"],
+            1307.14, places=2)
+        self.assertAlmostEqual(chart["reduction_factor_rx"], 761.6, places=1)
+
+    def test_no_unqualified_prefill_attribution_of_intercept(self):
+        chart_text = (EV / "chart-data.json").read_text()
+        ledger_text = (EV / "claim-ledger.json").read_text()
+        summary_text = (EV / "analysis-summary-corrected.txt").read_text()
+        report_text = (ROOT / "docs" / "implementation"
+                       / "issue354-qwen4-network-sensitivity.md").read_text()
+        diag_doc = json.loads((EV / "diagnostic.json").read_text())
+        definitions_text = json.dumps(diag_doc.get("definitions", {}))
+        combined = chr(10).join([chart_text, ledger_text, summary_text,
+                              report_text, definitions_text])
+        for forbidden in (
+            "prefill_tx_intercept", "prefill_rx_intercept",
+            "Prefill intercept", "prefill intercept",
+            "modeled 20-token prompt-processing traffic",
+            "measured prefill traffic intercept",
+            "unchanged prefill traffic intercept",
+            "identical isolated prefill",
+        ):
+            self.assertNotIn(forbidden, combined)
+        # The extrapolated intercept, where retained, must be labeled as
+        # mathematical extrapolation with no established phase attribution.
+        for mode in ("default_cpu_sampled", "backend_sampled"):
+            semantics = self.chart_diag()[mode][
+                "zero_token_extrapolated_intercept_semantics"].lower()
+            self.assertIn("extrapolat", semantics, mode)
+            self.assertIn("prefill", semantics, mode)
+        self.assertIn("extrapolat", definitions_text.lower())
+        # Measured prompt-processing throughput is reported separately
+        # from inferred traffic composition (prompt tok/s medians exist).
+        summary = json.loads((EV / "summary-corrected.json").read_text())
+        for profile in ("N2", "N2BS"):
+            self.assertIn("prompt_tok_s_upstream", summary[profile])
+
+
+class ClaimLedgerStatisticalIntegrityTests(unittest.TestCase):
+    """F07: generated statistics; no invented pooled medians; no point
+    estimate duplicated as an observed range; null + reason."""
+
+    def claims(self):
+        doc = json.loads((EV / "claim-ledger.json").read_text())
+        return {c["claim_id"]: c for c in doc["claims"]}
+
+    def test_no_invented_pooled_median_for_chronological_mem24(self):
+        claim = self.claims()["C-MEM24"]
+        self.assertIsNone(claim["median"])
+        self.assertTrue(claim.get("median_null_reason"))
+        self.assertIsNone(claim["range"])
+        self.assertTrue(claim.get("range_null_reason"))
+        chrono = claim["per_configuration_chronology"]
+        grouped = by_profile(load_samples())
+        self.assertEqual(
+            chrono["split"]["warmup_decode_tok_s_in_ts_order"],
+            [upstream_decode(r) for r in grouped["MEM24WARM"]])
+        self.assertEqual(
+            chrono["split"]["timed_decode_tok_s_in_ts_order"],
+            [upstream_decode(r) for r in grouped["MEM24B1"]])
+        self.assertEqual(
+            chrono["single_vm"]["warmup_decode_tok_s_in_ts_order"],
+            [upstream_decode(r) for r in grouped["MEM24B0WARM"]])
+        self.assertEqual(
+            chrono["single_vm"]["timed_decode_tok_s_in_ts_order"],
+            [upstream_decode(r) for r in grouped["MEM24B0"]])
+
+    def test_no_duplicated_point_estimate_masquerading_as_range(self):
+        claims = self.claims()
+        for cid in ("C-LATENCY", "C-BS100", "C-BW-MODEL", "C-PAYLOAD",
+                    "C-LOGITS-SIZE", "C-BS-UNRESTRICTED", "C-PAYLOAD-ORIGINAL"):
+            claim = claims[cid]
+            self.assertIsNone(claim["range"], cid)
+            self.assertTrue(claim.get("range_null_reason"), cid)
+            self.assertTrue(claim.get("point_estimates"), cid)
+        # Generic invariant across every claim: a present range is a real
+        # observed range (lo < hi), and every null statistic has a reason.
+        for cid, claim in claims.items():
+            if claim.get("median") is None:
+                self.assertTrue(claim.get("median_null_reason"), cid)
+            if claim.get("range") is None:
+                self.assertTrue(claim.get("range_null_reason"), cid)
+            else:
+                self.assertLess(claim["range"][0], claim["range"][1], cid)
+
+    def test_payload_claim_uses_per_mode_diagnostics_not_pooled_median(self):
+        claim = self.claims()["C-PAYLOAD"]
+        self.assertIsNone(claim["median"])
+        per_mode = claim["per_mode_diagnostics"]
+        self.assertAlmostEqual(
+            per_mode["default_cpu_sampled"]["decode_rx_bytes_per_additional_decode_interval"],
+            995491.81, places=2)
+        self.assertAlmostEqual(
+            per_mode["backend_sampled"]["decode_rx_bytes_per_additional_decode_interval"],
+            1307.14, places=2)
+        self.assertEqual(
+            per_mode["default_cpu_sampled"]["one_token_total_rx_bytes"], 31769574)
+        self.assertEqual(
+            per_mode["backend_sampled"]["one_token_total_tx_bytes"], 2568993)
+
+    def test_comparison_claims_carry_per_condition_statistics(self):
+        claims = self.claims()
+        for cid, profiles in (("C-LATENCY", ("N1", "N3")),
+                              ("C-BS100", ("N2", "N2BS"))):
+            per_condition = claims[cid]["per_condition"]
+            for profile in profiles:
+                self.assertIn(profile, per_condition)
+                self.assertIn("decode_median_tok_s", per_condition[profile])
+                self.assertIn("decode_range_tok_s", per_condition[profile])
+                self.assertIn("n", per_condition[profile])
+
+
+class MutationRegenerationTests(unittest.TestCase):
+    """F07 item 5: changing a source measurement in an isolated fixture
+    changes the calculated statistics and the generated narrative."""
+
+    def _prepare_fixture(self, dest):
+        dest.mkdir(parents=True)
+        for path in EV.glob("samples-*.json"):
+            shutil.copy2(path, dest / path.name)
+        for name in ("diagnostic.json", "network-calibration.json",
+                     "campaign-manifest.json", "analyze_corrected.py"):
+            shutil.copy2(EV / name, dest / name)
+
+    def _regenerate(self, dest):
+        proc = subprocess.run(
+            [sys.executable, "analyze_corrected.py"], cwd=dest,
+            capture_output=True, text=True, timeout=120)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_source_mutation_changes_statistics_and_narrative(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "ev"
+            self._prepare_fixture(dest)
+            self._regenerate(dest)
+            base_chart = json.loads((dest / "chart-data.json").read_text())
+            base_claims = {c["claim_id"]: c for c in
+                           json.loads((dest / "claim-ledger.json").read_text())["claims"]}
+            base_summary_txt = (dest / "analysis-summary-corrected.txt").read_text()
+
+            # Mutate one diagnostic source measurement: +63000 B on the
+            # CPU-sampled 64-token return total => D_rx increases by 1000.
+            diag = json.loads((dest / "diagnostic.json").read_text())
+            diag["default_cpu_sampled"]["sixtyfour_token"]["lab01_rx_bytes"] += 63000
+            (dest / "diagnostic.json").write_text(json.dumps(diag, indent=1) + "\n")
+            self._regenerate(dest)
+            mut_chart = json.loads((dest / "chart-data.json").read_text())
+            base_d = base_chart["diagnostics"]["default_cpu_sampled"][
+                "decode_rx_bytes_per_additional_decode_interval"]
+            mut_d = mut_chart["diagnostics"]["default_cpu_sampled"][
+                "decode_rx_bytes_per_additional_decode_interval"]
+            self.assertAlmostEqual(mut_d - base_d, 1000.0, places=6)
+            mut_claims = {c["claim_id"]: c for c in
+                          json.loads((dest / "claim-ledger.json").read_text())["claims"]}
+            self.assertNotEqual(base_claims["C-PAYLOAD"]["claim"],
+                                mut_claims["C-PAYLOAD"]["claim"])
+            self.assertIn(f"{mut_d:.2f}", mut_claims["C-PAYLOAD"]["claim"])
+            self.assertNotEqual(
+                base_summary_txt,
+                (dest / "analysis-summary-corrected.txt").read_text())
+
+            # Mutate one timed sample decode measurement: N0 median moves.
+            base_summary = json.loads((dest / "summary-corrected.json").read_text())
+            n0_path = dest / "samples-N0.json"
+            rows = [json.loads(l) for l in n0_path.read_text().splitlines() if l.strip()]
+            for row in rows:
+                row["timings"]["predicted_per_second"] *= 2.0
+                row["timings"]["predicted_ms"] /= 2.0
+            n0_path.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+            self._regenerate(dest)
+            mut_summary = json.loads((dest / "summary-corrected.json").read_text())
+            self.assertAlmostEqual(
+                mut_summary["N0"]["decode_tok_s"]["median"],
+                2.0 * base_summary["N0"]["decode_tok_s"]["median"], places=9)
 
 
 if __name__ == "__main__":
