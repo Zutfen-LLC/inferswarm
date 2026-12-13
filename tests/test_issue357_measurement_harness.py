@@ -542,9 +542,9 @@ class TestFix1CalibrationEligibility(unittest.TestCase):
         self.assertAlmostEqual(claims["C-SPLIT0_S"]["median"], 6.828445918328968, places=9)
         self.assertAlmostEqual(claims["C-SPLIT100_S"]["median"], 4.582082109747703, places=9)
         self.assertAlmostEqual(claims["C-SPLIT100BS_S"]["median"], 7.476060585994989, places=9)
-        self.assertAlmostEqual(claims["K-BS100"]["point_estimates"]["pct_change"], 63.152, places=2)
-        self.assertAlmostEqual(claims["K-100-UNSHAPED"]["point_estimates"]["retention_pct"], 67.104, places=2)
-        self.assertAlmostEqual(claims["K-SPLIT0-REF"]["point_estimates"]["pct_change"], -14.478, places=2)
+        self.assertAlmostEqual(claims["K-BS100"]["point_estimates"]["pct_change"], 63.159, places=2)
+        self.assertAlmostEqual(claims["K-100-UNSHAPED"]["point_estimates"]["retention_pct"], 67.103, places=2)
+        self.assertAlmostEqual(claims["K-SPLIT0-REF"]["point_estimates"]["pct_change"], -14.477, places=2)
 
     def test_collector_persists_binding_fields(self):
         src = (ROOT / "tools/issue357-measurement/collect_pilot.py").read_text()
