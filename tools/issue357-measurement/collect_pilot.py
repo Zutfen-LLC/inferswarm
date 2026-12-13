@@ -140,7 +140,8 @@ def main():
     cfg = json.loads(Path(a.config).read_text())
     plan = json.loads(Path(a.plan).read_text())
     guests = Guests(cfg); led = M.AppendOnlyLedger(a.ledger)
-    pilot_start = time.monotonic(); seq = 0
+    pilot_start = time.monotonic()
+    seq = len({r.get("attempt_id") for r in M.read_ledger(a.ledger)}) if Path(a.ledger).exists() else 0
     calib = {}
     for step in plan:
         if step.get("action") == "server":

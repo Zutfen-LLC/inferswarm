@@ -127,6 +127,9 @@ class TestManifestLedgerTiming(unittest.TestCase):
             with self.assertRaises(ValueError): led.reserve_attempt("a1")
             rows = [json.loads(l) for l in p.read_text().splitlines()]
             self.assertEqual([r["status"] for r in rows], ["started", "failed"])
+            # lifecycle rows collapse to the final row per attempt in analysis
+            latest = M.latest_by_attempt(M.read_ledger(p))
+            self.assertEqual(len(latest), 1); self.assertEqual(latest[0]["status"], "failed")
             # torn last line is detected, not silently dropped
             p.write_text(p.read_text() + '{"attempt_id":"a2","sta')
             with self.assertRaises(ValueError): M.read_ledger(p)
@@ -218,6 +221,7 @@ class TestAnalysisClaims(unittest.TestCase):
         rows = [{"attempt_id": "s1", "attempt_kind": "sample", "condition_label": "S", "status": "valid", "decode_tok_s": 3.0}]
         s = M.condition_stats(rows, cond_key="condition_label")["S"]
         self.assertIsNone(s["median"]); self.assertIsNone(s["range"])
+        self.assertEqual(s.get("point_estimate"), 3.0)
         self.assertFalse(M.narration_eligible(s))
 
     def test_retention_uses_frozen_median_denominator(self):

@@ -104,14 +104,27 @@ class AppendOnlyLedger:
 
 
 def read_ledger(path):
+    """Rows may repeat an attempt_id as lifecycle updates (started -> final);
+    the LAST row per attempt_id is authoritative (see latest_by_attempt).
+    Torn/invalid lines are still rejected."""
     rows = []
     for ln, line in enumerate(Path(path).read_text().splitlines(), 1):
         if not line.strip(): continue
         try: rows.append(json.loads(line))
         except Exception as e: raise ValueError(f"torn/invalid ledger line {ln}: {e}") from e
-    ids = [r.get("attempt_id") for r in rows]
-    if len(ids) != len(set(ids)): raise ValueError("duplicate attempt_id in ledger")
     return rows
+
+
+def latest_by_attempt(rows):
+    seen = {}
+    order = []
+    for r in rows:
+        aid = r.get("attempt_id")
+        if aid is None:
+            order.append(r); continue
+        if aid not in seen: order.append(aid)
+        seen[aid] = r
+    return [seen[x] if isinstance(x, str) else x for x in order]
 
 
 # ---------- timing ----------
@@ -239,6 +252,7 @@ def _cond_of(row, cond_key):
 
 
 def condition_stats(rows, value_key="decode_tok_s", kind_key="attempt_kind", cond_key="condition_label"):
+    rows = latest_by_attempt(rows)  # started/final lifecycle rows collapse to the final row
     groups = {}
     for r in rows: groups.setdefault(str(_cond_of(r, cond_key)), []).append(r)
     out = {}
