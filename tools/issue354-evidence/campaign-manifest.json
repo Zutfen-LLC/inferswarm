@@ -1,0 +1,78 @@
+{
+  "description": "Reconstructed campaign manifest for InferSwarm #354 Episode 001. No single contemporaneous manifest file was saved during the original run; this file is a post-hoc reconstruction (offline correction, 2026-12-13) assembled only from retained evidence files and contemporaneous session tool output. Every field records its source; unavailable fields are null with a reason. Sanitized: guest addresses, MAC addresses, IPv6 addresses and SSH keys from raw logs are replaced by role labels or omitted.",
+  "reconstructed": true,
+  "reconstruction_sources": [
+    "retained evidence files under the original run evidence directory (SHA256SUMS verified byte-for-byte)",
+    "contemporaneous Hermes session local-adb56930f7cde8dfc6a66aecf059569e534953dea0a9564d7a5a0e52411dfc3c tool calls/outputs (message ids cited in diagnostic.json and network-calibration.json)",
+    "issue #354 body (protocol and Episode 001 logging requirements)"
+  ],
+  "campaign_id": "inferswarm354-20261213",
+  "issue": "Zutfen-LLC/inferswarm#354",
+  "pr": "Zutfen-LLC/inferswarm#355 (draft, research/354-qwen4-network)",
+  "experiment_clock": {
+    "start_utc": "2026-12-13T16:08:22Z",
+    "source": "lifecycle registration record for run inferswarm354-20261213",
+    "budget_minutes": 120,
+    "new_work_stop_minute": 110,
+    "vm_powerdown": "approximately minute 66 (per original final report); exact shutdown timestamps partially recorded in session output",
+    "clock_note": "Original dispatch required UTC chronology plus host-local monotonic elapsed time. The harness recorded UTC timestamps (time.gmtime) and controller-side elapsed minutes derived from date +%s differences in shell commands; guest monotonic clocks were not recorded. Cross-guest clock subtraction was not performed."
+  },
+  "source_and_build": {
+    "inferswarm_base": "1b44cc0e98a1147fb7532068316501c5fbe47037",
+    "upstream_llama_cpp": {
+      "version_label": "b12969",
+      "commit": "74e7f44650e264c311e777cd894e24f9847dc050",
+      "build": "CPU-only + RPC (GGML_RPC=ON, GGML_NATIVE=ON, RDMA off, Release), built inside each guest",
+      "sha256": {
+        "llama-server": "7d9bc975261b05d8e3c7f318aa5ebcdf91627a684f71f6bbe20d003864c81d78",
+        "ggml-rpc-server": "eafae0868fb76ed5b273723db02123496f986437f5242fff1c827331f295052b",
+        "llama-cli": "d86c8feb03c4a2d4eba5041e5b8a7ce042e0d3d8ec846be272bc7368923643b3"
+      },
+      "source": "build-lab01-rpc.log / build-lab02.log in retained evidence"
+    },
+    "infer_swarm_runtime_pins_modified": false
+  },
+  "model": {
+    "repo": "Xylolabs/Qwen4-35B-A3B-GGUF",
+    "revision": "a35c2735aae6bc52f038dd1cbc33aa417c596224",
+    "file": "Qwen4-35B-A3B-Q4_K_M.gguf",
+    "bytes": 35173707360,
+    "sha256": "f407d44ed39ee70442c97ca9b37d7f6594427562114ac562631562214367a752",
+    "geometry": {"arch": "qwen4exp", "n_layer": 40, "embedding_length": 2048, "n_expert": 256, "n_vocab": 248320, "context_length": 1048576},
+    "source": "model-sha-lab01.txt, model-sha-lab02.txt, b1-placement.log (n_vocab, server log geometry in report)"
+  },
+  "guests": {
+    "count": 2,
+    "os": "Debian 13",
+    "vcpu_per_guest": 8,
+    "cpu": "host (Intel Xeon Silver 4210R flags incl. AVX-512F/BW/CD/DQ/VL + VNNI in both guests)",
+    "memory_gib_phase_primary": 48,
+    "memory_gib_phase_24": 24,
+    "disk": "100 GB thin, virtio-scsi",
+    "network": "management NIC (existing LAN bridge, SSH) + isolated port-less runtime bridge for RPC data net (guest-local only); RPC bound to data-net address port 50052",
+    "roles": {"lab01": "main (llama-server, CPU device)", "lab02": "RPC worker (ggml-rpc-server)"},
+    "sanitization": "IP addresses, MAC addresses, IPv6 addresses and SSH public keys present in raw retained logs (vm-configs.txt, guest*_setup.log) are NOT copied into this file."
+  },
+  "workload": {
+    "endpoint": "/completion (raw completion, no chat template)",
+    "prompt": "What is 37 + 48? Answer with only the resulting number, nothing else.",
+    "prompt_tokens": 20,
+    "sampling": {"temperature": 0, "top_p": 1, "seed": 354, "ignore_eos": true, "cache_prompt": false},
+    "max_tokens_timed": 64,
+    "stream": false,
+    "server_flags": "-c 4096 -b 512 -ub 128 -t 8 per guest; split mode -sm layer -ngl 20 (layers 0-20 main, 21-39 + output projection worker); phase 7 adds -bs",
+    "timing_definition_corrected": "decode rate = upstream timings.predicted_per_second = (predicted_n - 1) / (predicted_ms/1000); first token is produced by prompt-batch logits and is not a decode step (upstream server-common.h n_gen_steps = n_gen-1)"
+  },
+  "planned_order": "B0 local reference -> split warmup -> N0 unshaped -> (diagnostics) -> N1 1000 Mbps -> N2 100 Mbps -> N3 1000 Mbps +5ms RTT -> N0R unshaped bracket -> BS relaunch (-bs) warmup/BS0 -> diagnostic pair -> N2BS 100 Mbps -> N4 25 Mbps after no-bs relaunch -> 24 GiB resize -> MEM24 split warmup+B1 -> MEM24 single-VM warmup+B0 -> shutdown",
+  "actual_order_source": "sample timestamps in samples-*.json (UTC, recorded after each completion by harness) plus launch txt timestamps; see attempt-ledger.jsonl ordering and evidence-audit notes. Deviations: N0 was sampled once before its validate_net re-check (extra traffic anomaly retained); BS0 singleton preceded the -bs diagnostic pair; N4 required a no-bs server relaunch at 17:02:16Z.",
+  "missing_or_incomplete_records": [
+    "No standalone campaign manifest, append-only event log, or per-attempt JSONL was saved during the original run (Episode 001 gap); attempt-ledger.jsonl in this correction is reconstructed post-hoc from committed samples plus recovered diagnostic output, with reconstructed/source labels per record.",
+    "No 1-token diagnostic files were saved; values recovered from session tool output (diagnostic.json).",
+    "No iperf3/ping calibration files were saved; values recovered from session tool output (network-calibration.json). Phase-8 and BS0 calibrations are null (not recorded).",
+    "CPU utilization per attempt was not recorded (no /proc/stat or load snapshots in samples).",
+    "Page-fault counters were attempted via grep for named fields from /proc/PID/stat, which contains unnamed numeric fields; no fault values appear in any sample (verified).",
+    "First-observed-output/TTFT cannot be derived: stream=false returns only the completed response; per-token arrival times do not exist.",
+    "Token IDs were not recorded (only content text and timings), so token-ID equivalence cannot be claimed.",
+    "Guest monotonic clocks and exact per-request start times were not recorded; sample ts is post-completion UTC."
+  ]
+}

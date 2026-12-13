@@ -242,7 +242,8 @@
     "test_run_full_cpu_suite",
     "test_merge_validation",
     "test_cross_cutting_smoke",
-    "test_ci_test_retention"
+    "test_ci_test_retention",
+    "test_issue354_evidence_correction"
    ]
   }
  },
@@ -1942,6 +1943,9 @@
   ],
   "tests/test_issue314_demand_integration.py": [
    "issue-99-103"
+  ],
+  "tests/test_issue354_evidence_correction.py": [
+   "repo-integrity"
   ],
   "tests/test_moe_native_cache.py": [
    "moe-overlap-prototype"

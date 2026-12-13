@@ -1,0 +1,1422 @@
+{
+ "campaign_id": "inferswarm354-20261213",
+ "claims": [
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "baseline": null,
+   "claim": "B0 median decode rate is 5.9032 tok/s (range 5.4699--5.9275, n=3).",
+   "claim_id": "C-B0",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "median of upstream predicted_per_second over valid samples",
+   "limitations": null,
+   "median": 5.903201549824661,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "point_estimates": null,
+   "range": [
+    5.46991235637573,
+    5.927511055984213
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "I354-A001",
+    "I354-A002",
+    "I354-A003"
+   ],
+   "status": "corrected",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "baseline": null,
+   "claim": "N0 median decode rate is 6.5821 tok/s (range 6.4532--7.2895, n=3).",
+   "claim_id": "C-N0",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "median of upstream predicted_per_second over valid samples",
+   "limitations": null,
+   "median": 6.5820899451993995,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "point_estimates": null,
+   "range": [
+    6.4532286885963765,
+    7.289478979283184
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "I354-A005",
+    "I354-A008",
+    "I354-A009"
+   ],
+   "status": "corrected",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "baseline": null,
+   "claim": "N1 median decode rate is 6.5382 tok/s (range 6.3286--6.6227, n=3).",
+   "claim_id": "C-N1",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "median of upstream predicted_per_second over valid samples",
+   "limitations": null,
+   "median": 6.538154907777769,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "point_estimates": null,
+   "range": [
+    6.328602753002469,
+    6.622656486277067
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "I354-A010",
+    "I354-A011",
+    "I354-A012"
+   ],
+   "status": "corrected",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "baseline": null,
+   "claim": "N2 median decode rate is 4.6319 tok/s (range 4.6147--4.8006, n=3).",
+   "claim_id": "C-N2",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "median of upstream predicted_per_second over valid samples",
+   "limitations": null,
+   "median": 4.6319265314693086,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "point_estimates": null,
+   "range": [
+    4.614664524876338,
+    4.800631671687391
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "I354-A013",
+    "I354-A014",
+    "I354-A015"
+   ],
+   "status": "corrected",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "baseline": null,
+   "claim": "N3 median decode rate is 6.3447 tok/s (range 6.1355--6.3608, n=3).",
+   "claim_id": "C-N3",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "median of upstream predicted_per_second over valid samples",
+   "limitations": null,
+   "median": 6.344677953210921,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "point_estimates": null,
+   "range": [
+    6.135505263240932,
+    6.360791355139337
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "I354-A016",
+    "I354-A017",
+    "I354-A018"
+   ],
+   "status": "corrected",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "baseline": null,
+   "claim": "N4 median decode rate is 2.1564 tok/s (range 1.5696--2.1691, n=3).",
+   "claim_id": "C-N4",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "median of upstream predicted_per_second over valid samples",
+   "limitations": null,
+   "median": 2.1564130594839357,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "point_estimates": null,
+   "range": [
+    1.5695541962828672,
+    2.169124204051924
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "I354-A028",
+    "I354-A029",
+    "I354-A030"
+   ],
+   "status": "corrected",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 2,
+   "baseline": null,
+   "claim": "N0R median decode rate is 6.5963 tok/s (range 6.3398--6.8529, n=2).",
+   "claim_id": "C-N0R",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "median of upstream predicted_per_second over valid samples",
+   "limitations": "bracket repeat with n=2 recorded (planned repeat count was 3 where feasible); reported separately from opening N0",
+   "median": 6.596325683264766,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "point_estimates": null,
+   "range": [
+    6.339775753074791,
+    6.85287561345474
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "I354-A019",
+    "I354-A020"
+   ],
+   "status": "corrected",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 2
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "baseline": null,
+   "claim": "N2BS median decode rate is 7.4304 tok/s (range 7.3049--7.4337, n=3).",
+   "claim_id": "C-N2BS",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "median of upstream predicted_per_second over valid samples",
+   "limitations": null,
+   "median": 7.430353702527558,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "point_estimates": null,
+   "range": [
+    7.3048856350583495,
+    7.433720417775087
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "I354-A025",
+    "I354-A026",
+    "I354-A027"
+   ],
+   "status": "corrected",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "baseline": null,
+   "claim": "BS0 single observed decode rate is 5.1940 tok/s (n=1; no median or range statistic for a single observation).",
+   "claim_id": "C-BS0",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "single observed upstream predicted_per_second value",
+   "limitations": "singleton/warmup profile; exploratory, not a timed comparison group",
+   "median": null,
+   "median_null_reason": "single observation; a median over n=1 is reported as a point estimate, not a median",
+   "metric": "decode rate",
+   "point_estimates": {
+    "decode_tok_s": 5.193953776119817
+   },
+   "range": null,
+   "range_null_reason": "single observation; no observed range exists",
+   "source_ids": [
+    "I354-A022"
+   ],
+   "status": "reported-exploratory",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 1
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "baseline": null,
+   "claim": "WARMUP single observed decode rate is 6.3485 tok/s (n=1; no median or range statistic for a single observation).",
+   "claim_id": "C-WARMUP",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "single observed upstream predicted_per_second value",
+   "limitations": "singleton/warmup profile; exploratory, not a timed comparison group",
+   "median": null,
+   "median_null_reason": "single observation; a median over n=1 is reported as a point estimate, not a median",
+   "metric": "decode rate",
+   "point_estimates": {
+    "decode_tok_s": 6.348503199292918
+   },
+   "range": null,
+   "range_null_reason": "single observation; no observed range exists",
+   "source_ids": [
+    "I354-A004"
+   ],
+   "status": "reported-exploratory",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 1
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "baseline": null,
+   "claim": "WARMUPBS single observed decode rate is 6.1476 tok/s (n=1; no median or range statistic for a single observation).",
+   "claim_id": "C-WARMUPBS",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "single observed upstream predicted_per_second value",
+   "limitations": "singleton/warmup profile; exploratory, not a timed comparison group",
+   "median": null,
+   "median_null_reason": "single observation; a median over n=1 is reported as a point estimate, not a median",
+   "metric": "decode rate",
+   "point_estimates": {
+    "decode_tok_s": 6.147560179735143
+   },
+   "range": null,
+   "range_null_reason": "single observation; no observed range exists",
+   "source_ids": [
+    "I354-A021"
+   ],
+   "status": "reported-exploratory",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 1
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "baseline": null,
+   "claim": "MEM24WARM single observed decode rate is 2.2391 tok/s (n=1; no median or range statistic for a single observation).",
+   "claim_id": "C-MEM24WARM",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "single observed upstream predicted_per_second value",
+   "limitations": "singleton/warmup profile; exploratory, not a timed comparison group",
+   "median": null,
+   "median_null_reason": "single observation; a median over n=1 is reported as a point estimate, not a median",
+   "metric": "decode rate",
+   "point_estimates": {
+    "decode_tok_s": 2.239103801191466
+   },
+   "range": null,
+   "range_null_reason": "single observation; no observed range exists",
+   "source_ids": [
+    "I354-A031"
+   ],
+   "status": "reported-exploratory",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 1
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 2,
+   "baseline": null,
+   "claim": "MEM24B1 median decode rate is 6.3792 tok/s (range 6.3742--6.3841, n=2).",
+   "claim_id": "C-MEM24B1",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "median of upstream predicted_per_second over valid samples",
+   "limitations": null,
+   "median": 6.379156030699113,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "point_estimates": null,
+   "range": [
+    6.3742136952105986,
+    6.384098366187626
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "I354-A032",
+    "I354-A033"
+   ],
+   "status": "corrected",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 2
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "baseline": null,
+   "claim": "MEM24B0WARM single observed decode rate is 1.1191 tok/s (n=1; no median or range statistic for a single observation).",
+   "claim_id": "C-MEM24B0WARM",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "single observed upstream predicted_per_second value",
+   "limitations": "singleton/warmup profile; exploratory, not a timed comparison group",
+   "median": null,
+   "median_null_reason": "single observation; a median over n=1 is reported as a point estimate, not a median",
+   "metric": "decode rate",
+   "point_estimates": {
+    "decode_tok_s": 1.1191267826757043
+   },
+   "range": null,
+   "range_null_reason": "single observation; no observed range exists",
+   "source_ids": [
+    "I354-A034"
+   ],
+   "status": "reported-exploratory",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 1
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 2,
+   "baseline": null,
+   "claim": "MEM24B0 median decode rate is 5.1527 tok/s (range 3.6907--6.6147, n=2).",
+   "claim_id": "C-MEM24B0",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups/singletons are separate profiles and never pooled into timed profiles",
+   "formula": "median of upstream predicted_per_second over valid samples",
+   "limitations": null,
+   "median": 5.152672671040072,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "point_estimates": null,
+   "range": [
+    3.6906575222718,
+    6.614687819808344
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "I354-A035",
+    "I354-A036"
+   ],
+   "status": "corrected",
+   "units": "tok/s (upstream predicted_per_second; (n-1)/predicted_ms)",
+   "valid": 2
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 6,
+   "baseline": "N1 median decode 6.5382 tok/s (1000 Mbps tbf, measured RTT avg 0.225 ms, achieved 960.4/960.4 Mbps)",
+   "claim": "At equal configured 1000 Mbps, adding 5 ms RTT (N3, netem) vs no added delay (N1, tbf) reduces median decode by 2.959%; median token time increases by 4.664 ms.",
+   "claim_id": "C-LATENCY",
+   "classification": "DERIVED",
+   "exclusions": "none",
+   "formula": "100*(medN1-medN3)/medN1; 1000/medN3 - 1000/medN1",
+   "limitations": "qdisc implementations differ (N1 tbf vs N3 netem+rate); achieved rates 960.4/960.4 (N1) vs 956.8/955.4 Mbps (N3); measured RTT difference is 5.165 ms while token-time difference is 4.664 ms, consistent with roughly one serial round trip per token but NOT an exact serial dependency count",
+   "median": null,
+   "median_null_reason": "no pooled median: this claim is a derived point estimate from per-condition statistics, not a sample distribution over one condition",
+   "metric": "decode penalty and token-time difference, N3 vs matched N1",
+   "per_condition": {
+    "N1": {
+     "attempt_ids": [
+      "I354-A010",
+      "I354-A011",
+      "I354-A012"
+     ],
+     "decode_median_tok_s": 6.538154907777769,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      6.328602753002469,
+      6.622656486277067
+     ],
+     "decode_values_in_ts_order": [
+      6.622656486277067,
+      6.538154907777769,
+      6.328602753002469
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 15.092460184203478,
+     "wall_median_s": 10.957
+    },
+    "N3": {
+     "attempt_ids": [
+      "I354-A016",
+      "I354-A017",
+      "I354-A018"
+     ],
+     "decode_median_tok_s": 6.344677953210921,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      6.135505263240932,
+      6.360791355139337
+     ],
+     "decode_values_in_ts_order": [
+      6.344677953210921,
+      6.360791355139337,
+      6.135505263240932
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 13.215608691112898,
+     "wall_median_s": 11.459
+    }
+   },
+   "point_estimates": {
+    "decode_penalty_pct": 2.9591980810471257,
+    "measured_rtt_difference_ms": 5.165,
+    "token_time_difference_ms": 4.664063492063519
+   },
+   "range": null,
+   "range_null_reason": "no observed range: a single derived point estimate must not be duplicated as a range; per-condition ranges are reported in per_condition",
+   "source_ids": [
+    "I354-A010",
+    "I354-A011",
+    "I354-A012",
+    "I354-A016",
+    "I354-A017",
+    "I354-A018"
+   ],
+   "status": "corrected",
+   "units": "percent; ms/token",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 6,
+   "baseline": "N2 median decode 4.6319 tok/s, median wall 17.520 s (100 Mbps tbf, achieved 97.5/97.1 Mbps)",
+   "claim": "Matched 100 Mbps comparison (N2BS vs N2, both tbf): backend sampling improves median decode by 60.416% (4.6319 -> 7.4304 tok/s); median wall time 17.520 s -> 12.453 s (28.921% reduction).",
+   "claim_id": "C-BS100",
+   "classification": "DERIVED",
+   "exclusions": "none",
+   "formula": "100*(medN2BS-medN2)/medN2; wall from harness time.time() wall_s medians",
+   "limitations": "wall_s is controller wall-clock (time.time) including prompt+decode+HTTP overhead; decode medians are upstream server timings. Measured prompt-processing throughput (upstream prompt_per_second median) at 100 Mbps is essentially unchanged (N2 5.1333 vs N2BS 5.1469 tok/s); that is a throughput measurement reported separately from inferred traffic composition, and no claim that isolated prefill-traffic is identical under both sampling modes is made",
+   "median": null,
+   "median_null_reason": "no pooled median: this claim is a derived point estimate from per-condition statistics, not a sample distribution over one condition",
+   "metric": "backend-sampling decode improvement and wall-time reduction at 100 Mbps",
+   "per_condition": {
+    "N2": {
+     "attempt_ids": [
+      "I354-A013",
+      "I354-A014",
+      "I354-A015"
+     ],
+     "decode_median_tok_s": 4.6319265314693086,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      4.614664524876338,
+      4.800631671687391
+     ],
+     "decode_values_in_ts_order": [
+      4.6319265314693086,
+      4.614664524876338,
+      4.800631671687391
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 5.13325019179106,
+     "wall_median_s": 17.52
+    },
+    "N2BS": {
+     "attempt_ids": [
+      "I354-A025",
+      "I354-A026",
+      "I354-A027"
+     ],
+     "decode_median_tok_s": 7.430353702527558,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      7.3048856350583495,
+      7.433720417775087
+     ],
+     "decode_values_in_ts_order": [
+      7.430353702527558,
+      7.433720417775087,
+      7.3048856350583495
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 5.146871114112308,
+     "wall_median_s": 12.453
+    }
+   },
+   "point_estimates": {
+    "decode_improvement_pct": 60.41605263049263,
+    "n2_decode_median_tok_s": 4.6319265314693086,
+    "n2_wall_median_s": 17.52,
+    "n2bs_decode_median_tok_s": 7.430353702527558,
+    "n2bs_wall_median_s": 12.453,
+    "wall_time_reduction_pct": 28.92123287671233
+   },
+   "range": null,
+   "range_null_reason": "no observed range: a single derived point estimate must not be duplicated as a range; per-condition ranges are reported in per_condition",
+   "source_ids": [
+    "I354-A013",
+    "I354-A014",
+    "I354-A015",
+    "I354-A025",
+    "I354-A026",
+    "I354-A027"
+   ],
+   "status": "corrected",
+   "units": "percent; tok/s; seconds",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 7,
+   "baseline": "N0 median 6.5821 tok/s (unshaped, CPU-sampled)",
+   "claim": "Reported separately from C-BS100: unrestricted CPU-sampled N0 median is 6.5821 tok/s; N2BS median 7.4304 tok/s is 112.89% of that CPU-sampled unrestricted median, and the unrestricted backend-sampled singleton BS0 is 5.1940 tok/s (78.91% of N0, exploratory).",
+   "claim_id": "C-BS-UNRESTRICTED",
+   "classification": "DERIVED",
+   "exclusions": "BS0 retained as singleton exploratory; not pooled",
+   "formula": "100*med/median(N0), computed per condition",
+   "limitations": "Do NOT describe this as recovery of unrestricted backend-sampled throughput: the only unrestricted backend-sampled observation is the BS0 singleton (first-request anomaly profile), which is below N0. No unrestricted backend-sampled triple exists.",
+   "median": null,
+   "median_null_reason": "no pooled median: percentages are per-condition point estimates against the N0 baseline across unlike conditions (shaped N2BS, singleton BS0)",
+   "metric": "cross-condition unrestricted comparison (separate reporting)",
+   "per_condition": {
+    "BS0": {
+     "attempt_ids": [
+      "I354-A022"
+     ],
+     "decode_median_tok_s": null,
+     "decode_point_estimate_tok_s": 5.193953776119817,
+     "decode_range_tok_s": null,
+     "decode_values_in_ts_order": [
+      5.193953776119817
+     ],
+     "n": 1,
+     "prompt_median_tok_s_upstream": 4.345245389042855,
+     "wall_median_s": 17.094
+    },
+    "N0": {
+     "attempt_ids": [
+      "I354-A005",
+      "I354-A008",
+      "I354-A009"
+     ],
+     "decode_median_tok_s": 6.5820899451993995,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      6.4532286885963765,
+      7.289478979283184
+     ],
+     "decode_values_in_ts_order": [
+      6.5820899451993995,
+      6.4532286885963765,
+      7.289478979283184
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 16.939448248291658,
+     "wall_median_s": 11.124
+    },
+    "N2BS": {
+     "attempt_ids": [
+      "I354-A025",
+      "I354-A026",
+      "I354-A027"
+     ],
+     "decode_median_tok_s": 7.430353702527558,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      7.3048856350583495,
+      7.433720417775087
+     ],
+     "decode_values_in_ts_order": [
+      7.430353702527558,
+      7.433720417775087,
+      7.3048856350583495
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 5.146871114112308,
+     "wall_median_s": 12.453
+    }
+   },
+   "point_estimates": {
+    "bs0_decode_tok_s": 5.193953776119817,
+    "bs0_pct_of_n0": 78.91040413247451,
+    "n0_decode_median_tok_s": 6.5820899451993995,
+    "n2bs_pct_of_n0": 112.88745314012054
+   },
+   "range": null,
+   "range_null_reason": "no observed range: min/max across unlike conditions (a singleton and a shaped triple) is not an observed range of one quantity",
+   "source_ids": [
+    "I354-A005",
+    "I354-A008",
+    "I354-A009",
+    "I354-A025",
+    "I354-A026",
+    "I354-A027",
+    "I354-A022"
+   ],
+   "status": "corrected",
+   "units": "tok/s; percent of N0",
+   "valid": 7
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 14,
+   "baseline": "N0 median (opening, unshaped CPU-sampled)",
+   "claim": "Decode as percent of opening unrestricted N0 median (6.5821 tok/s): N1 99.333%, N2 70.372%, N4 32.762%, N0R bracket 100.216%.",
+   "claim_id": "C-BW-PCT",
+   "classification": "DERIVED",
+   "exclusions": "none; all attempted samples retained including N4 first-request anomaly",
+   "formula": "100*median(profile)/median(N0), computed per profile; N0R shown separately to expose drift, not pooled into baseline",
+   "limitations": "Percentages use corrected upstream decode medians; original report percentages (99.3/70.4/32.8) were numerically similar because the 64/63 defect partially cancels in ratios, but absolute tok/s and token times were wrong",
+   "median": null,
+   "median_null_reason": "no pooled median: each percentage is a per-profile point estimate against the N0 baseline",
+   "metric": "decode retention vs unrestricted split baseline",
+   "per_condition": {
+    "N0": {
+     "attempt_ids": [
+      "I354-A005",
+      "I354-A008",
+      "I354-A009"
+     ],
+     "decode_median_tok_s": 6.5820899451993995,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      6.4532286885963765,
+      7.289478979283184
+     ],
+     "decode_values_in_ts_order": [
+      6.5820899451993995,
+      6.4532286885963765,
+      7.289478979283184
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 16.939448248291658,
+     "wall_median_s": 11.124
+    },
+    "N0R": {
+     "attempt_ids": [
+      "I354-A019",
+      "I354-A020"
+     ],
+     "decode_median_tok_s": 6.596325683264766,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      6.339775753074791,
+      6.85287561345474
+     ],
+     "decode_values_in_ts_order": [
+      6.339775753074791,
+      6.85287561345474
+     ],
+     "n": 2,
+     "prompt_median_tok_s_upstream": 16.756961299512778,
+     "wall_median_s": 10.7905
+    },
+    "N1": {
+     "attempt_ids": [
+      "I354-A010",
+      "I354-A011",
+      "I354-A012"
+     ],
+     "decode_median_tok_s": 6.538154907777769,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      6.328602753002469,
+      6.622656486277067
+     ],
+     "decode_values_in_ts_order": [
+      6.622656486277067,
+      6.538154907777769,
+      6.328602753002469
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 15.092460184203478,
+     "wall_median_s": 10.957
+    },
+    "N2": {
+     "attempt_ids": [
+      "I354-A013",
+      "I354-A014",
+      "I354-A015"
+     ],
+     "decode_median_tok_s": 4.6319265314693086,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      4.614664524876338,
+      4.800631671687391
+     ],
+     "decode_values_in_ts_order": [
+      4.6319265314693086,
+      4.614664524876338,
+      4.800631671687391
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 5.13325019179106,
+     "wall_median_s": 17.52
+    },
+    "N4": {
+     "attempt_ids": [
+      "I354-A028",
+      "I354-A029",
+      "I354-A030"
+     ],
+     "decode_median_tok_s": 2.1564130594839357,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      1.5695541962828672,
+      2.169124204051924
+     ],
+     "decode_values_in_ts_order": [
+      1.5695541962828672,
+      2.169124204051924,
+      2.1564130594839357
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 1.6043078875396213,
+     "wall_median_s": 52.478
+    }
+   },
+   "point_estimates": {
+    "N0R_pct_of_n0": 100.21627990780874,
+    "N1_pct_of_n0": 99.33250627403422,
+    "N2_pct_of_n0": 70.37166872579083,
+    "N4_pct_of_n0": 32.76182910652414
+   },
+   "range": null,
+   "range_null_reason": "no observed range: percentages span unlike shaping conditions, not replicates of one quantity",
+   "source_ids": [
+    "I354-A005",
+    "I354-A008",
+    "I354-A009",
+    "I354-A010",
+    "I354-A011",
+    "I354-A012",
+    "I354-A013",
+    "I354-A014",
+    "I354-A015",
+    "I354-A028",
+    "I354-A029",
+    "I354-A030",
+    "I354-A019",
+    "I354-A020"
+   ],
+   "status": "corrected",
+   "units": "percent",
+   "valid": 14
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 4,
+   "baseline": "paired 1-token vs 64-token diagnostic requests, same server/prompt, no reshaping between pair members",
+   "claim": "Diagnostic traffic model B(N) = B1 + (N-1)*D over 63 additional decode intervals: CPU-sampled B1 tx/rx 2535901/31769574 B, D tx 56001.94 B/interval, rx 995491.81 B/interval; backend-sampled B1 tx/rx 2568993/30775728 B, D tx 58195.35 B/interval, rx 1307.14 B/interval; return D reduction factor 761.6x (approximately 762x).",
+   "claim_id": "C-PAYLOAD",
+   "classification": "DERIVED",
+   "exclusions": "none available: exactly one diagnostic pair per mode exists in recovered record",
+   "formula": "D=(bytes64-bytes1)/63 per direction/mode; B(N)=B1+(N-1)*D with B1 the observed one-token total; zero-token extrapolated intercept = B1-D (mathematical extrapolation only, not measured prefill-traffic)",
+   "limitations": "n=1 pair per mode; interface counters include Ethernet/IP/TCP/RPC overhead and are not application payload alone; forward-traffic tensor composition unresolved. B1 includes prompt processing, first-token production, request overhead and any other unresolved fixed traffic. The zero-token extrapolated intercept (B1-D) is a mathematical extrapolation to zero generated tokens, not independently measured prefill-traffic, and no phase attribution is established; no claim that isolated prefill-traffic is identical under both sampling modes is made. Measured prompt-processing throughput (upstream prompt_per_second per profile) is reported separately in per-profile claims and is not an inferred traffic-composition quantity",
+   "median": null,
+   "median_null_reason": "no pooled median: slopes are per-mode point estimates from a single diagnostic pair per mode; pooling the two modes would invent a median across unlike sampling conditions",
+   "metric": "interface-counter bytes per additional decode interval by direction and sampling mode",
+   "per_mode_diagnostics": {
+    "backend_sampled": {
+     "decode_rx_bytes_per_additional_decode_interval": 1307.142857142857,
+     "decode_rx_bytes_per_token": 1307.142857142857,
+     "decode_tx_bytes_per_additional_decode_interval": 58195.34920634921,
+     "decode_tx_bytes_per_token": 58195.34920634921,
+     "model": "B(N) = B1 + (N-1)*D",
+     "one_token_total_rx_bytes": 30775728,
+     "one_token_total_tx_bytes": 2568993,
+     "sixtyfour_token_total_rx_bytes": 30858078,
+     "sixtyfour_token_total_tx_bytes": 6235300,
+     "zero_token_extrapolated_intercept_rx_bytes": 30774420.85714286,
+     "zero_token_extrapolated_intercept_semantics": "B1 - D: mathematical extrapolation of the observed line B(N) = B1 + (N-1)*D to zero generated tokens; not independently measured prefill-traffic and no phase attribution is established",
+     "zero_token_extrapolated_intercept_tx_bytes": 2510797.6507936507
+    },
+    "default_cpu_sampled": {
+     "decode_rx_bytes_per_additional_decode_interval": 995491.8095238095,
+     "decode_rx_bytes_per_token": 995491.8095238095,
+     "decode_tx_bytes_per_additional_decode_interval": 56001.93650793651,
+     "decode_tx_bytes_per_token": 56001.93650793651,
+     "model": "B(N) = B1 + (N-1)*D",
+     "one_token_total_rx_bytes": 31769574,
+     "one_token_total_tx_bytes": 2535901,
+     "sixtyfour_token_total_rx_bytes": 94485558,
+     "sixtyfour_token_total_tx_bytes": 6064023,
+     "zero_token_extrapolated_intercept_rx_bytes": 30774082.19047619,
+     "zero_token_extrapolated_intercept_semantics": "B1 - D: mathematical extrapolation of the observed line B(N) = B1 + (N-1)*D to zero generated tokens; not independently measured prefill-traffic and no phase attribution is established",
+     "zero_token_extrapolated_intercept_tx_bytes": 2479899.0634920634
+    }
+   },
+   "point_estimates": {
+    "reduction_factor_rx": 761.5784335154826
+   },
+   "range": null,
+   "range_null_reason": "no observed range: the two mode slopes are unlike conditions with n=1 pair each, not replicates of one quantity",
+   "source_ids": [
+    "DIAG-CPU-1",
+    "DIAG-CPU-64",
+    "DIAG-BS-1",
+    "DIAG-BS-64"
+   ],
+   "status": "corrected",
+   "units": "bytes (interface counters, overhead included)",
+   "valid": 4
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 2,
+   "baseline": "recovered diagnostic pair arithmetic",
+   "claim": "Original published default return D 995650 B per additional decode interval and published zero-token extrapolated intercept 30773924 B are superseded: recovered pair yields D_rx 995491.81 B and extrapolated intercept 30774082.19 B (difference 158.19 B/interval, 0.016%).",
+   "claim_id": "C-PAYLOAD-ORIGINAL",
+   "classification": "UNVERIFIED",
+   "exclusions": "n/a (superseded arithmetic)",
+   "formula": "(94485558-31769574)/63",
+   "limitations": "effect on conclusions is negligible (<0.02%) but exact narration must use corrected derived values",
+   "median": null,
+   "median_null_reason": "superseded published point estimate; not an observed distribution statistic",
+   "metric": "original published diagnostic slopes",
+   "point_estimates": {
+    "corrected_return_d_bytes": 995491.8095238095,
+    "corrected_zero_token_extrapolated_intercept_rx_bytes": 30774082.19047619,
+    "difference_bytes_per_interval": 158.19047619053163,
+    "published_return_d_bytes": 995650.0,
+    "published_zero_token_extrapolated_intercept_rx_bytes": 30773924.0
+   },
+   "range": null,
+   "range_null_reason": "superseded published point estimate; no observed range exists",
+   "source_ids": [
+    "DIAG-CPU-1",
+    "DIAG-CPU-64"
+   ],
+   "status": "superseded",
+   "units": "bytes per additional decode interval; bytes",
+   "valid": 2
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 1,
+   "baseline": "248320 vocab (server log geometry, campaign-manifest.json)",
+   "claim": "One FP32 vocab vector is 248320*4 = 993280 B; recovered CPU-sampled return D 995491.81 B exceeds it by 2211.81 B (0.223%), consistent with one full-vocabulary FP32 logits-sized transfer per decode step plus interface/protocol overhead.",
+   "claim_id": "C-LOGITS-SIZE",
+   "classification": "DERIVED",
+   "exclusions": "none",
+   "formula": "248320*4; D_rx-993280; 100*(D_rx-993280)/993280",
+   "limitations": "Traffic volume alone does not identify a tensor (issue #354 prohibition). Tensor placement is INFERRED from pinned upstream source (see C-PLACEMENT), not measured from counters",
+   "median": null,
+   "median_null_reason": "constant geometry-derived size compared against one per-mode point estimate; no sample distribution",
+   "metric": "FP32 logits vector size vs measured return D",
+   "point_estimates": {
+    "cpu_sampled_return_d_bytes": 995491.8095238095,
+    "excess_bytes": 2211.8095238094684,
+    "excess_pct": 0.2226773441335241,
+    "fp32_vocab_bytes": 993280
+   },
+   "range": null,
+   "range_null_reason": "no observed range: a single derived point estimate must not be duplicated as a range; per-condition ranges are reported in per_condition",
+   "source_ids": [
+    "DIAG-CPU-1",
+    "DIAG-CPU-64"
+   ],
+   "status": "corrected",
+   "units": "bytes; percent",
+   "valid": 1
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 4,
+   "baseline": "pinned upstream commit 74e7f44650e264c311e777cd894e24f9847dc050",
+   "claim": "Upstream b12969 source places the output layer on the last split device (llama-model.cpp dev_output=get_layer_buft_list(n_layer_all)) and embedding on CPU; with the single RPC worker as last device, output projection is on lab02 while default sampling is CPU-side. -bs registers samplers into the context graph (common.cpp/arg.cpp) so argmax/greedy sampling can execute on the output device. Combined with measured slopes, this supports (does not by counter volume alone prove) logits return by default and sampled-token return under -bs.",
+   "claim_id": "C-PLACEMENT",
+   "classification": "INFERRED",
+   "exclusions": "none",
+   "formula": "source inspection: src/llama-model.cpp get_layer_buft_list/dev_output; common/arg.cpp -bs; common/common.cpp backend sampler registration; src/llama-sampler.cpp greedy argmax graph",
+   "limitations": "No RPC-level tracing was performed; per-tensor attribution of forward and prefill streams remains unresolved. Wording must say 'consistent with / supported by source placement', not 'counters prove tensor X'",
+   "median": null,
+   "median_null_reason": "qualitative placement inference; no numerical sample distribution",
+   "metric": "output placement / sampling locus (source-supported inference)",
+   "range": null,
+   "range_null_reason": "qualitative placement inference; no observed numerical range",
+   "source_ids": [
+    "DIAG-CPU-1",
+    "DIAG-CPU-64",
+    "DIAG-BS-1",
+    "DIAG-BS-64",
+    "I354-A005",
+    "I354-A008",
+    "I354-A009",
+    "I354-A025",
+    "I354-A026",
+    "I354-A027"
+   ],
+   "status": "corrected",
+   "units": "n/a",
+   "valid": 4
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 12,
+   "baseline": "90% of opening N0 median = 5.9239 tok/s",
+   "claim": "Serial-transfer model token_time = 140.07 ms + 994966 B * 8 / rate fits shaped medians with residuals N1 -3.00%, N2 +2.77%, N4 -0.30%. Estimated 90%-of-N0 threshold is 277 Mbps (interpolation); lowest tested configured rate at/above 90% is 1000 Mbps (achieved 960.4 Mbps, 99.333% of N0).",
+   "claim_id": "C-BW-MODEL",
+   "classification": "ESTIMATED",
+   "exclusions": "none; N4 first-request anomaly retained in median of 3",
+   "formula": "least-squares token_time = c + B*8/rate on N4/N2/N1 medians at achieved mean rates (24.7, 97.3, 960.4 Mbps)",
+   "limitations": "ESTIMATED interpolation between tested 100 and 1000 Mbps configured rates, not a tested rate. Model-form sensitivity: fixing B at the diagnostic return D (995492 B) with c from the N0 token time gives ~462 Mbps; fitted B (994966 B) agrees with the diagnostic return D (995492 B) within 0.05%. Some transfer/compute overlap is absorbed into fitted c",
+   "median": null,
+   "median_null_reason": "model-derived point estimate from three per-condition medians; not a sample median",
+   "metric": "bandwidth serial-transfer model and 90% threshold",
+   "per_condition": {
+    "N0": {
+     "attempt_ids": [
+      "I354-A005",
+      "I354-A008",
+      "I354-A009"
+     ],
+     "decode_median_tok_s": 6.5820899451993995,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      6.4532286885963765,
+      7.289478979283184
+     ],
+     "decode_values_in_ts_order": [
+      6.5820899451993995,
+      6.4532286885963765,
+      7.289478979283184
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 16.939448248291658,
+     "wall_median_s": 11.124
+    },
+    "N1": {
+     "attempt_ids": [
+      "I354-A010",
+      "I354-A011",
+      "I354-A012"
+     ],
+     "decode_median_tok_s": 6.538154907777769,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      6.328602753002469,
+      6.622656486277067
+     ],
+     "decode_values_in_ts_order": [
+      6.622656486277067,
+      6.538154907777769,
+      6.328602753002469
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 15.092460184203478,
+     "wall_median_s": 10.957
+    },
+    "N2": {
+     "attempt_ids": [
+      "I354-A013",
+      "I354-A014",
+      "I354-A015"
+     ],
+     "decode_median_tok_s": 4.6319265314693086,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      4.614664524876338,
+      4.800631671687391
+     ],
+     "decode_values_in_ts_order": [
+      4.6319265314693086,
+      4.614664524876338,
+      4.800631671687391
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 5.13325019179106,
+     "wall_median_s": 17.52
+    },
+    "N4": {
+     "attempt_ids": [
+      "I354-A028",
+      "I354-A029",
+      "I354-A030"
+     ],
+     "decode_median_tok_s": 2.1564130594839357,
+     "decode_point_estimate_tok_s": null,
+     "decode_range_tok_s": [
+      1.5695541962828672,
+      2.169124204051924
+     ],
+     "decode_values_in_ts_order": [
+      1.5695541962828672,
+      2.169124204051924,
+      2.1564130594839357
+     ],
+     "n": 3,
+     "prompt_median_tok_s_upstream": 1.6043078875396213,
+     "wall_median_s": 52.478
+    }
+   },
+   "point_estimates": {
+    "B_bytes": 994966.2497268714,
+    "c_seconds": 0.14007467156392134,
+    "threshold_90pct_mbps_estimated": 277.0183642891237,
+    "threshold_90pct_mbps_sensitivity_fixed_diag_slope": 461.6908222050957
+   },
+   "range": null,
+   "range_null_reason": "no observed range: a single derived point estimate must not be duplicated as a range; per-condition ranges are reported in per_condition",
+   "source_ids": [
+    "I354-A028",
+    "I354-A029",
+    "I354-A030",
+    "I354-A013",
+    "I354-A014",
+    "I354-A015",
+    "I354-A010",
+    "I354-A011",
+    "I354-A012",
+    "I354-A005",
+    "I354-A008",
+    "I354-A009"
+   ],
+   "status": "corrected",
+   "units": "tok/s; Mbps (achieved, per direction)",
+   "valid": 12
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 6,
+   "baseline": "within-configuration chronological sequence from warmup through every subsequent sample",
+   "claim": "24 GiB chronology (separate configurations, never pooled): split MEM24WARM warmup 2.2391 tok/s (singleton, first request after resize/reload), then MEM24B1 in chronological order 6.3841/6.3742 tok/s; single-VM MEM24B0WARM warmup 1.1191 tok/s (singleton), then MEM24B0 in chronological order 3.6907/6.6147 tok/s (not pooled with warmup). No pooled median across the chronological sequence is reported.",
+   "claim_id": "C-MEM24",
+   "classification": "DERIVED",
+   "exclusions": "none; warmups listed explicitly, not excluded silently and not counted as steady-state timed samples",
+   "formula": "upstream predicted_per_second per attempt in timestamp order; warmups listed separately from timed samples; per-configuration chronology only",
+   "limitations": "Measured feasibility only: both configurations executed the workload at 24 GiB guest RAM. Single-VM model file (35.17 GB) exceeds guest RAM, so execution necessarily involves file-backed mappings/page cache; guest RSS/HWM and pressure lines are recorded per attempt but host caching cannot be separated from guest file cache in this data. No sustained-duration steady-state, cache-churn, or residency-stability claim is supported (see withdrawn claims)",
+   "median": null,
+   "median_null_reason": "pooled median inapplicable: the chronological attempts span two configurations and include warmups; a pooled median would invent a statistic for a sequence that is not one sample distribution. Per-configuration chronology is reported instead",
+   "metric": "24 GiB decode chronology by configuration",
+   "per_configuration_chronology": {
+    "single_vm": {
+     "timed_decode_tok_s_in_ts_order": [
+      3.6906575222718,
+      6.614687819808344
+     ],
+     "warmup_decode_tok_s_in_ts_order": [
+      1.1191267826757043
+     ]
+    },
+    "split": {
+     "timed_decode_tok_s_in_ts_order": [
+      6.384098366187626,
+      6.3742136952105986
+     ],
+     "warmup_decode_tok_s_in_ts_order": [
+      2.239103801191466
+     ]
+    }
+   },
+   "range": null,
+   "range_null_reason": "pooled range inapplicable for the same reason: min/max across both configurations and warmups is not an observed range of one condition",
+   "source_ids": [
+    "I354-A031",
+    "I354-A032",
+    "I354-A033",
+    "I354-A034",
+    "I354-A035",
+    "I354-A036"
+   ],
+   "status": "corrected",
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 32,
+   "baseline": "B0 first sample content",
+   "claim": "All 32 committed 64-token contents are byte-identical to one another and to the B0 reference (content length [175] chars); stripped content begins with '85' (all_start_with_85=True) and continues with additional generated material. Exact content-text agreement is established; token-ID equivalence is not (no token IDs recorded).",
+   "claim_id": "C-CORRECTNESS",
+   "classification": "MEASURED",
+   "exclusions": "none",
+   "formula": "string equality over all records; lstrip().startswith('85') as separate presence check",
+   "limitations": "Instruction adherence (answer-only) is NOT established: output begins with 85 after whitespace but continues with further generated text (additional arithmetic prompts/answers), so exact-output agreement must not be narrated as instruction-following success. Token-ID equivalence: UNVERIFIED (see U-TOKENID)",
+   "median": null,
+   "median_null_reason": "content length is a constant observed value across records, not a sample distribution; reported as an observation, not a median",
+   "metric": "exact output agreement and arithmetic-answer presence",
+   "point_estimates": {
+    "all_byte_identical": true,
+    "all_stripped_start_with_85": true,
+    "n_contents": 32,
+    "unique_content_lengths_chars": [
+     175
+    ]
+   },
+   "range": null,
+   "range_null_reason": "no observed range: lengths are constant across all records; a duplicated point value must not be presented as a range",
+   "source_ids": [
+    "I354-A001",
+    "I354-A002",
+    "I354-A003",
+    "I354-A004",
+    "I354-A005",
+    "I354-A008",
+    "I354-A009",
+    "I354-A010",
+    "I354-A011",
+    "I354-A012",
+    "I354-A013",
+    "I354-A014",
+    "I354-A015",
+    "I354-A016",
+    "I354-A017",
+    "I354-A018",
+    "I354-A019",
+    "I354-A020",
+    "I354-A021",
+    "I354-A022",
+    "I354-A025",
+    "I354-A026",
+    "I354-A027",
+    "I354-A028",
+    "I354-A029",
+    "I354-A030",
+    "I354-A031",
+    "I354-A032",
+    "I354-A033",
+    "I354-A034",
+    "I354-A035",
+    "I354-A036"
+   ],
+   "status": "corrected",
+   "units": "attempts; characters",
+   "valid": 32
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 6,
+   "baseline": "N1 matched control",
+   "claim": "Exact serial RPC dependency count per decode token (original: approximately 1 RTT/token as an exact structural count) is withdrawn as an exact claim.",
+   "claim_id": "U-SERIAL-COUNT",
+   "classification": "INFERRED",
+   "exclusions": "none",
+   "formula": "token-time difference 4.664 ms vs measured RTT difference 5.165 ms",
+   "limitations": "Difference is consistent with roughly one round-trip-scale serial term, but qdisc implementations differ (tbf vs netem), achieved rates differ slightly, and no RPC tracing exists. Do not narrate an exact dependency count",
+   "median": null,
+   "median_null_reason": "withdrawn qualitative count claim; no numerical sample distribution",
+   "metric": "serial RPC dependencies per token",
+   "range": null,
+   "range_null_reason": "withdrawn qualitative count claim; no observed numerical range",
+   "source_ids": [
+    "I354-A010",
+    "I354-A011",
+    "I354-A012",
+    "I354-A016",
+    "I354-A017",
+    "I354-A018"
+   ],
+   "status": "withdrawn",
+   "units": "count (dimensionless)",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 6,
+   "baseline": "within-configuration chronology",
+   "claim": "Withdrawn: immediate full-speed split operation at first 24 GiB request, absence of cache churn, sustained single-VM steady state, and proven residency stability. MEM24WARM (2.2391 tok/s) directly contradicts immediate full-speed first-request split operation; only 2 and 2 post-warmup samples per 24 GiB configuration exist.",
+   "claim_id": "U-MEM24-STEADY",
+   "classification": "UNVERIFIED",
+   "exclusions": "none",
+   "formula": "per-attempt upstream decode rates",
+   "limitations": "Short post-warmup series cannot establish sustained steady state, churn absence, or stability. Guest memory vs file-backed mapping vs host caching are not separable in retained counters",
+   "median": null,
+   "median_null_reason": "withdrawn claim; chronological attempts span two configurations and include warmups, so no pooled median is reported",
+   "metric": "24 GiB warmup/steady-state characterization",
+   "range": null,
+   "range_null_reason": "withdrawn claim; no pooled range across unlike configurations/warmups is reported",
+   "source_ids": [
+    "I354-A031",
+    "I354-A032",
+    "I354-A033",
+    "I354-A034",
+    "I354-A035",
+    "I354-A036"
+   ],
+   "status": "withdrawn",
+   "units": "tok/s; n/a",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 2,
+   "baseline": "N0 CPU-sampled unrestricted median 6.5821 tok/s",
+   "claim": "Withdrawn: any claim that backend sampling recovers unrestricted backend-sampled throughput. The sole unrestricted -bs observation (BS0, 5.1940 tok/s) is a first-request-anomaly singleton below CPU-sampled N0 (6.5821 tok/s).",
+   "claim_id": "U-BS-RECOVERY",
+   "classification": "UNVERIFIED",
+   "exclusions": "none; BS0 labeled exploratory singleton",
+   "formula": "upstream predicted_per_second (singleton)",
+   "limitations": "BS0 remains exploratory. WARMUPBS is a warmup, not a timed sample. No unrestricted -bs triple exists",
+   "median": null,
+   "median_null_reason": "no pooled median: one exploratory singleton plus one warmup are unlike attempt kinds, not a timed sample distribution",
+   "metric": "unrestricted backend-sampled decode rate",
+   "point_estimates": {
+    "bs0_decode_tok_s": 5.193953776119817,
+    "warmupbs_decode_tok_s": 6.147560179735143
+   },
+   "range": null,
+   "range_null_reason": "no observed range: min/max across a warmup and a singleton would pool unlike attempt kinds",
+   "source_ids": [
+    "I354-A022",
+    "I354-A021"
+   ],
+   "status": "withdrawn",
+   "units": "tok/s",
+   "valid": 2
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 32,
+   "baseline": "B0 reference",
+   "claim": "Token-ID equivalence across profiles is unverified: samples record content text and timings only; no token IDs were captured.",
+   "claim_id": "U-TOKENID",
+   "classification": "UNVERIFIED",
+   "exclusions": "n/a",
+   "formula": "unavailable (field absent)",
+   "limitations": "Byte-identical text under greedy decoding is strong content evidence but is not token-ID evidence",
+   "median": null,
+   "median_null_reason": "unavailable measurement; field absent from retained records, null not zero",
+   "metric": "token-ID agreement",
+   "range": null,
+   "range_null_reason": "unavailable measurement; no observed values exist to range over",
+   "source_ids": [
+    "I354-A001",
+    "I354-A002",
+    "I354-A003",
+    "I354-A004",
+    "I354-A005",
+    "I354-A008",
+    "I354-A009",
+    "I354-A010",
+    "I354-A011",
+    "I354-A012",
+    "I354-A013",
+    "I354-A014",
+    "I354-A015",
+    "I354-A016",
+    "I354-A017",
+    "I354-A018",
+    "I354-A019",
+    "I354-A020",
+    "I354-A021",
+    "I354-A022",
+    "I354-A025",
+    "I354-A026",
+    "I354-A027",
+    "I354-A028",
+    "I354-A029",
+    "I354-A030",
+    "I354-A031",
+    "I354-A032",
+    "I354-A033",
+    "I354-A034",
+    "I354-A035",
+    "I354-A036"
+   ],
+   "status": "withdrawn",
+   "units": "n/a",
+   "valid": 32
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 32,
+   "baseline": "n/a",
+   "claim": "First observed output latency / time-to-first-token is unverified for every attempt: original harness used stream=false and recorded no per-token arrival times. Server prompt_ms measures prompt processing only and must not be renamed first-output latency.",
+   "claim_id": "U-FIRSTOUTPUT",
+   "classification": "UNVERIFIED",
+   "exclusions": "n/a",
+   "formula": "unavailable (no streaming timestamps)",
+   "limitations": "Nonstreaming limitation is a historical instrumentation gap; do not retroactively assert TTFT from prompt_ms, predicted_ms, or wall_s",
+   "median": null,
+   "median_null_reason": "unavailable measurement; field absent from retained records, null not zero",
+   "metric": "first observed output time",
+   "range": null,
+   "range_null_reason": "unavailable measurement; no observed values exist to range over",
+   "source_ids": [
+    "I354-A001",
+    "I354-A002",
+    "I354-A003",
+    "I354-A004",
+    "I354-A005",
+    "I354-A008",
+    "I354-A009",
+    "I354-A010",
+    "I354-A011",
+    "I354-A012",
+    "I354-A013",
+    "I354-A014",
+    "I354-A015",
+    "I354-A016",
+    "I354-A017",
+    "I354-A018",
+    "I354-A019",
+    "I354-A020",
+    "I354-A021",
+    "I354-A022",
+    "I354-A025",
+    "I354-A026",
+    "I354-A027",
+    "I354-A028",
+    "I354-A029",
+    "I354-A030",
+    "I354-A031",
+    "I354-A032",
+    "I354-A033",
+    "I354-A034",
+    "I354-A035",
+    "I354-A036"
+   ],
+   "status": "withdrawn",
+   "units": "seconds (unavailable)",
+   "valid": 32
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 32,
+   "baseline": "n/a",
+   "claim": "Per-attempt CPU utilization and page-fault counts are unverified: CPU was not snapshotted per attempt, and fault fields were grepped by name from /proc/PID/stat (unnamed numeric fields), yielding no values in any sample.",
+   "claim_id": "U-CPU-FAULTS",
+   "classification": "UNVERIFIED",
+   "exclusions": "n/a",
+   "formula": "unavailable (grep pattern cannot match /proc/PID/stat format; fields 10=minflt, 12=majflt would be required)",
+   "limitations": "Memory pressure lines and VmRSS/VmHWM were captured and are in the ledger; they are not CPU utilization or fault evidence",
+   "median": null,
+   "median_null_reason": "unavailable measurement; field absent from retained records, null not zero",
+   "metric": "CPU utilization; minflt/majflt",
+   "range": null,
+   "range_null_reason": "unavailable measurement; no observed values exist to range over",
+   "source_ids": [
+    "I354-A001",
+    "I354-A002",
+    "I354-A003",
+    "I354-A004",
+    "I354-A005",
+    "I354-A008",
+    "I354-A009",
+    "I354-A010",
+    "I354-A011",
+    "I354-A012",
+    "I354-A013",
+    "I354-A014",
+    "I354-A015",
+    "I354-A016",
+    "I354-A017",
+    "I354-A018",
+    "I354-A019",
+    "I354-A020",
+    "I354-A021",
+    "I354-A022",
+    "I354-A025",
+    "I354-A026",
+    "I354-A027",
+    "I354-A028",
+    "I354-A029",
+    "I354-A030",
+    "I354-A031",
+    "I354-A032",
+    "I354-A033",
+    "I354-A034",
+    "I354-A035",
+    "I354-A036"
+   ],
+   "status": "withdrawn",
+   "units": "percent (unavailable); counts (unavailable)",
+   "valid": 32
+  }
+ ],
+ "description": "Narration claim ledger for InferSwarm #354 corrected evidence. Every claim carries metric, units, source attempt IDs, baseline, formula, attempted/valid counts, median, range, exclusions, limitations, classification (MEASURED/DERIVED/ESTIMATED/INFERRED/UNVERIFIED), and approved_for_narration. All numerical values are generated from retained observations by analyze_corrected.py. Median/range are reported only for genuine per-condition distributions (n>=2 within one condition); derived comparisons are point_estimates with per_condition statistics; inapplicable pooled statistics are null with median_null_reason/range_null_reason. Withdrawn claims (U-*) and superseded claims must not appear in narration or graphics."
+}

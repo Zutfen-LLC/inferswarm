@@ -1,0 +1,69 @@
+{
+  "description": "Recovered one-token diagnostic measurements for InferSwarm #354. These observations were NOT present as files in the retained evidence directory (/home/zutfen/inferswarm354-20261213/evidence, SHA256SUMS verified); they were recovered verbatim from contemporaneous terminal tool output in the original Hermes session and are labeled reconstructed-from-session below. No values were recomputed from summaries.",
+  "recovery": {
+    "session_id": "local-adb56930f7cde8dfc6a66aecf059569e534953dea0a9564d7a5a0e52411dfc3c",
+    "default_cpu_sampled": {
+      "command_message_id": 1368900,
+      "output_message_id": 1368902,
+      "output_recorded_at_utc": "2026-12-13T16:53:32.776053+00:00",
+      "command_summary": "harness counters(L1/L2) around completion(max_tokens=1) then completion(max_tokens=64); same prompt, temperature 0, seed 354, ignore_eos, cache_prompt false; unshaped (no tc profile applied between the two requests); content prefix for 1-token request was two newlines (first generated token), for 64-token request began with the verified answer text"
+    },
+    "backend_sampled": {
+      "command_message_id": 1368989,
+      "output_message_id": 1368990,
+      "output_recorded_at_utc": "2026-12-13T17:00:58.777445+00:00",
+      "command_summary": "harness counters(L1) around completion(max_tokens=1) then completion(max_tokens=64) under server flag -bs (backend sampling); script printed (tx64-tx1)/63, (rx64-rx1)/63 and intercepts tx1-(tx64-tx1)/63, rx1-(rx64-rx1)/63; printed predicted_per_second for the 64-token request was 6.950 (1-token request printed 0.000 because upstream decode steps = n_gen-1 = 0)"
+    },
+    "selection": "Exactly one diagnostic pair per backend mode exists in the recovered record; no alternative diagnostic pairs were available to select from, so no cherry-picking among diagnostic replicates was possible. Cross-check: each diagnostic 64-token total agrees with steady-state 64-token sample totals (default lab01 rx 94485558 vs steady ~9448xxxx; backend-sampled lab01 rx 30858078 vs N2BS samples 30853038-30853806 and BS0 62690926 is a first-request anomaly, see attempt ledger)."
+  },
+  "definitions": {
+    "decode_bytes_per_additional_decode_interval": "D = (bytes_64token - bytes_1token) / 63. N generated tokens contain N-1 subsequent decode intervals; the 1-token request already contains prompt processing plus the first generated token (sourced from prompt-batch logits), and each of the 63 additional generated tokens adds exactly one decode-step transfer in each direction. Dividing by 64 would be wrong.",
+    "one_token_total_B1": "B1 = bytes_1token: the observed one-token request total, including prompt processing, first-token production, request overhead and any other unresolved fixed traffic. Observed B1 (lab01): default TX 2535901 B, RX 31769574 B; backend-sampled TX 2568993 B, RX 30775728 B.",
+    "traffic_model": "B(N) = B1 + (N - 1) * D, per direction and sampling mode. This reproduces the observed 1-token total at N=1 and the observed 64-token total at N=64 by construction.",
+    "zero_token_extrapolated_intercept": "B1 - D: the algebraic extrapolation of the observed B(N) line to zero generated tokens. It is a mathematical extrapolation only; it is NOT independently measured prefill traffic, and no phase attribution is established for it. (The original diagnostic script printed this quantity as 'prefill(20tok)'; that attribution is superseded.) It is an interface-counter quantity (Ethernet/IP/TCP/RPC overhead included), not application payload alone.",
+    "direction": "lab01_tx is lab01 (main) -> lab02 (RPC worker); lab01_rx is lab02 -> lab01. lab02 counters mirror lab01 exactly in these pairs (printed), so only lab01 fields are stored."
+  },
+  "default_cpu_sampled": {
+    "condition": "split -sm layer -ngl 20/40, CPU sampling (default), unshaped",
+    "one_token": {
+      "max_tokens": 1,
+      "tokens_predicted": 1,
+      "prompt_n": 20,
+      "lab01_tx_bytes": 2535901,
+      "lab01_rx_bytes": 31769574,
+      "lab02_tx_bytes": 31769574,
+      "lab02_rx_bytes": 2535901
+    },
+    "sixtyfour_token": {
+      "max_tokens": 64,
+      "tokens_predicted": 64,
+      "prompt_n": 20,
+      "lab01_tx_bytes": 6064023,
+      "lab01_rx_bytes": 94485558,
+      "lab02_tx_bytes": 94485558,
+      "lab02_rx_bytes": 6064023
+    }
+  },
+  "backend_sampled": {
+    "condition": "split -sm layer -ngl 20/40, backend sampling (-bs), unshaped",
+    "one_token": {
+      "max_tokens": 1,
+      "tokens_predicted": 1,
+      "prompt_n": null,
+      "lab01_tx_bytes": 2568993,
+      "lab01_rx_bytes": 30775728
+    },
+    "sixtyfour_token": {
+      "max_tokens": 64,
+      "tokens_predicted": 64,
+      "prompt_n": null,
+      "lab01_tx_bytes": 6235300,
+      "lab01_rx_bytes": 30858078
+    }
+  },
+  "notes": [
+    "prompt_n for the backend-sampled pair was not printed by the original diagnostic script and is null, not zero.",
+    "No per-request timestamps, wall times, memory counters, or token IDs were printed for these diagnostic requests; those fields are unavailable and must not be reconstructed.",
+    "Original report arithmetic note: the published default return D 995650 B per additional decode interval differs from D(94485558, 31769574) = 995491.81 B by 158.19 B (0.016%). The published zero-token extrapolated intercept 30773924 B differs from the extrapolation B1-D = 30774082.19 B by the same 158.19 B. The corrected derived values in the claim ledger supersede the published pair; the published values are retained only as superseded history."
+  ]
+}

@@ -1,0 +1,180 @@
+{
+ "bandwidth": {
+  "model_threshold_90pct_mbps_estimated": 277.0183642891237,
+  "n0_median_tok_s": 6.5820899451993995,
+  "ninety_pct_of_n0_tok_s": 5.92388095067946,
+  "points": [
+   {
+    "achieved_mbps_mean": 24.7,
+    "attempt_ids": [
+     "I354-A028",
+     "I354-A029",
+     "I354-A030"
+    ],
+    "backend_sampling": false,
+    "configured_mbit": 25,
+    "decode_median_tok_s": 2.1564130594839357,
+    "decode_range_tok_s": [
+     1.5695541962828672,
+     2.169124204051924
+    ],
+    "n": 3,
+    "profile": "N4"
+   },
+   {
+    "achieved_mbps_mean": 97.3,
+    "attempt_ids": [
+     "I354-A013",
+     "I354-A014",
+     "I354-A015"
+    ],
+    "backend_sampling": false,
+    "configured_mbit": 100,
+    "decode_median_tok_s": 4.6319265314693086,
+    "decode_range_tok_s": [
+     4.614664524876338,
+     4.800631671687391
+    ],
+    "n": 3,
+    "profile": "N2"
+   },
+   {
+    "achieved_mbps_mean": 960.4,
+    "attempt_ids": [
+     "I354-A010",
+     "I354-A011",
+     "I354-A012"
+    ],
+    "backend_sampling": false,
+    "configured_mbit": 1000,
+    "decode_median_tok_s": 6.538154907777769,
+    "decode_range_tok_s": [
+     6.328602753002469,
+     6.622656486277067
+    ],
+    "n": 3,
+    "profile": "N1"
+   },
+   {
+    "achieved_mbps_mean": 21601.699999999997,
+    "attempt_ids": [
+     "I354-A005",
+     "I354-A008",
+     "I354-A009"
+    ],
+    "backend_sampling": false,
+    "configured_mbit": null,
+    "decode_median_tok_s": 6.5820899451993995,
+    "decode_range_tok_s": [
+     6.4532286885963765,
+     7.289478979283184
+    ],
+    "n": 3,
+    "profile": "N0"
+   },
+   {
+    "achieved_mbps_mean": 97.55,
+    "attempt_ids": [
+     "I354-A025",
+     "I354-A026",
+     "I354-A027"
+    ],
+    "backend_sampling": true,
+    "configured_mbit": 100,
+    "decode_median_tok_s": 7.430353702527558,
+    "decode_range_tok_s": [
+     7.3048856350583495,
+     7.433720417775087
+    ],
+    "n": 3,
+    "profile": "N2BS"
+   }
+  ],
+  "unrestricted_mbps_note": "N0 unshaped achieved 22074.1/21129.3 Mbps by direction (network-calibration.json); plotted at mean of the two directions and labeled unshaped, not a shaped rate."
+ },
+ "bandwidth_model_lsq": {
+  "B_bytes": 994966.2497268714,
+  "c_seconds": 0.14007467156392134,
+  "fit_profiles": [
+   "N1",
+   "N2",
+   "N4"
+  ],
+  "formula": "token_time_s = c + B * 8 / rate_bps",
+  "residuals": {
+   "N1": {
+    "achieved_rate_mbps_mean": 960.4,
+    "measured_median_tok_s": 6.538154907777769,
+    "predicted_tok_s": 6.740242994132565,
+    "residual_measured_vs_predicted_pct": -2.998231466294543
+   },
+   "N2": {
+    "achieved_rate_mbps_mean": 97.3,
+    "measured_median_tok_s": 4.6319265314693086,
+    "predicted_tok_s": 4.506925753691775,
+    "residual_measured_vs_predicted_pct": 2.7735264481590716
+   },
+   "N4": {
+    "achieved_rate_mbps_mean": 24.7,
+    "measured_median_tok_s": 2.1564130594839357,
+    "predicted_tok_s": 2.162952765690139,
+    "residual_measured_vs_predicted_pct": -0.30235085619711743
+   }
+  },
+  "threshold_90pct_of_n0_mbps": 277.0183642891237,
+  "threshold_classification": "ESTIMATED interpolation between tested 100 and 1000 Mbps configured rates; lowest tested configured rate at/above 90% of N0 is 1000 Mbps (achieved 960.4)"
+ },
+ "diagnostics": {
+  "backend_sampled": {
+   "decode_rx_bytes_per_additional_decode_interval": 1307.142857142857,
+   "decode_rx_bytes_per_token": 1307.142857142857,
+   "decode_tx_bytes_per_additional_decode_interval": 58195.34920634921,
+   "decode_tx_bytes_per_token": 58195.34920634921,
+   "model": "B(N) = B1 + (N-1)*D",
+   "one_token_total_rx_bytes": 30775728,
+   "one_token_total_tx_bytes": 2568993,
+   "sixtyfour_token_total_rx_bytes": 30858078,
+   "sixtyfour_token_total_tx_bytes": 6235300,
+   "zero_token_extrapolated_intercept_rx_bytes": 30774420.85714286,
+   "zero_token_extrapolated_intercept_semantics": "B1 - D: mathematical extrapolation of the observed line B(N) = B1 + (N-1)*D to zero generated tokens; not independently measured prefill-traffic and no phase attribution is established",
+   "zero_token_extrapolated_intercept_tx_bytes": 2510797.6507936507
+  },
+  "default_cpu_sampled": {
+   "decode_rx_bytes_per_additional_decode_interval": 995491.8095238095,
+   "decode_rx_bytes_per_token": 995491.8095238095,
+   "decode_tx_bytes_per_additional_decode_interval": 56001.93650793651,
+   "decode_tx_bytes_per_token": 56001.93650793651,
+   "model": "B(N) = B1 + (N-1)*D",
+   "one_token_total_rx_bytes": 31769574,
+   "one_token_total_tx_bytes": 2535901,
+   "sixtyfour_token_total_rx_bytes": 94485558,
+   "sixtyfour_token_total_tx_bytes": 6064023,
+   "zero_token_extrapolated_intercept_rx_bytes": 30774082.19047619,
+   "zero_token_extrapolated_intercept_semantics": "B1 - D: mathematical extrapolation of the observed line B(N) = B1 + (N-1)*D to zero generated tokens; not independently measured prefill-traffic and no phase attribution is established",
+   "zero_token_extrapolated_intercept_tx_bytes": 2479899.0634920634
+  },
+  "fp32_logits_bytes_vocab_x4": 993280,
+  "reduction_factor_rx": 761.5784335154826,
+  "rx_slope_minus_fp32_bytes": 2211.8095238094684,
+  "rx_slope_over_fp32_pct": 0.2226773441335241
+ },
+ "rtt_matched": {
+  "latency_penalty_pct": 2.9591980810471257,
+  "measured_rtt_difference_ms": 5.165,
+  "points": [
+   {
+    "achieved_rtt_avg_ms": 0.225,
+    "decode_median_tok_s": 6.538154907777769,
+    "n": 3,
+    "profile": "N1"
+   },
+   {
+    "achieved_rtt_avg_ms": 5.39,
+    "decode_median_tok_s": 6.344677953210921,
+    "n": 3,
+    "profile": "N3"
+   }
+  ],
+  "token_time_difference_ms": 4.664063492063519
+ }
+}
