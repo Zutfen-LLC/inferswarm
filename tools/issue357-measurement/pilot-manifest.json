@@ -1,0 +1,141 @@
+{
+ "schema_version": 1,
+ "campaign_id": "inferswarm357-pilot-20261213",
+ "issue": "Zutfen-LLC/inferswarm#357",
+ "parent": "#356",
+ "workload": {
+  "prompt": "What is 37 + 48? Answer with only the resulting number, nothing else.",
+  "prompt_sha256": "4f12c77c7b5c9777bb6c9fb4482846d0291991a47b6ca7e00b7a9c40829cfe32",
+  "prompt_token_ids": {
+   "value": null,
+   "missing_reason": "token IDs recorded at runtime from server response; manifest pins prompt bytes/hash (#354: 20 tokens)"
+  },
+  "max_tokens": 64,
+  "sampling": {
+   "temperature": 0,
+   "top_p": 1,
+   "seed": 354,
+   "ignore_eos": true,
+   "cache_prompt": false
+  }
+ },
+ "model": {
+  "repo": "Xylolabs/Qwen4-35B-A3B-GGUF",
+  "revision": "a35c2735aae6bc52f038dd1cbc33aa417c596224",
+  "file": "Qwen4-35B-A3B-Q4_K_M.gguf",
+  "bytes": 35173707360,
+  "sha256": "f407d44ed39ee70442c97ca9b37d7f6594427562114ac562631562214367a752"
+ },
+ "build": {
+  "llama_cpp": "b12969",
+  "llama_cpp_commit": "74e7f44650e264c311e777cd894e24f9847dc050",
+  "llama_server_sha256": "7d9bc975261b05d8e3c7f318aa5ebcdf91627a684f71f6bbe20d003864c81d78",
+  "ggml_rpc_server_sha256": "eafae0868fb76ed5b273723db02123496f986437f5242fff1c827331f295052b"
+ },
+ "conditions": [
+  {
+   "id": "REF1_S",
+   "placement": "single",
+   "rate_mbit": null,
+   "backend_sampling": false,
+   "stream": true
+  },
+  {
+   "id": "REF1_NS",
+   "placement": "single",
+   "rate_mbit": null,
+   "backend_sampling": false,
+   "stream": false
+  },
+  {
+   "id": "SPLIT0_S",
+   "placement": "split",
+   "rate_mbit": null,
+   "backend_sampling": false,
+   "stream": true
+  },
+  {
+   "id": "SPLIT0_NS",
+   "placement": "split",
+   "rate_mbit": null,
+   "backend_sampling": false,
+   "stream": false
+  },
+  {
+   "id": "SPLIT100_S",
+   "placement": "split",
+   "rate_mbit": 100,
+   "backend_sampling": false,
+   "stream": true
+  },
+  {
+   "id": "SPLIT100_NS",
+   "placement": "split",
+   "rate_mbit": 100,
+   "backend_sampling": false,
+   "stream": false
+  },
+  {
+   "id": "SPLIT100BS_S",
+   "placement": "split",
+   "rate_mbit": 100,
+   "backend_sampling": true,
+   "stream": true
+  },
+  {
+   "id": "SPLIT100BS_NS",
+   "placement": "split",
+   "rate_mbit": 100,
+   "backend_sampling": true,
+   "stream": false
+  }
+ ],
+ "comparisons": [
+  {
+   "id": "K-BS100",
+   "numerator": "SPLIT100BS_S",
+   "denominator": "SPLIT100_S",
+   "metric": "decode_tok_s",
+   "formula": "100*(median_num-median_den)/median_den"
+  },
+  {
+   "id": "K-SPLIT0-REF",
+   "numerator": "SPLIT0_S",
+   "denominator": "REF1_S",
+   "metric": "decode_tok_s",
+   "formula": "100*median_num/median_den (retention)"
+  },
+  {
+   "id": "K-100-UNSHAPED",
+   "numerator": "SPLIT100_S",
+   "denominator": "SPLIT0_S",
+   "metric": "decode_tok_s",
+   "formula": "100*median_num/median_den (retention)"
+  }
+ ],
+ "repetitions_per_cell": 3,
+ "order": "bracketed: single, split-unshaped, split-100, split-100-backend-sampled; warmup per server config excluded",
+ "stop_rules": [
+  "guest swap_used_mb>0 before an attempt",
+  "host available memory <80 GiB",
+  "isolation loss or shaping on non-data NIC",
+  "elapsed pilot >55 min: no new attempts",
+  "counter reset: record missing, do not fabricate"
+ ],
+ "exclusions": "warmup/diagnostic/calibration/failed attempts retained in ledger, excluded from timed medians",
+ "cache_definitions": {
+  "cold_verified": "guest disk cache dropped inside guest AND host cache verified cold",
+  "guest_cold_host_unverified": "guest-local reset only",
+  "warm_reuse": "process restart with verified warm state",
+  "unknown": "state not established; default for pilot timed cells (servers freshly loaded, one warmup each)"
+ },
+ "primary_metrics": [
+  "decode_tok_s",
+  "first_visible_s",
+  "completion_s",
+  "wall_s",
+  "prompt_processing_s"
+ ],
+ "time_budget_minutes": 60,
+ "safety": "guest-local shaping only on data NIC; no host bridge/cache changes; VMs powered off at end, disks retained"
+}

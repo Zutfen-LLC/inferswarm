@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""#357 measurement harness: F01-F07 regression + mutation-sensitive tests."""
+import json, os, shutil, statistics, sys, tempfile, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools" / "issue357-measurement"))
+import measurement as M  # noqa: E402
+
+E354 = ROOT / "tools" / "issue354-evidence"
+MEDIANS = {"B0": 5.9032, "N0": 6.5821, "N0R": 6.5963, "N1": 6.5382,
+           "N2": 4.6319, "N3": 6.3447, "N4": 2.1564, "N2BS": 7.4304}
+
+
+def load354():
+    rows = []
+    for f in sorted(E354.glob("samples-*.json")):
+        prof = f.stem.split("-", 1)[1]
+        for line in f.read_text().splitlines():
+            if line.strip():
+                r = json.loads(line); r["_profile"] = prof; rows.append(r)
+    return rows
+
+
+class TestRegression354(unittest.TestCase):
+    def test_corrected_medians_reproduced(self):
+        rows = load354()
+        for prof, exp in MEDIANS.items():
+            vals = [M.decode_rate(r["timings"])["corrected"] for r in rows
+                    if r["_profile"] == prof and r.get("timings")]
+            vals = [v for v in vals if v is not None]
+            self.assertEqual(len(vals), 2 if prof == "N0R" else 3, prof)
+            self.assertAlmostEqual(statistics.median(vals), exp, places=3, msg=prof)
+
+    def test_decode_crosscheck_and_legacy_defect(self):
+        # F01: legacy n/predicted_ms overstates by n/(n-1)=64/63; cross-check exact.
+        for r in load354():
+            t = r.get("timings")
+            if not t: continue
+            d = M.decode_rate(t)
+            self.assertAlmostEqual(d["corrected"], t["predicted_per_second"], places=9)
+            self.assertAlmostEqual(d["crosscheck"], t["predicted_per_second"], places=6)
+            self.assertAlmostEqual(d["legacy_defective"] / d["corrected"], 64/63, places=6)
+
+    def test_decode_undefined_for_n_le_1(self):
+        d = M.decode_rate({"predicted_n": 1, "predicted_ms": 100.0, "predicted_per_second": 0.0})
+        self.assertIsNone(d["corrected"]); self.assertIsNone(d["crosscheck"])
+        self.assertIn("reason", d)
+
+    def test_invalid_timing_rejected(self):
+        for bad in ({"predicted_n": 64, "predicted_ms": 0}, {"predicted_n": 64, "predicted_ms": -5},
+                    {"predicted_n": 0, "predicted_ms": 5}, {"predicted_n": 64}):
+            d = M.decode_rate(bad)
+            self.assertIsNone(d["corrected"], bad)
+
+    def test_diagnostic_slopes_B1_plus_Nminus1_D(self):
+        # F06: B(N)=B1+(N-1)D over 63 intervals; zero-token intercept is extrapolation only.
+        diag = json.loads((E354 / "diagnostic.json").read_text())
+        res = M.fit_decode_slope(diag)
+        self.assertAlmostEqual(res["default"]["rx_per_interval"], 995491.81, places=2)
+        self.assertAlmostEqual(res["default"]["tx_per_interval"], 56001.94, places=2)
+        self.assertAlmostEqual(res["backend_sampled"]["rx_per_interval"], 1307.14, places=2)
+        self.assertGreater(res["reduction_factor"], 761)
+        self.assertLess(res["reduction_factor"], 762)
+        # original published 995650 is superseded, not reproduced
+        self.assertNotAlmostEqual(res["default"]["rx_per_interval"], 995650, places=0)
+        for mode in res.values():
+            if isinstance(mode, dict) and "zero_token_extrapolation" in mode:
+                self.assertTrue(mode["zero_token_extrapolation"]["labeled_not_measured"])
+
+    def test_matched_comparisons_F02(self):
+        led = [json.loads(l) for l in (E354 / "attempt-ledger.jsonl").read_text().splitlines() if l.strip()]
+        stats = M.condition_stats(led, value_key="decode_tok_s_upstream")
+        lat = M.matched_claim("K-LAT", "latency N3 vs N1", stats["N3"], stats["N1"])
+        self.assertAlmostEqual(-lat["point_estimates"]["pct_change"], 2.959, places=2)
+        bs = M.matched_claim("K-BS", "backend sampling N2BS vs N2", stats["N2BS"], stats["N2"])
+        self.assertAlmostEqual(bs["point_estimates"]["pct_change"], 60.416, places=2)
+        # and our medians match the accepted claim ledger medians
+        claims = {c["claim_id"]: c for c in json.loads((E354 / "claim-ledger.json").read_text())["claims"]}
+        for prof in MEDIANS:
+            self.assertAlmostEqual(stats[prof]["median"], claims[f"C-{prof}"]["median"], places=9)
+
+    def test_F07_no_degenerate_ranges_no_pooled_warmup(self):
+        # Every range in our regenerated 354 analysis must have lo<hi; warmups excluded.
+        rows = [json.loads(l) for l in (E354 / "attempt-ledger.jsonl").read_text().splitlines() if l.strip()]
+        stats = M.condition_stats(rows, value_key="decode_tok_s_upstream",
+                                  kind_key="attempt_kind", cond_key="condition_label")
+        for cond, s in stats.items():
+            if s["range"] is not None:
+                self.assertLess(s["range"][0], s["range"][1], cond)
+            if s["valid"] == 1:
+                self.assertIsNone(s["median"]); self.assertIsNotNone(s["median_null_reason"])
+        warm = [r for r in rows if "WARM" in str(r.get("condition_label", "")) or "WARM" in str(r.get("profile", ""))]
+        for r in warm:
+            self.assertNotEqual(r.get("attempt_kind"), "sample_valid", r)
+
+
+class TestManifestLedgerTiming(unittest.TestCase):
+    def valid_manifest(self):
+        return {"schema_version": 1, "campaign_id": "t1",
+                "workload": {"prompt": "What is 37 + 48?", "prompt_sha256": "x", "prompt_token_ids": [1, 2],
+                             "max_tokens": 64, "sampling": {"temperature": 0, "seed": 357}},
+                "model": {"sha256": "f407d44e"}, "build": {"llama_cpp_commit": "74e7f44"},
+                "conditions": [{"id": "C0", "placement": "single", "rate_mbit": None, "backend_sampling": False},
+                               {"id": "C1", "placement": "split", "rate_mbit": 100, "backend_sampling": True}],
+                "comparisons": [{"id": "K1", "numerator": "C1", "denominator": "C0",
+                                 "metric": "decode_tok_s", "formula": "100*med(C1)/med(C0)"}],
+                "repetitions_per_cell": 3, "order": "alternating", "stop_rules": ["pressure"],
+                "exclusions": "warmup diagnostic separate", "cache_definitions": {"cold_verified": "x"},
+                "primary_metrics": ["decode_tok_s", "ttft_s"]}
+
+    def test_manifest_validation_and_mutation(self):
+        m = self.valid_manifest(); self.assertEqual(M.validate_manifest(m), [])
+        for mut in (lambda x: x.pop("comparisons"),
+                    lambda x: x["comparisons"][0].update(denominator="NOPE"),
+                    lambda x: x["conditions"].append(dict(x["conditions"][0])),
+                    lambda x: x.update(schema_version=99),
+                    lambda x: x["workload"].pop("prompt_token_ids")):
+            bad = json.loads(json.dumps(m)); mut(bad)
+            self.assertNotEqual(M.validate_manifest(bad), [], mut)
+
+    def test_append_only_ledger_ids_before_and_unique(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "ledger.jsonl"; led = M.AppendOnlyLedger(p)
+            a = led.reserve_attempt("a1"); led.append(a | {"status": "started"})
+            led.append(a | {"status": "failed", "error": "boom"})
+            with self.assertRaises(ValueError): led.reserve_attempt("a1")
+            rows = [json.loads(l) for l in p.read_text().splitlines()]
+            self.assertEqual([r["status"] for r in rows], ["started", "failed"])
+            # torn last line is detected, not silently dropped
+            p.write_text(p.read_text() + '{"attempt_id":"a2","sta')
+            with self.assertRaises(ValueError): M.read_ledger(p)
+
+    def test_monotonic_intervals_and_no_cross_machine_subtraction(self):
+        iv = M.interval(t_start=100.0, t_end=101.5, clock="guest1.monotonic")
+        self.assertAlmostEqual(iv["elapsed_s"], 1.5)
+        with self.assertRaises(ValueError):
+            M.interval(t_start=100.0, t_end=101.5, clock="guest1.monotonic", other_clock="guest2.monotonic")
+        with self.assertRaises(ValueError):
+            M.interval(t_start=100.0, t_end=99.0, clock="x.monotonic")
+
+    def test_streaming_measurements(self):
+        ev = [(10.0, ""), (10.2, ""), (10.5, "8"), (10.6, "5"), (11.0, "")]
+        r = M.streaming_measurements(ev, prompt_done=(9.0, 10.0))
+        self.assertAlmostEqual(r["first_event_s"], 1.0)       # from prompt_done end 10.0? first event (may be empty)
+        self.assertAlmostEqual(r["first_visible_s"], 1.5)     # from 9.0 start -> documented base below
+        self.assertIsNotNone(r["completion_s"])
+        # gaps between token-bearing events
+        self.assertEqual(r["token_event_times"], [10.5, 10.6])
+
+    def test_streaming_empty_never_visible(self):
+        r = M.streaming_measurements([(1.0, ""), (2.0, "")], prompt_done=(0.0, 0.5))
+        self.assertIsNone(r["first_visible"]["value"] if isinstance(r["first_visible"], dict) else r["first_visible"])
+
+
+class TestTelemetryParsers(unittest.TestCase):
+    def test_proc_stat_numeric_faults_with_spaces_in_comm(self):
+        # field10 minflt, field12 majflt (1-indexed); comm may contain spaces/parens
+        #65 fields: 1=pid 2=comm 3=state, then fields4..: 1,2,3,4,5,6, field10=100, field11=8, field12=200, field13=9, field14=10(utime), field15=11(stime)
+        line = "123 (llama server) S 1 2 3 4 5 6 100 8 200 9 10 11 12 13 14 15 16 17 18 19 20"
+        f = M.parse_proc_stat(line)
+        self.assertEqual((f["minflt"], f["majflt"]), (100, 200))
+        self.assertEqual(f["utime_ticks"] + f["stime_ticks"], 21)
+
+    def test_proc_status_rss_and_pss_missing_is_null(self):
+        s = M.parse_proc_status("VmRSS:\t  1024 kB\nVmHWM:\t2048 kB\n")
+        self.assertEqual(s["rss_bytes"], 1024 * 1024)
+        self.assertIsNone(s["pss_bytes"]); self.assertTrue(any(x.startswith("pss") for x in s["missing"]))
+        s2 = M.parse_proc_status("VmRSS:\t1024 kB\nVmHWM:\t2048 kB\n", smaps_rollup="Pss:               512 kB\n")
+        self.assertEqual(s2["pss_bytes"], 512 * 1024)
+
+    def test_pressure_and_swap(self):
+        p = M.parse_pressure("some avg10=1.23 avg60=4.56 avg300=7.89 total=12345\n")
+        self.assertEqual(p["some_total_us"], 12345)
+        self.assertEqual(M.parse_swap_used_mb("swap_used_mb=42"), 42)
+        self.assertIsNone(M.parse_swap_used_mb("no data"))
+
+    def test_counter_delta_reset_and_missing(self):
+        d = M.counter_delta(1000, 2500); self.assertEqual(d["delta"], 1500)
+        d = M.counter_delta(2500, 1000); self.assertIsNone(d["delta"]); self.assertIn("reset", d["reason"])
+        d = M.counter_delta(None, 1000); self.assertIsNone(d["delta"]); self.assertIn("missing", d["reason"])
+        d = M.counter_delta(1000, 1000); self.assertEqual(d["delta"], 0)  # genuine zero != missing
+
+    def test_diskstats_sectors_to_bytes(self):
+        # /proc/diskstats: reads_completed reads_merged sectors_read ...
+        line = "   8       0 sda 100 0 2048 10 200 0 4096 20 0 5 30 0 0 0 0 0 0"
+        d = M.parse_diskstats(line, device="sda")
+        self.assertEqual(d["read_bytes"], 2048 * 512); self.assertEqual(d["reads_completed"], 100)
+
+    def test_cache_state_classifier(self):
+        self.assertEqual(M.classify_cache({"guest_cold_verified": True, "host_cache_verified_cold": True}), "cold_verified")
+        self.assertEqual(M.classify_cache({"guest_cold_verified": True}), "guest_cold_host_unverified")
+        self.assertEqual(M.classify_cache({"process_restarted": True, "warm_state_verified": True}), "warm_reuse")
+        self.assertEqual(M.classify_cache({}), "unknown")
+
+    def test_output_checks_separate_fields(self):
+        r = M.output_checks(content="\n\n85\n", expected_answer="85", reference_content="85",
+                            token_ids=None, reference_token_ids=[1], instruction="only number")
+        self.assertTrue(r["expected_answer_present"]); self.assertFalse(r["exact_text_match"])
+        self.assertIsNone(r["token_agreement"]); self.assertIn("reason", r["token_agreement_detail"])
+        self.assertEqual(r["instruction_adherence"], "partial")  # leading blanks then answer then extra? computed below
+
+
+class TestAnalysisClaims(unittest.TestCase):
+    def rows(self):
+        base = {"attempt_kind": "sample", "condition_label": "X", "status": "valid"}
+        return [dict(base, attempt_id=f"x{i}", decode_tok_s=v) for i, v in enumerate([2.0, 4.0, 9.0])] + \
+               [dict(base, attempt_id="xw", decode_tok_s=100.0, attempt_kind="warmup"),
+                dict(base, attempt_id="xf", decode_tok_s=100.0, status="failed"),
+                dict(base, attempt_id="xd", decode_tok_s=100.0, attempt_kind="diagnostic")]
+
+    def test_stats_exclude_warmup_failed_diagnostic(self):
+        s = M.condition_stats(self.rows(), cond_key="condition_label")["X"]
+        self.assertEqual((s["valid"], s["attempted"]), (3, 6))
+        self.assertEqual(s["median"], 4.0); self.assertEqual(s["range"], [2.0, 9.0])
+
+    def test_singleton_has_null_median_and_not_narratable(self):
+        rows = [{"attempt_id": "s1", "attempt_kind": "sample", "condition_label": "S", "status": "valid", "decode_tok_s": 3.0}]
+        s = M.condition_stats(rows, cond_key="condition_label")["S"]
+        self.assertIsNone(s["median"]); self.assertIsNone(s["range"])
+        self.assertFalse(M.narration_eligible(s))
+
+    def test_retention_uses_frozen_median_denominator(self):
+        reg = M.retention_percent(5.0, 10.0); self.assertEqual(reg, 50.0)
+        with self.assertRaises(ValueError): M.retention_percent(5.0, None)
+        with self.assertRaises(ValueError): M.retention_percent(5.0, 0)
+
+    def test_claim_ledger_generated_not_hardcoded(self):
+        claims = M.build_claims(self.rows(), cond_key="condition_label")
+        c = claims[0]
+        self.assertEqual(c["median"], 4.0); self.assertIn("x0", c["source_ids"])
+        self.assertNotIn("xw", c["source_ids"])
+        # mutation: change a value -> claim text/stat must change
+        rows2 = self.rows(); rows2[1]["decode_tok_s"] = 40.0
+        self.assertNotEqual(M.build_claims(rows2, cond_key="condition_label")[0]["median"], 4.0)
+
+    def test_missing_never_zero_in_stats(self):
+        rows = [{"attempt_id": "m1", "attempt_kind": "sample", "condition_label": "M", "status": "valid", "decode_tok_s": None},
+                {"attempt_id": "m2", "attempt_kind": "sample", "condition_label": "M", "status": "valid", "decode_tok_s": 4.0},
+                {"attempt_id": "m3", "attempt_kind": "sample", "condition_label": "M", "status": "valid", "decode_tok_s": 6.0}]
+        s = M.condition_stats(rows, cond_key="condition_label")["M"]
+        self.assertEqual(s["valid"], 2); self.assertEqual(s["missing"], 1); self.assertEqual(s["median"], 5.0)
+
+    def test_sanitizer_strips_private(self):
+        dirty = "ssh hermes@10.0.0.170 cat /home/hermes/model/x key=ssh-ed25519 AAAA"
+        clean = M.sanitize_text(dirty)
+        self.assertNotIn("10.0.0.170", clean); self.assertNotIn("/home/hermes", clean); self.assertNotIn("AAAA", clean)
+
+    def test_svg_chart_deterministic(self):
+        stats = {"X": {"median": 4.0, "range": [2.0, 9.0], "valid": 3}}
+        a = M.make_svg_bar_chart(stats, metric="decode_tok_s", title="t")
+        b = M.make_svg_bar_chart(stats, metric="decode_tok_s", title="t")
+        self.assertEqual(a, b); self.assertIn("<svg", a); self.assertIn("4.0", a)
+
+    def test_cot_index_structure(self):
+        rows = self.rows()
+        idx = M.build_cot_index(rows, claims=M.build_claims(rows, cond_key="condition_label"),
+                                  pilot_runs=[{"run_id": "r1", "attempt_ids": ["x0"]}])
+        self.assertIn("demonstrations", idx); self.assertIn("pickup_list", idx)
+        self.assertEqual(idx["demonstrations"][0]["footage_status"], "unavailable_pickup_listed") \
+            if idx["demonstrations"] else None
+
+
+if __name__ == "__main__":
+    unittest.main()

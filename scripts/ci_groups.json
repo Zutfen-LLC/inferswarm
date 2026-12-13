@@ -243,7 +243,8 @@
     "test_merge_validation",
     "test_cross_cutting_smoke",
     "test_ci_test_retention",
-    "test_issue354_evidence_correction"
+    "test_issue354_evidence_correction",
+    "test_issue357_measurement_harness"
    ]
   }
  },
@@ -1947,6 +1948,9 @@
   "tests/test_issue354_evidence_correction.py": [
    "repo-integrity"
   ],
+  "tests/test_issue357_measurement_harness.py": [
+   "repo-integrity"
+  ],
   "tests/test_moe_native_cache.py": [
    "moe-overlap-prototype"
   ],
@@ -1967,6 +1971,9 @@
   ],
   "tools/issue255_mvp/": [
    "issue-99-103"
+  ],
+  "tools/issue357-measurement/": [
+   "repo-integrity"
   ],
   "tools/moe-overlap/": [
    "moe-overlap-prototype"
