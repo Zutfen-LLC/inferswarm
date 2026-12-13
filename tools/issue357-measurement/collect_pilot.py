@@ -108,7 +108,7 @@ def completion_stream(mgmt_ip, max_tokens, stream=True):
     req = urllib.request.Request(f"http://{mgmt_ip}:8080/completion",
                                  data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     events, content, timings, token_ids = [], "", {}, None
-    t_start = time.monotonic(); t_prompt_done = None
+    t_start = time.monotonic()
     with urllib.request.urlopen(req, timeout=600) as r:
         if not stream:
             resp = json.load(r); t_end = time.monotonic()
@@ -116,7 +116,7 @@ def completion_stream(mgmt_ip, max_tokens, stream=True):
             content, timings = resp.get("content", ""), resp.get("timings", {}) or {}
             token_ids = resp.get("completion_token_ids")
             return {"events": events, "content": content, "timings": timings, "token_ids": token_ids,
-                    "t_start": t_start, "t_prompt_done": (t_start, t_end), "wall_s": t_end - t_start}
+                    "t_start": t_start, "t_prompt_done": None, "wall_s": t_end - t_start}
         for raw in r:
             line = raw.decode(errors="replace").strip()
             if not line.startswith("data:"): continue
@@ -128,11 +128,9 @@ def completion_stream(mgmt_ip, max_tokens, stream=True):
             t = time.monotonic(); events.append((t, delta)); content += delta
             if chunk.get("timings"): timings = chunk["timings"]
             if chunk.get("completion_token_ids") is not None: token_ids = chunk["completion_token_ids"]
-            if t_prompt_done is None and (chunk.get("prompt_ms") or chunk.get("timings")):
-                t_prompt_done = (t_start, t)
     t_end = time.monotonic()
     return {"events": events, "content": content, "timings": timings, "token_ids": token_ids,
-            "t_start": t_start, "t_prompt_done": t_prompt_done or (t_start, t_end), "wall_s": t_end - t_start}
+            "t_start": t_start, "t_prompt_done": None, "wall_s": t_end - t_start}
 
 
 def validate_plan(plan):
@@ -143,6 +141,13 @@ def validate_plan(plan):
         if "server" in act: errs.append(f"step {i} action {act!r}: server lifecycle is operator-driver responsibility")
         elif act: errs.append(f"step {i} unknown action {act!r}")
         if not step.get("condition_label"): errs.append(f"step {i} missing condition_label")
+        if "rate_mbit" in step:
+            rv = step["rate_mbit"]
+            if rv is not None and not M.is_valid_achieved_rate(rv):
+                errs.append(f"step {i} rate_mbit must be positive finite number or null")
+        if "placement" in step:
+            if not (isinstance(step["placement"], str) and step["placement"]):
+                errs.append(f"step {i} placement must be a nonempty string")
         if step.get("calibrate") and "rate_mbit" not in step:
             errs.append(f"step {i} calibration missing explicit rate_mbit (null = unshaped)")
         if step.get("calibrate"): continue
@@ -178,14 +183,20 @@ def main():
             seq += 1
             cid = f"{a.campaign_id}-CAL{seq:03d}"
             led.reserve_attempt(cid)
+            placement = step.get("placement", "split")
+            rate = step["rate_mbit"]
             row = {"attempt_id": cid,
                    "campaign_id": a.campaign_id, "attempt_kind": "calibration", "status": "valid",
-                   "condition_label": step["condition_label"], "ts_start_utc": utc()}
+                   "condition_label": step["condition_label"], "ts_start_utc": utc(),
+                   "network_profile": {"placement": placement, "rate_mbit": rate},
+                   "configured_rate_mbit": rate, "placement": placement}
             cal = calibrate(guests, cfg)
-            cal_ok = all(isinstance(cal.get(k), (int, float)) for k in ("lab01_to_lab02_mbps", "lab02_to_lab01_mbps"))
+            cal_ok = all(M.is_valid_achieved_rate(cal.get(k)) for k in ("lab01_to_lab02_mbps", "lab02_to_lab01_mbps"))
             row["status"] = "valid" if cal_ok else "failed"
             if not cal_ok: row["error"] = "calibration rates missing (see calibration field); not valid evidence of achieved rate"
             led.append({**row, "calibration": cal, "ts_end_utc": utc()})
+            if cal_ok:
+                calib.setdefault((placement, rate), []).append(cid)
             continue
         if "rate_mbit" in step and step["rate_mbit"] != current_rate:
             shape(guests, cfg, step["rate_mbit"]); current_rate = step["rate_mbit"]
@@ -195,9 +206,15 @@ def main():
             seq += 1
             aid = f"{a.campaign_id}-A{seq:03d}"
             base = led.reserve_attempt(aid)
+            placement_val = step.get("placement")
+            if placement_val is None and step.get("rate_mbit") is not None:
+                placement_val = "split"  # shaped steps run on the split data net (calibration default)
             row = {**base, "campaign_id": a.campaign_id, "attempt_kind": step.get("kind", "sample"),
                    "status": "started", "ts_start_utc": utc(), "clock": "collector.monotonic",
                    "condition_label": step["condition_label"], "condition": step.get("condition", {}),
+                   "configured_rate_mbit": step.get("rate_mbit"), "placement": placement_val,
+                   "network_profile": {"placement": placement_val, "rate_mbit": step.get("rate_mbit")},
+                   "calibration_refs": list(calib.get((placement_val, step.get("rate_mbit")), [])),
                    "stream": step.get("stream", True), "rep": rep}
             led.append(row)
             try:
@@ -216,7 +233,7 @@ def main():
                 sm = (M.streaming_measurements(res["events"], request_start=res["t_start"])
                       if step.get("stream", True) else {
                     "wall_s_only": True, "completion_s": round(wall, 6), "first_visible": M.missing("nonstreaming bridge: no stream events by design"),
-                    "first_event_s": None, "token_event_times": [], "inter_token_gaps_s": []})
+                    "first_event_s": None, "token_event_times": [], "inter_token_gaps_s": [], "inter_visible_content_gaps_s": []})
                 dec = M.decode_rate(res["timings"])
                 checks = M.output_checks(res["content"], expected_answer="85", reference_content=None,
                                          token_ids=res.get("token_ids"), reference_token_ids=None,
