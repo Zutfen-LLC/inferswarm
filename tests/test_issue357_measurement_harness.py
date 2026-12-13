@@ -369,6 +369,8 @@ class TestReviewProbes(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "tools" / "issue357-measurement"))
         import collect_pilot as C
         self.assertEqual(C.validate_plan([{"condition_label": "X", "rate_mbit": None}]), [])
+        self.assertNotEqual(C.validate_plan([{"condition_label": "X", "calibrate": True}]), [])  # calib needs explicit rate+label
+        self.assertEqual(C.validate_plan([{"condition_label": "C", "calibrate": True, "rate_mbit": None}]), [])
         self.assertNotEqual(C.validate_plan([{"condition_label": "X"}]), [])  # missing rate -> no silent carryover
         self.assertNotEqual(C.validate_plan([{"condition_label": "X", "rate_mbit": 100, "action": "start_server"}]), [])
         self.assertNotEqual(C.validate_plan([{"condition_label": "X", "rate_mbit": 100}, {"condition_label": "Y", "rate_mbit": 100, "action": "server"}]), [])

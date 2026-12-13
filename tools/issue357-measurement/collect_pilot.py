@@ -142,6 +142,9 @@ def validate_plan(plan):
         act = str(step.get("action", ""))
         if "server" in act: errs.append(f"step {i} action {act!r}: server lifecycle is operator-driver responsibility")
         elif act: errs.append(f"step {i} unknown action {act!r}")
+        if not step.get("condition_label"): errs.append(f"step {i} missing condition_label")
+        if step.get("calibrate") and "rate_mbit" not in step:
+            errs.append(f"step {i} calibration missing explicit rate_mbit (null = unshaped)")
         if step.get("calibrate"): continue
         if "rate_mbit" not in step: errs.append(f"step {i} ({step.get('condition_label')}) missing explicit rate_mbit (null = unshaped)")
         if not step.get("condition_label"): errs.append(f"step {i} missing condition_label")
