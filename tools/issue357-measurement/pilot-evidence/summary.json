@@ -1,5 +1,6 @@
 {
- "attempts_total": 46,
+ "attempts_raw_rows": 46,
+ "attempts_total": 24,
  "campaign_ids": [
   "inferswarm357-pilot-20261213"
  ],

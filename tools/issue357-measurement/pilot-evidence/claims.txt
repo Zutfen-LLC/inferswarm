@@ -14,6 +14,6 @@ SPLIT100_S median decode rate is 4.5821 tok/s (range 4.3682--4.7010, n=3).
 WARM-BS has no valid decode rate samples (attempted=1).
 WARM-SINGLE has no valid decode rate samples (attempted=1).
 WARM-SPLIT has no valid decode rate samples (attempted=1).
-Backend sampling at 100 Mbps (SPLIT100BS_S vs SPLIT100_S): 7.4761 vs 4.5821 tok/s (+63.159%).
-100 Mbps retention vs unshaped split (SPLIT100_S vs SPLIT0_S): 4.5821 vs 6.8284 tok/s (-32.897%).
-Split unshaped vs single-VM (SPLIT0_S vs REF1_S): 6.8284 vs 7.9843 tok/s (-14.477%).
+SPLIT100BS_S vs SPLIT100_S: 7.4761 vs 4.5821 tok/s (+63.2%).
+SPLIT0_S vs REF1_S: 6.8284 vs 7.9843 tok/s (-14.5%).
+SPLIT100_S vs SPLIT0_S: 4.5821 vs 6.8284 tok/s (-32.9%).

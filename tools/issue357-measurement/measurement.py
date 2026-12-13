@@ -10,8 +10,9 @@ Semantics frozen by tests/test_issue357_measurement_harness.py:
 - All latencies in streaming_measurements are relative to prompt_start
   (the first element of prompt_done), so load/priming stays separate.
 """
-import json, re, statistics
+import csv, io, json, math, re, statistics
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 SCHEMA_VERSION = 1
 VALID_STATUSES = {"valid", "completed", "complete", "ok", "success"}
@@ -22,14 +23,20 @@ def missing(reason):
 
 
 # ---------- decode timing (F01) ----------
+def _finite_num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
 def decode_rate(timings):
     """Corrected/cross-check/legacy decode rates for llama.cpp timings."""
     t = timings or {}
     n, ms, pps = t.get("predicted_n"), t.get("predicted_ms"), t.get("predicted_per_second")
-    out = {"corrected": None, "crosscheck": None, "legacy_defective": None, "upstream": pps}
-    if not isinstance(n, (int, float)) or isinstance(n, bool) or n <= 1 or not ms or ms <= 0:
-        out["reason"] = "decode undefined for N<=1 or missing/invalid predicted_ms (upstream steps=N-1)"
+    out = {"corrected": None, "crosscheck": None, "legacy_defective": None,
+           "upstream": pps if _finite_num(pps) else None}
+    if not _finite_num(n) or int(n) != n or n <= 1 or not _finite_num(ms) or ms <= 0:
+        out["reason"] = "decode undefined for N<=1 or missing/invalid/non-finite predicted_ms (upstream steps=N-1)"
         return out
+    n = int(n)
     out["corrected"] = (n - 1) / (ms / 1000.0)
     out["crosscheck"] = out["corrected"]
     out["legacy_defective"] = n / (ms / 1000.0)  # historical defect, labeled
@@ -63,23 +70,50 @@ def fit_decode_slope(diag):
 def validate_manifest(m):
     errs = []
     if not isinstance(m, dict): return ["manifest not an object"]
-    if m.get("schema_version") != SCHEMA_VERSION: errs.append("schema_version must be 1")
+    if type(m.get("schema_version")) is not int or m.get("schema_version") != SCHEMA_VERSION:
+        errs.append("schema_version must be int 1")
     if not m.get("campaign_id"): errs.append("campaign_id missing")
     w = m.get("workload") or {}
+    if not isinstance(w, dict): errs.append("workload not an object"); w = {}
     for k in ("prompt", "prompt_sha256", "prompt_token_ids", "max_tokens", "sampling"):
         if k not in w: errs.append(f"workload.{k} missing")
-    if not (m.get("model") or {}).get("sha256"): errs.append("model.sha256 missing")
+    import hashlib
+    if w.get("prompt"):
+        if w.get("prompt_sha256") != hashlib.sha256(w["prompt"].encode()).hexdigest():
+            errs.append("workload.prompt_sha256 does not match prompt bytes")
+    else:
+        errs.append("workload.prompt empty/missing")
+    pt = w.get("prompt_token_ids")
+    if isinstance(pt, list):
+        if not all(type(x) is int for x in pt): errs.append("prompt_token_ids must be ints")
+    elif isinstance(pt, dict):
+        if pt.get("value") is None and not pt.get("missing_reason"):
+            errs.append("prompt_token_ids missing-marker requires missing_reason")
+    elif pt is not None:
+        errs.append("prompt_token_ids must be int list or explicit missing-marker")
+    model = m.get("model") or {}
+    if not re.fullmatch(r"[0-9a-f]{64}", str(model.get("sha256", ""))):
+        errs.append("model.sha256 must be 64-hex")
     if not (m.get("build") or {}).get("llama_cpp_commit"): errs.append("build.llama_cpp_commit missing")
     conds = m.get("conditions") or []
-    ids = [c.get("id") for c in conds]
+    if not all(isinstance(c, dict) for c in conds): errs.append("conditions must be objects")
+    ids = [c.get("id") for c in conds if isinstance(c, dict)]
     if len(ids) != len(set(ids)): errs.append("duplicate condition ids")
     if not conds: errs.append("conditions missing")
+    comp_ids = []
     for c in m.get("comparisons") or []:
+        if not isinstance(c, dict): errs.append("comparison not an object"); continue
+        comp_ids.append(c.get("id"))
         for side in ("numerator", "denominator"):
             if c.get(side) not in ids: errs.append(f"comparison {c.get('id')} {side}={c.get(side)} not a condition")
+        if c.get("numerator") == c.get("denominator") and c.get("numerator") is not None:
+            errs.append(f"comparison {c.get('id')} numerator == denominator")
         if not c.get("formula"): errs.append(f"comparison {c.get('id')} formula missing")
+    if len(comp_ids) != len(set(comp_ids)): errs.append("duplicate comparison ids")
     if not m.get("comparisons"): errs.append("comparisons missing (preregistered)")
-    for k in ("repetitions_per_cell", "order", "stop_rules", "exclusions", "cache_definitions", "primary_metrics"):
+    reps = m.get("repetitions_per_cell")
+    if type(reps) is not int or reps < 1: errs.append("repetitions_per_cell must be positive int")
+    for k in ("order", "stop_rules", "exclusions", "cache_definitions", "primary_metrics"):
         if k not in m: errs.append(f"{k} missing")
     return errs
 
@@ -88,14 +122,21 @@ def validate_manifest(m):
 class AppendOnlyLedger:
     def __init__(self, path):
         self.path = Path(path); self._ids = set()
-        if self.path.exists(): self._ids = {r["attempt_id"] for r in read_ledger(self.path)}
+        if self.path.exists(): self._ids = {r["attempt_id"] for r in read_ledger(self.path) if isinstance(r.get("attempt_id"), str)}
 
     def reserve_attempt(self, attempt_id):
+        if not isinstance(attempt_id, str) or not attempt_id:
+            raise ValueError("attempt_id must be a nonempty string")
         if attempt_id in self._ids: raise ValueError(f"duplicate attempt_id {attempt_id}")
         self._ids.add(attempt_id)
+        # Persist the reservation immediately so it survives process restart.
+        self.append({"attempt_id": attempt_id, "status": "reserved", "attempt_kind": "reserved"})
         return {"attempt_id": attempt_id}
 
     def append(self, row):
+        if not isinstance(row, dict): raise ValueError("ledger row must be an object")
+        if "attempt_id" in row and not isinstance(row["attempt_id"], str):
+            raise ValueError("ledger attempt_id must be a string")
         line = json.dumps(row, sort_keys=True) + "\n"
         with open(self.path, "a") as f:
             f.write(line); f.flush()
@@ -110,48 +151,79 @@ def read_ledger(path):
     rows = []
     for ln, line in enumerate(Path(path).read_text().splitlines(), 1):
         if not line.strip(): continue
-        try: rows.append(json.loads(line))
+        try: obj = json.loads(line)
         except Exception as e: raise ValueError(f"torn/invalid ledger line {ln}: {e}") from e
+        if not isinstance(obj, dict): raise ValueError(f"ledger line {ln} is not an object")
+        rows.append(obj)
     return rows
 
 
 def latest_by_attempt(rows):
     seen = {}
     order = []
-    for r in rows:
+    for idx, r in enumerate(rows):
+        if not isinstance(r, dict):
+            raise ValueError("ledger rows must be objects")
         aid = r.get("attempt_id")
-        if aid is None:
-            order.append(r); continue
-        if aid not in seen: order.append(aid)
-        seen[aid] = r
-    return [seen[x] if isinstance(x, str) else x for x in order]
+        key = ("id", aid) if isinstance(aid, str) else ("row", idx)
+        if key not in seen: order.append(key)
+        seen[key] = r
+    return [seen[k] for k in order]
 
 
 # ---------- timing ----------
 def interval(t_start, t_end, clock, other_clock=None):
     if other_clock is not None and other_clock != clock:
         raise ValueError("cross-machine clock subtraction forbidden")
+    if not _finite_num(t_start) or not _finite_num(t_end):
+        raise ValueError("interval endpoints must be finite numbers")
     if t_end < t_start: raise ValueError("negative interval on monotonic clock")
     return {"elapsed_s": t_end - t_start, "clock": clock}
 
 
-def streaming_measurements(events, prompt_done):
-    """events: [(monotonic_t, content_delta)]. prompt_done=(prompt_start, prompt_end).
-    Latencies measured from prompt_start; first_visible = first nonempty delta."""
-    start, pend = prompt_done
-    times = [t for t, _ in events]
-    token_times = [t for t, c in events if c]
-    gaps = [round(b - a, 6) for a, b in zip(token_times, token_times[1:])]
+def streaming_measurements(events, prompt_done=None, request_start=None):
+    """events: [(monotonic_t, content_delta)] in arrival order.
+    prompt_done: optional (prompt_start, prompt_end) on the SAME clock; if
+    omitted, prompt_processing_s is explicit missing (the stream alone does
+    not observe prompt end — first-token arrival only bounds it; use server
+    timings.prompt_ms for prompt processing). Latencies are from
+    prompt_start when given, else from the first event time base... callers
+    must pass prompt_done=(request_start, request_start) if prompt end is
+    unknown but latencies from request start are wanted.
+    first_visible = first delta with visible (non-whitespace) content."""
+    ev = []
+    prev = None
+    for t, c in events:
+        if not _finite_num(t): raise ValueError("event time must be finite")
+        if prev is not None and t < prev: raise ValueError("events out of monotonic order")
+        prev = t; ev.append((t, c or ""))
+    if prompt_done is not None:
+        start, pend = prompt_done
+        if not _finite_num(start) or not _finite_num(pend) or pend < start:
+            raise ValueError("prompt_done end before start or non-finite")
+        prompt_s = round(pend - start, 6)
+    elif request_start is not None:
+        if not _finite_num(request_start): raise ValueError("request_start must be finite")
+        start = request_start; prompt_s = None
+    else:
+        start = ev[0][0] if ev else 0.0; prompt_s = None
+    times = [t for t, _ in ev]
+    token_times = [t for t, c in ev if c]
+    visible_times = [t for t, c in ev if c.strip()]
+    gaps = [round(b - a, 6) for a, b in zip(visible_times, visible_times[1:])]
     return {
         "clock": "collector.monotonic",
-        "prompt_processing_s": round(pend - start, 6),
+        "prompt_processing_s": prompt_s if prompt_s is not None else missing(
+            "prompt end not directly observable in stream; use server timings.prompt_ms"),
         "first_event_s": round(times[0] - start, 6) if times else None,
-        "first_visible_s": round(token_times[0] - start, 6) if token_times else None,
-        "first_visible": round(token_times[0] - start, 6) if token_times else missing("no nonempty content delta in stream"),
+        "first_visible_s": round(visible_times[0] - start, 6) if visible_times else None,
+        "first_visible": round(visible_times[0] - start, 6) if visible_times else missing("no visible (non-whitespace) content delta in stream"),
         "completion_s": round(times[-1] - start, 6) if times else None,
         "token_event_times": token_times,
+        "visible_event_times": visible_times,
         "inter_token_gaps_s": gaps,
-        "n_token_events": len(token_times)}
+        "n_token_events": len(token_times),
+        "n_visible_events": len(visible_times)}
 
 
 # ---------- telemetry parsers ----------
@@ -200,6 +272,8 @@ def parse_swap_used_mb(text):
 def counter_delta(before, after):
     if before is None or after is None:
         return {"delta": None, "reason": "missing counter value (before or after absent)"}
+    if not _finite_num(before) or not _finite_num(after):
+        return {"delta": None, "reason": "non-finite counter value"}
     if after < before:
         return {"delta": None, "reason": "counter reset/decrease detected; delta not computed"}
     return {"delta": after - before, "reason": None}
@@ -258,14 +332,20 @@ def condition_stats(rows, value_key="decode_tok_s", kind_key="attempt_kind", con
     out = {}
     for cond, rs in groups.items():
         eligible = [r for r in rs if r.get(kind_key) == "sample" and str(r.get("status", "")).lower() in VALID_STATUSES]
-        vals = [r.get(value_key) for r in eligible if isinstance(r.get(value_key), (int, float)) and not isinstance(r.get(value_key), bool)]
+        contrib = [r for r in eligible if _finite_num(r.get(value_key))]
+        vals = [r.get(value_key) for r in contrib]
         s = {"condition": cond, "attempted": len(rs), "valid": len(vals),
              "missing": len(eligible) - len(vals), "values": vals,
-             "source_ids": [r["attempt_id"] for r in eligible if isinstance(r.get(value_key), (int, float))],
+             "source_ids": [r["attempt_id"] for r in contrib],
              "attempted_ids": [r.get("attempt_id") for r in rs]}
         if len(vals) >= 2:
-            s["median"] = statistics.median(vals); s["range"] = [min(vals), max(vals)]
-            s["median_null_reason"] = None; s["range_null_reason"] = None
+            s["median"] = statistics.median(vals)
+            s["median_null_reason"] = None
+            if min(vals) < max(vals):
+                s["range"] = [min(vals), max(vals)]; s["range_null_reason"] = None
+            else:
+                s["range"] = None
+                s["range_null_reason"] = "all replicates identical; degenerate range withheld (F07)"
         elif len(vals) == 1:
             s["median"] = None; s["range"] = None
             s["median_null_reason"] = "singleton (n=1): median/range withheld per F07; point value in values[]"
@@ -313,20 +393,29 @@ def build_claims(rows, cond_key="condition_label", value_key="decode_tok_s", met
     return claims
 
 
-def matched_claim(claim_id, label, num_stat, den_stat, metric="decode rate", units="tok/s"):
+def matched_claim(claim_id, label, num_stat, den_stat, metric="decode rate", units="tok/s", achieved_rate_status=None):
     if num_stat["median"] is None or den_stat["median"] is None:
         return {"claim_id": claim_id, "claim": f"{label}: unavailable (null median on one side)",
                 "approved_for_narration": False, "median_null_reason": "null median on numerator or denominator"}
+    if den_stat["median"] == 0 or num_stat["median"] == 0:
+        return {"claim_id": claim_id, "claim": f"{label}: unavailable (zero median)",
+                "approved_for_narration": False, "median_null_reason": "zero median; ratio undefined"}
     pct = 100.0 * (num_stat["median"] - den_stat["median"]) / den_stat["median"]
+    lims = [f"small-n medians (valid n={num_stat['valid']}/{den_stat['valid']}); ratio uncertainty not quantified (no CI)"]
+    nr, dr = num_stat.get("range"), den_stat.get("range")
+    if nr and dr:
+        lims.append("per-condition ranges overlap" if not (nr[1] < dr[0] or dr[1] < nr[0]) else "per-condition ranges do not overlap")
+    if achieved_rate_status:
+        lims.append(achieved_rate_status)
     return {"claim_id": claim_id, "metric": metric, "units": units, "classification": "DERIVED",
-            "claim": f"{label}: {num_stat['median']:.4f} vs {den_stat['median']:.4f} {units} ({pct:+.3f}%).",
+            "claim": f"{label}: {num_stat['median']:.4f} vs {den_stat['median']:.4f} {units} ({pct:+.1f}%).",
             "point_estimates": {"numerator_median": num_stat["median"], "denominator_median": den_stat["median"],
                                 "pct_change": pct, "retention_pct": retention_percent(num_stat["median"], den_stat["median"])},
             "source_ids": num_stat["source_ids"] + den_stat["source_ids"],
             "valid": num_stat["valid"] + den_stat["valid"], "median": None,
             "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
             "range": None, "range_null_reason": "derived comparison has no observed range",
-            "approved_for_narration": True,
+            "approved_for_narration": True, "limitations": "; ".join(lims),
             "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den"}
 
 
@@ -337,13 +426,13 @@ def make_svg_bar_chart(stats, metric="decode_tok_s", title="chart"):
     W, H, pad = 720, 360, 60
     mx = max([v for _, v in vals], default=1.0) or 1.0
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-             f"<title>{title}</title>", f'<text x="{pad}" y="24" font-size="16">{title} ({metric})</text>']
+             f"<title>{xml_escape(str(title))}</title>", f'<text x="{pad}" y="24" font-size="16">{xml_escape(str(title))} ({xml_escape(str(metric))})</text>']
     bw = (W - 2 * pad) / max(len(vals), 1)
     for i, (c, v) in enumerate(vals):
         h = (H - 2 * pad) * v / mx
         x = pad + i * bw
         parts.append(f'<rect x="{x:.1f}" y="{H-pad-h:.1f}" width="{bw*0.6:.1f}" height="{h:.1f}" fill="#3366cc"/>')
-        parts.append(f'<text x="{x:.1f}" y="{H-pad+16}" font-size="11">{c} {v:.4f}</text>')
+        parts.append(f'<text x="{x:.1f}" y="{H-pad+16}" font-size="11">{xml_escape(str(c))} {v:.4f}</text>')
         r = stats[c].get("range")
         if r: parts.append(f'<text x="{x:.1f}" y="{H-pad-h-6}" font-size="10">[{r[0]:.4f},{r[1]:.4f}]</text>')
     parts.append("</svg>")
@@ -351,19 +440,28 @@ def make_svg_bar_chart(stats, metric="decode_tok_s", title="chart"):
 
 
 def chart_csv(stats, metric="decode_tok_s"):
-    lines = ["condition,valid,attempted,median,min,max"]
+    buf = io.StringIO(); w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["condition", "valid", "attempted", "median", "min", "max"])
     for c in sorted(stats):
         s = stats[c]
         med = "" if s["median"] is None else f"{s['median']:.10g}"
         lo = "" if not s["range"] else f"{s['range'][0]:.10g}"
         hi = "" if not s["range"] else f"{s['range'][1]:.10g}"
-        lines.append(f"{c},{s['valid']},{s['attempted']},{med},{lo},{hi}")
-    return "\n".join(lines) + "\n"
+        w.writerow([c, s["valid"], s["attempted"], med, lo, hi])
+    return buf.getvalue()
 
 
 # ---------- sanitizer + Citizens of Tech ----------
-SECRET_PATTERNS = [r"\b\d{1,3}(?:\.\d{1,3}){3}\b", r"/home/(?:hermes|zutfen)/[^\s\"']*",
-                   r"ssh-ed25519\s+\S+", r"(?:key|token|password)\s*=\s*\S+"]
+SECRET_PATTERNS = [
+    r"(?i)\bBearer\s+\S+", r"(?i)\b(?:password|passwd|api[_-]?key|token|secret)\b\s*[:=]\s*\"?[^\s\",\}]+",
+    r"(?i)\"(?:password|api[_-]?key|token|secret)\"\s*:\s*\"[^\"]*\"",
+    r"\b\d{1,3}(?:\.\d{1,3}){3}\b",
+    r"\b(?:[0-9a-fA-F]{1,4}:){2,}[0-9a-fA-F:]{2,}\b",
+    r"/home/[A-Za-z0-9_.-]+(?:/[^\s\"']*)?",
+    r"(?:ssh-ed25519|ssh-rsa|ecdsa-sha2-\S+)\s+[A-Za-z0-9+/=]{20,}",
+    r"-----BEGIN[A-Z ]*PRIVATE KEY-----[\s\S]*?-----END[A-Z ]*PRIVATE KEY-----",
+    r"://[^/\s:]+:[^@\s]+@",
+]
 
 
 def sanitize_text(text):

@@ -97,10 +97,12 @@ class TestRegression354(unittest.TestCase):
 
 class TestManifestLedgerTiming(unittest.TestCase):
     def valid_manifest(self):
+        import hashlib
+        prompt = "What is 37 + 48?"
         return {"schema_version": 1, "campaign_id": "t1",
-                "workload": {"prompt": "What is 37 + 48?", "prompt_sha256": "x", "prompt_token_ids": [1, 2],
+                "workload": {"prompt": prompt, "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(), "prompt_token_ids": [1, 2],
                              "max_tokens": 64, "sampling": {"temperature": 0, "seed": 357}},
-                "model": {"sha256": "f407d44e"}, "build": {"llama_cpp_commit": "74e7f44"},
+                "model": {"sha256": "f407d44ed39ee70442c97ca9b37d7f6594427562114ac562631562214367a752"}, "build": {"llama_cpp_commit": "74e7f44"},
                 "conditions": [{"id": "C0", "placement": "single", "rate_mbit": None, "backend_sampling": False},
                                {"id": "C1", "placement": "split", "rate_mbit": 100, "backend_sampling": True}],
                 "comparisons": [{"id": "K1", "numerator": "C1", "denominator": "C0",
@@ -126,7 +128,7 @@ class TestManifestLedgerTiming(unittest.TestCase):
             led.append(a | {"status": "failed", "error": "boom"})
             with self.assertRaises(ValueError): led.reserve_attempt("a1")
             rows = [json.loads(l) for l in p.read_text().splitlines()]
-            self.assertEqual([r["status"] for r in rows], ["started", "failed"])
+            self.assertEqual([r["status"] for r in rows], ["reserved", "started", "failed"])
             # lifecycle rows collapse to the final row per attempt in analysis
             latest = M.latest_by_attempt(M.read_ledger(p))
             self.assertEqual(len(latest), 1); self.assertEqual(latest[0]["status"], "failed")
@@ -246,9 +248,9 @@ class TestAnalysisClaims(unittest.TestCase):
         self.assertEqual(s["valid"], 2); self.assertEqual(s["missing"], 1); self.assertEqual(s["median"], 5.0)
 
     def test_sanitizer_strips_private(self):
-        dirty = "ssh hermes@10.0.0.170 cat /home/hermes/model/x key=ssh-ed25519 AAAA"
+        dirty = "ssh hermes@10.0.0.170 cat /home/hermes/model/x key=ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINmFWcfnXFZ3zsFCjhEH9"
         clean = M.sanitize_text(dirty)
-        self.assertNotIn("10.0.0.170", clean); self.assertNotIn("/home/hermes", clean); self.assertNotIn("AAAA", clean)
+        self.assertNotIn("10.0.0.170", clean); self.assertNotIn("/home/hermes", clean); self.assertNotIn("AAAAC3", clean)
 
     def test_svg_chart_deterministic(self):
         stats = {"X": {"median": 4.0, "range": [2.0, 9.0], "valid": 3}}
@@ -263,6 +265,87 @@ class TestAnalysisClaims(unittest.TestCase):
         self.assertIn("demonstrations", idx); self.assertIn("pickup_list", idx)
         self.assertEqual(idx["demonstrations"][0]["footage_status"], "unavailable_pickup_listed") \
             if idx["demonstrations"] else None
+
+
+class TestReviewProbes(unittest.TestCase):
+    """Regressions for independent-review probes at 6db668ad (both NO-GO)."""
+    def test_nan_bool_decode_rejected(self):
+        for bad in ({"predicted_n": 64, "predicted_ms": float("nan")},
+                    {"predicted_n": 64, "predicted_ms": True},
+                    {"predicted_n": 64.5, "predicted_ms": 100}, {"predicted_n": 64, "predicted_ms": "x"}):
+            self.assertIsNone(M.decode_rate(bad)["corrected"], bad)
+
+    def test_nan_not_counted_valid(self):
+        rows = [{"attempt_id": "a", "attempt_kind": "sample", "condition_label": "X", "status": "valid", "decode_tok_s": float("nan")},
+                {"attempt_id": "b", "attempt_kind": "sample", "condition_label": "X", "status": "valid", "decode_tok_s": 4.0},
+                {"attempt_id": "c", "attempt_kind": "sample", "condition_label": "X", "status": "valid", "decode_tok_s": 6.0}]
+        s = M.condition_stats(rows, cond_key="condition_label")["X"]
+        self.assertEqual((s["valid"], s["missing"], s["median"]), (2, 1, 5.0))
+        self.assertEqual(s["source_ids"], ["b", "c"])
+
+    def test_manifest_deep_mutations_rejected(self):
+        base = TestManifestLedgerTiming().valid_manifest()
+        muts = [lambda x: x.update(schema_version=True),
+                lambda x: x.update(repetitions_per_cell=0),
+                lambda x: x.update(repetitions_per_cell="3"),
+                lambda x: x["workload"].update(prompt_sha256="0" * 64),
+                lambda x: x["model"].update(sha256="zz"),
+                lambda x: x["comparisons"][0].update(numerator="C0"),
+                lambda x: x["comparisons"].append(dict(x["comparisons"][0])),
+                lambda x: x.update(conditions=[{"id": "C0"}, "junk"])]
+        for mut in muts:
+            bad = json.loads(json.dumps(base)); mut(bad)
+            self.assertNotEqual(M.validate_manifest(bad), [], mut)
+
+    def test_streaming_whitespace_not_visible_and_order_checked(self):
+        r = M.streaming_measurements([(10.0, "\n\n"), (10.5, "8")], prompt_done=(9.0, 10.0))
+        self.assertAlmostEqual(r["first_visible_s"], 1.5)
+        with self.assertRaises(ValueError):
+            M.streaming_measurements([(10.5, "8"), (10.0, "x")], prompt_done=(9.0, 10.0))
+        r2 = M.streaming_measurements([(100.0, "8"), (101.0, "5")], request_start=99.0)
+        self.assertIsInstance(r2["prompt_processing_s"], dict)  # explicit missing, not bogus 0/completion
+
+    def test_scalar_ledger_line_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "l.jsonl"; p.write_text('"hello"\n')
+            with self.assertRaises(ValueError): M.read_ledger(p)
+
+    def test_sanitizer_probes(self):
+        for dirty in ('password: hunter2', '"api_key": "sekrit"', 'Authorization: Bearer abc123',
+                      'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINmFWcfnXFZ3zsFCjhEH9vmZXKMJzcd+BUo3KlWzFVHYX test',
+                      'user:/home/someone/secret', 'https://user:p4ss@example.com/x'):
+            out = M.sanitize_text(dirty)
+            self.assertNotIn("hunter2", out); self.assertNotIn("sekrit", out); self.assertNotIn("abc123", out)
+            self.assertNotIn("AAAAC3", out); self.assertNotIn("/home/someone", out); self.assertNotIn("p4ss", out)
+
+    def test_matched_zero_median_no_crash(self):
+        a = {"median": 0.0, "valid": 3, "source_ids": [], "range": None}
+        b = {"median": 5.0, "valid": 3, "source_ids": [], "range": None}
+        c = M.matched_claim("K", "x", a, b)
+        self.assertFalse(c["approved_for_narration"])
+
+    def test_degenerate_range_withheld(self):
+        rows = [{"attempt_id": f"r{i}", "attempt_kind": "sample", "condition_label": "D", "status": "valid", "decode_tok_s": 4.0} for i in range(3)]
+        s = M.condition_stats(rows, cond_key="condition_label")["D"]
+        self.assertIsNone(s["range"]); self.assertEqual(s["median"], 4.0)
+
+    def test_svg_escapes_and_csv_quotes(self):
+        stats = {"<x>,y": {"median": 4.0, "range": [2.0, 9.0], "valid": 3, "attempted": 3}}
+        svg = M.make_svg_bar_chart(stats)
+        self.assertNotIn("<x>", svg)
+        self.assertIn('"<x>,y"', M.chart_csv(stats))
+
+    def test_analyzer_one_command_reproduces_pilot_claims(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, str(ROOT / "tools/issue357-measurement/analyze_pilot.py"),
+                                "--ledger", str(ROOT / "tools/issue357-measurement/pilot-evidence/attempt-ledger.jsonl"),
+                                "--out", d], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            got = json.loads((Path(d) / "claim-ledger.json").read_text())
+            want = json.loads((ROOT / "tools/issue357-measurement/pilot-evidence/claim-ledger.json").read_text())
+            self.assertEqual([c["claim_id"] for c in got["claims"]], [c["claim_id"] for c in want["claims"]])
+            self.assertTrue((Path(d) / "cot-index-generated.md").exists())
 
 
 if __name__ == "__main__":

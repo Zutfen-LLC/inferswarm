@@ -69,7 +69,8 @@ def deltas(before, after):
         if b and a:
             out[f"{g}_minflt_delta"] = M.counter_delta(b["minflt"], a["minflt"])["delta"]
             out[f"{g}_majflt_delta"] = M.counter_delta(b["majflt"], a["majflt"])["delta"]
-            out[f"{g}_cpu_ticks_delta"] = (a["utime_ticks"] + a["stime_ticks"]) - (b["utime_ticks"] + b["stime_ticks"])
+            out[f"{g}_cpu_ticks_delta"] = M.counter_delta(b["utime_ticks"] + b["stime_ticks"],
+                                                         a["utime_ticks"] + a["stime_ticks"])["delta"]
         else:
             out[f"{g}_minflt_delta"] = out[f"{g}_majflt_delta"] = out[f"{g}_cpu_ticks_delta"] = None
     return out
@@ -148,10 +149,11 @@ def main():
     pilot_start = time.monotonic()
     seq = len({r.get("attempt_id") for r in M.read_ledger(a.ledger)}) if Path(a.ledger).exists() else 0
     calib = {}
+    current_rate = "unset"
     for step in plan:
         if step.get("action") == "server":
-            # server lifecycle handled by operator script steps in plan shell hooks are out of scope here
-            continue
+            raise SystemExit("server lifecycle steps are operator-driver responsibility; "
+                             "collector refuses to silently skip them (declare placement/backend_sampling in condition)")
         if step.get("calibrate"):
             seq += 1
             cid = f"{a.campaign_id}-CAL{seq:03d}"
@@ -159,8 +161,14 @@ def main():
             row = {"attempt_id": cid,
                    "campaign_id": a.campaign_id, "attempt_kind": "calibration", "status": "valid",
                    "condition_label": step["condition_label"], "ts_start_utc": utc()}
-            led.append({**row, "calibration": calibrate(guests, cfg), "ts_end_utc": utc()})
+            cal = calibrate(guests, cfg)
+            cal_ok = all(isinstance(cal.get(k), (int, float)) for k in ("lab01_to_lab02_mbps", "lab02_to_lab01_mbps"))
+            row["status"] = "valid" if cal_ok else "failed"
+            if not cal_ok: row["error"] = "calibration rates missing (see calibration field); not valid evidence of achieved rate"
+            led.append({**row, "calibration": cal, "ts_end_utc": utc()})
             continue
+        if "rate_mbit" in step and step["rate_mbit"] != current_rate:
+            shape(guests, cfg, step["rate_mbit"]); current_rate = step["rate_mbit"]
         for rep in range(step.get("reps", 1)):
             if time.monotonic() - pilot_start > a.deadline_minutes * 60:
                 print("deadline guard: stopping new attempts", flush=True); return 2
@@ -185,14 +193,16 @@ def main():
                 wall = time.monotonic() - t0
                 after = {"lab01": guests.telemetry(cfg["lab01_mgmt"], "llama-server"),
                          "lab02": guests.telemetry(cfg["lab02_mgmt"], "ggml-rpc-server|llama-server")}
-                sm = M.streaming_measurements(res["events"], res["t_prompt_done"]) if step.get("stream", True) else {
+                sm = (M.streaming_measurements(res["events"], request_start=res["t_start"])
+                      if step.get("stream", True) else {
                     "wall_s_only": True, "completion_s": round(wall, 6), "first_visible": M.missing("nonstreaming bridge: no stream events by design"),
-                    "first_event_s": None, "token_event_times": [], "inter_token_gaps_s": []}
+                    "first_event_s": None, "token_event_times": [], "inter_token_gaps_s": []})
                 dec = M.decode_rate(res["timings"])
                 checks = M.output_checks(res["content"], expected_answer="85", reference_content=None,
                                          token_ids=res.get("token_ids"), reference_token_ids=None,
                                          instruction="only the resulting number")
-                led.append({**row, "status": "valid", "ts_end_utc": utc(), "wall_s": round(wall, 6),
+                status = "valid" if (res["timings"] and res["content"]) else "failed"
+                led.append({**row, "status": status, "ts_end_utc": utc(), "wall_s": round(wall, 6),
                             "streaming": sm, "timings": res["timings"], "decode": dec,
                             "decode_tok_s": dec["corrected"], "content": res["content"],
                             "content_sha256": checks["content_sha256"], "output_checks": checks,
@@ -200,11 +210,11 @@ def main():
                             "telemetry_before": before, "telemetry_after": after,
                             "deltas": deltas(before, after),
                             "host_physical_storage": M.missing("host per-VM physical attribution unsupported in pilot; guest disk counters only"),
-                            "cache_state": step.get("cache_state", "unknown"),
+                            "cache_state": M.classify_cache(step.get("cache_state_evidence", {})),
                             "cache_state_evidence": step.get("cache_state_evidence", {})})
                 print(aid, step["condition_label"], "wall", round(wall, 2), "decode", dec["corrected"], flush=True)
             except Exception as e:
-                led.append({**row, "status": "failed", "error": f"{type(e).__name__}: {e}"[:500], "ts_end_utc": utc()})
+                led.append({**row, "status": "failed", "error": M.sanitize_text(f"{type(e).__name__}: {e}")[:500], "ts_end_utc": utc()})
                 print(aid, "FAILED", e, flush=True)
     return 0
 

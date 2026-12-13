@@ -90,14 +90,14 @@ Medians (n=3 streaming per cell; independent recomputation agrees):
 | SPLIT100BS_S split 100 Mbps `-bs` | 7.4761 (7.0063-7.6670) | 3.7793 | 12.2066 | 3.777 |
 
 Matched claims (generated in `pilot-evidence/claim-ledger.json`):
-backend sampling at 100 Mbps improves median decode by +63.16%
-(4.5821 -> 7.4761 tok/s; #354 measured +60.42%); 100 Mbps retains 67.10%
-of unshaped split decode; unshaped split retains 85.52% of single-VM
+backend sampling at 100 Mbps improves median decode by +63.2%
+(4.5821 -> 7.4761 tok/s; #354 measured +60.42%); 100 Mbps retains 67.1%
+of unshaped split decode; unshaped split retains 85.5% of single-VM
 decode. Nonstreaming bridge singletons (exploratory, not narration
 approved): REF1_NS 7.3470, SPLIT0_NS 7.2971, SPLIT100_NS 4.5601,
 SPLIT100BS_NS 6.5182 tok/s — server decode timings agree with streaming
 arms within singleton noise, while first-visible exists only in
-streaming arms (by design). All 19 valid 64-token completions are
+streaming arms (by design). All 20 valid 64-token rows are
 byte-identical (one distinct content SHA-256); expected answer `85`
 present in all, instruction adherence `partial` (leading newlines before
 the answer, as in #354); token IDs were not exposed by this server
@@ -109,9 +109,19 @@ per additional decode interval, corroborating #354's 56,002 / 995,492.
 The BS 64-token diagnostic was not run (time guard); BS per-request
 return totals are in the ledger.
 
-Timing validation: first-visible medians track server `prompt_ms`
-medians per condition (1.11/1.11, 1.44/1.37, 4.21/4.21, 3.78/3.78 s),
-cross-checking collector monotonic arrival against upstream timings.
+Timing validation (per-attempt, not just medians): first_visible minus
+server `prompt_ms` is +0.002..0.003 s for most attempts, with retained
+first-repetition outliers A002 +0.344 s, A008 +0.527 s, A015 +0.066 s and
+A020 +3.067 s (first timed BS attempt after relaunch; its warmup A019 was
+28.7 s wall). Medians therefore agree with server prompt times, but
+individual first attempts can lag by over a second — visible in the
+ledger, excluded from no condition. ERRATUM: the ledger's
+`streaming.prompt_processing_s` field equals completion time (the pilot
+collector set prompt_done only on the final chunk) and is INVALID;
+prompt processing in this report is server `timings.prompt_ms`. The
+collector now records prompt processing as explicit missing in-stream.
+Completeion count: 20 valid 64-token rows share one content SHA-256
+(16 timed samples + 3 warmups + 1 diagnostic); 16 are timed samples.
 Calibration: ping RTT 0.264 ms (unshaped) / 0.253 ms (100 Mbps) was
 measured; bidirectional iperf rates are MISSING for this pilot — the
 collector omitted the iperf server side (attempt-1 defect, fixed in
@@ -119,9 +129,9 @@ code afterward); no rates were invented. Shaping was verified by qdisc
 state and by the decode degradation matching #354.
 
 Instrumentation overhead: telemetry SSH reads flank each timed interval
-and do not overlap the client wall measurement; their measured duration
-is ~0.7 s per guest per read (~3 s per attempt total, outside the timed
-interval). Streaming-vs-nonstreaming wall differences are within
+and do not overlap the client wall measurement; measured duration is
+median 0.243 s/read (88 reads, ~0.97 s/attempt across 4 reads, outside
+the timed interval). Streaming-vs-nonstreaming wall differences are within
 singleton noise and are not claimed as an overhead figure.
 
 Storage attribution: guest diskstats deltas were recorded per attempt
@@ -145,6 +155,22 @@ ledger): representative run IDs chosen by measured medians, claim
 provenance, timing diagrams (SVG), reproduction commands, public-safe
 prompt, viewer worksheet, and an explicit pickup list where footage was
 not captured. No fabricated footage or publication.
+
+## Independent review corrections
+
+Two independent reviews at 6db668ad returned NO-GO; all material findings
+are fixed in-tree (see TestReviewProbes): manifest-driven one-command
+regeneration (comparisons now read from pilot-manifest.json, IDs
+K-BS100/K-SPLIT0-REF/K-100-UNSHAPED), prompt_processing_s explicit-missing
+semantics + whitespace-visible definition, NaN/bool/non-finite guards,
+deep manifest validation, persisted ledger reservations and non-object
+row rejection, sanitizer strengthening (+ applied to collector errors),
+SVG escaping / CSV quoting, zero-median and degenerate-range handling,
+distinct-attempt counting, collector-applied shaping with loud refusal
+of server-lifecycle steps, CPU-tick reset detection, and conditional
+valid/calibration status. Raw pilot ledger bytes are unchanged; derived
+artifacts were regenerated. Re-review at the corrected head is recorded
+in the PR.
 
 ## Limitations
 

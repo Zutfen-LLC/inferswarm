@@ -14,14 +14,14 @@ never transcribed).
    Caveat: first visible = first nonempty streamed delta on the collector
    clock; it tracks server prompt-processing time (see report).
 2. Does backend sampling help on a slow link? Yes, measured:
-   +63.16% median decode at 100 Mbps (7.4761 vs 4.5821 tok/s, K-BS100;
+   +63.2% median decode at 100 Mbps (7.4761 vs 4.5821 tok/s, K-BS100;
    #354 measured +60.42% independently). Caveat: same-host emulated link.
-3. What does 100 Mbps cost without backend sampling? Retention 67.10%
+3. What does 100 Mbps cost without backend sampling? Retention 67.1%
    of unshaped split decode (K-RET100). Caveat: egress shaping only.
 
 ## Representative runs (by measured median, not best take)
 
-- Single-VM reference: A003 (median decode/wall cell representative).
+- Single-VM reference: A003 (median-wall attempt in its cell).
 - Split unshaped: A008.
 - Split 100 Mbps CPU-sampled: A017.
 - Split 100 Mbps backend-sampled: A022 (median decode attempt).
