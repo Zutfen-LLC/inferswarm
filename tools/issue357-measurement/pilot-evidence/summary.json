@@ -1,6 +1,238 @@
 {
  "attempts_raw_rows": 46,
  "attempts_total": 24,
+ "calibration": {
+  "comparisons": {
+   "K-100-UNSHAPED": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
+     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "K-BS100": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
+     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "K-SPLIT0-REF": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   }
+  },
+  "conditions": {
+   "CAL-SPLIT0": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-SPLIT0': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "CAL-SPLIT100": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-SPLIT100': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "DIAG-BS-1TOK": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'DIAG-BS-1TOK': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "DIAG-CPU-1TOK": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'DIAG-CPU-1TOK': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "DIAG-CPU-64TOK": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'DIAG-CPU-64TOK': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "REF1_NS": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "REF1_S": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "SPLIT0_NS": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "SPLIT0_S": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "SPLIT100BS_NS": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
+     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "SPLIT100BS_S": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
+     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "SPLIT100_NS": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
+     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "SPLIT100_S": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
+     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "WARM-BS": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'WARM-BS': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "WARM-SINGLE": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'WARM-SINGLE': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "WARM-SPLIT": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'WARM-SPLIT': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   }
+  }
+ },
  "campaign_ids": [
   "inferswarm357-pilot-20261213"
  ],

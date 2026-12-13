@@ -15,6 +15,14 @@ Frozen semantics (see tests/test_issue357_measurement_harness.py):
   subtraction refused. Streaming separates prompt processing, first event,
   first nonempty visible content, inter-token gaps and completion;
   nonstreaming bridge rows carry first_visible=null with reason by design.
+  `inter_token_gaps_s` is computed from nonempty content-event times
+  (whitespace-bearing events included; empty metadata-only events excluded);
+  gaps between visible (non-whitespace) events are reported separately as
+  `inter_visible_content_gaps_s`. These are SSE/stream content-event gaps,
+  not proven per-token gaps: without token IDs or chunk boundaries a content
+  event may coalesce or split tokens. Prompt end is not observable
+  in-stream, so `prompt_processing_s` is explicit missing unless observed on
+  the same clock — completion time is never substituted for it.
 - Per-phase directional NIC deltas with reset/missing detection (null+reason,
   never silent zero), process CPU ticks, RSS/HWM, PSS when smaps_rollup is
   readable (else explicit missing), numeric minor/major faults, memory
@@ -26,6 +34,19 @@ Frozen semantics (see tests/test_issue357_measurement_harness.py):
 - Analysis: per-condition median/min-max only for n>=2 (F07), singleton point
   estimates withheld from narration, matched claims from frozen medians,
   deterministic SVG/CSV charts, generated (never hardcoded) claim text.
+- Calibration eligibility fails closed (FIX1 F01): whether a claim needs
+  calibration is derived from the manifest conditions participating in it
+  (a shaped split-network condition requires it; single/unshaped conditions
+  are calibration-independent). Satisfying evidence must be a successful
+  calibration row for the same campaign with an explicit network-profile
+  binding (`network_profile`/`configured_rate_mbit`/`placement`) matching the
+  required profile and finite, positive, non-bool achieved rates in both
+  directions; condition labels alone never assign evidence retroactively.
+  Missing/failed/incomplete/unrelated/invalid calibration blocks narration
+  approval for the affected claims with explicit reasons while preserving
+  the numerical estimates, and generated claims distinguish configured rate
+  from verified achieved rate. The collector persists configured rate,
+  network profile and `calibration_refs` on future sample rows.
 - Citizens of Tech: build_cot_index emits claim provenance, demonstration
   pickup list (no fabricated footage), worksheet and the offline command.
 

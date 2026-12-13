@@ -181,6 +181,70 @@ valid/calibration status. Raw pilot ledger bytes are unchanged; derived
 artifacts were regenerated. Re-review at the corrected head is recorded
 in the PR.
 
+## FIX1 corrections (calibration eligibility + streaming gaps)
+
+Two offline corrections landed additively on this branch after the pilot;
+no new collection, no VM work, and no historical bytes were changed.
+
+F01 — calibration evidence now fails closed. Previously the analyzer
+initialized its rate status to "verified" and only downgraded it when it
+happened to encounter an incomplete calibration row, so deleting every
+calibration row made K-BS100 and K-100-UNSHAPED wrongly narration-approved,
+and one profile's calibration could satisfy another. Now requirements are
+derived from the manifest conditions participating in each claim: a shaped
+split-network condition (placement split, rate_mbit set) requires a
+successful calibration row for the same campaign carrying an explicit
+network-profile binding (`network_profile`/`configured_rate_mbit`/
+`placement`) that matches the required profile, with finite, positive,
+non-bool achieved rates in both directions (`lab01_to_lab02_mbps`,
+`lab02_to_lab01_mbps`). Missing, failed, incomplete, wrong-campaign,
+wrong-profile, implicit-label-only, or invalid-rate (bool/zero/negative/
+NaN/inf) evidence blocks narration approval for exactly the affected
+claims, with per-profile reasons in each claim's `calibration` field and
+in `summary.json`; numerical estimates are preserved. Configured rate is
+distinguished from verified achieved rate in generated limitations.
+Single/unshaped comparisons are calibration-independent and keep their
+approval (K-SPLIT0-REF). The collector now persists `configured_rate_mbit`,
+`placement`, `network_profile` and `calibration_refs` on future sample
+rows and applies the same strict rate validation to calibration rows.
+Historical pilot rows carry none of those bindings and their calibration
+rows contain no achieved rates, so nothing was retroactively assigned:
+in the regenerated pilot ledger K-BS100 and K-100-UNSHAPED (and the
+per-condition SPLIT100 claims) are not narration-approved, K-SPLIT0-REF
+is, and all four published medians (REF1_S 7.9843, SPLIT0_S 6.8284,
+SPLIT100_S 4.5821, SPLIT100BS_S 7.4761 tok/s) and all three matched point
+estimates (+63.159% backend sampling at configured 100 Mbps, 67.103%
+retention at configured 100 Mbps, -14.477% unshaped split vs single) are
+unchanged.
+
+F02 — token-event gaps are separated from visible-content gaps.
+`inter_token_gaps_s` previously spanned only visible (non-whitespace)
+events, so `streaming_measurements([(1.0,"a"),(1.5," "),(2.0,"b")],
+request_start=0)` returned `[1.0]` instead of the content-event gaps
+`[0.5, 0.5]`. It is now computed from nonempty content-event times
+(whitespace-bearing events included, empty metadata-only events
+excluded), visible-content gaps are reported separately as
+`inter_visible_content_gaps_s`, and `first_visible_s` remains the first
+non-whitespace content event. The stale docstring that advised passing
+`(request_start, request_start)` for unknown prompt end is corrected:
+prompt end is not observable in-stream, `prompt_processing_s` stays
+explicit missing, and completion time is never substituted for it. The
+collector likewise no longer derives a prompt-done timestamp from the
+final chunk. These gaps remain SSE/stream content-event gaps, not proven
+per-token gaps, because the pilot stream exposed no token IDs or chunk
+boundaries; no historical timestamps were manufactured or rewritten (the
+pilot ledger's per-token deltas were never retained, per the erratum
+above).
+
+Regression coverage: `TestFix1CalibrationEligibility` (absent, unrelated
+profile, wrong campaign, failed-with-values, one missing direction,
+invalid numeric values, partial and full coverage, implicit-label
+non-assignment, per-condition gating, and the pilot-without-calibration
+reproduction with unchanged medians) and `TestFix1StreamingGaps`
+(whitespace between visible events, leading newlines, consecutive
+whitespace, whitespace-only stream, empty metadata events, single event,
+ordinary visible stream). RED at 041a5f15, GREEN after the correction.
+
 ## Limitations
 
 Same-host CPU contention and emulated networking; host swap was fully
@@ -188,4 +252,8 @@ used before the pilot (pre-existing, untouched) while guest swap stayed
 zero; host physical storage attribution unsupported (guest counters
 only); token IDs recorded only when the server exposes them; PSS may be
 missing where smaps_rollup is unreadable; access-rotation state is
-reported from host/guest observation, not independently proven.
+reported from host/guest observation, not independently proven. For the
+historical pilot specifically, achieved bidirectional rates remain
+unverified (no explicit calibration binding or rates exist in its rows,
+and none was retroactively assigned), and its streaming gaps are
+content-event gaps only, since per-token deltas were not retained.

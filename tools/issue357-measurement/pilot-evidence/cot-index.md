@@ -10,7 +10,8 @@ never transcribed).
 1. How long until the answer starts appearing? (first visible content)
    - Single VM: median 1.1109 s (REF1_S, attempts A002-A004).
    - Split, unshaped: 1.4412 s (SPLIT0_S, A008-A010).
-   - Split, 100 Mbps: 4.2106 s (SPLIT100_S, A015-A017).
+   - Split, configured 100 Mbps (achieved rate unverified in this pilot):
+     4.2106 s (SPLIT100_S, A015-A017).
    Caveat: first visible = first nonempty streamed delta on the collector
    clock (whitespace-inclusive in the pilot; whitespace-corrected
    visible time is >= this — see report erratum). It tracks server
@@ -18,8 +19,9 @@ never transcribed).
 2. Does backend sampling help on a slow link? Yes, measured at a configured 100 Mbps (achieved rate unverified in this pilot):
    +63.2% median decode at 100 Mbps (7.4761 vs 4.5821 tok/s, K-BS100;
    #354 measured +60.42% independently). Caveat: same-host emulated link.
-3. What does 100 Mbps cost without backend sampling? Retention 67.1%
-   of unshaped split decode (K-100-UNSHAPED). Caveat: egress shaping only.
+3. What does a configured 100 Mbps cost without backend sampling? Retention 67.1%
+   of unshaped split decode (K-100-UNSHAPED; configured rate only, achieved
+   rate unverified in this pilot). Caveat: egress shaping only.
 
 ## Representative runs (by measured median, not best take)
 
