@@ -1,0 +1,19 @@
+CAL-SPLIT0 has no valid decode rate samples (attempted=1).
+CAL-SPLIT100 has no valid decode rate samples (attempted=1).
+DIAG-BS-1TOK has no valid decode rate samples (attempted=1).
+DIAG-CPU-1TOK has no valid decode rate samples (attempted=1).
+DIAG-CPU-64TOK has no valid decode rate samples (attempted=1).
+REF1_NS singleton decode rate point estimate 7.3470 tok/s (n=1, exploratory, not narration-approved).
+REF1_S median decode rate is 7.9843 tok/s (range 7.5923--8.0952, n=3).
+SPLIT0_NS singleton decode rate point estimate 7.2971 tok/s (n=1, exploratory, not narration-approved).
+SPLIT0_S median decode rate is 6.8284 tok/s (range 6.4526--6.9885, n=3).
+SPLIT100BS_NS singleton decode rate point estimate 6.5182 tok/s (n=1, exploratory, not narration-approved).
+SPLIT100BS_S median decode rate is 7.4761 tok/s (range 7.0063--7.6670, n=3).
+SPLIT100_NS singleton decode rate point estimate 4.5601 tok/s (n=1, exploratory, not narration-approved).
+SPLIT100_S median decode rate is 4.5821 tok/s (range 4.3682--4.7010, n=3).
+WARM-BS has no valid decode rate samples (attempted=1).
+WARM-SINGLE has no valid decode rate samples (attempted=1).
+WARM-SPLIT has no valid decode rate samples (attempted=1).
+Backend sampling at 100 Mbps (SPLIT100BS_S vs SPLIT100_S): 7.4761 vs 4.5821 tok/s (+63.159%).
+100 Mbps retention vs unshaped split (SPLIT100_S vs SPLIT0_S): 4.5821 vs 6.8284 tok/s (-32.897%).
+Split unshaped vs single-VM (SPLIT0_S vs REF1_S): 6.8284 vs 7.9843 tok/s (-14.477%).

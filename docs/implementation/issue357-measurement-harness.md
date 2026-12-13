@@ -1,0 +1,156 @@
+# #357 measurement harness and bounded pilot
+
+Refs #357 (parent #356, accepted reference #354/#355 at c087e8f9).
+
+## Architecture and reuse
+
+Reuse of accepted #354 components: corrected decode timing
+(`tools/issue354-evidence/harness.py` upstream `(N-1)/predicted_ms`
+cross-check), numeric `/proc/<pid>/stat` fault fields, guest-local `tc`
+shaping, bidirectional iperf/ping calibration outside timed runs, and the
+#354 evidence itself as immutable regression fixtures.
+
+New stdlib-only components in `tools/issue357-measurement/`:
+
+- `measurement.py` — versioned campaign-manifest validation with
+  preregistered comparisons; append-only JSONL ledger (attempt IDs reserved
+  before execution, torn-line rejection, lifecycle rows collapse to the
+  final row); monotonic single-clock intervals (cross-machine subtraction
+  refused) with UTC chronology only; streaming first-event /
+  first-visible-content / completion + inter-token gaps; corrected decode
+  cross-check (undefined for N<=1); per-phase directional NIC deltas with
+  reset/missing detection; process CPU ticks, RSS/HWM, PSS when
+  `smaps_rollup` is readable (else explicit missing), numeric
+  minflt/majflt, memory pressure, swap, guest diskstats sectors->bytes;
+  cache-state classifier that never upgrades guest-cold to cold-verified;
+  output checks as separate fields (exact text, expected answer, token
+  agreement null without IDs, instruction adherence); deterministic
+  offline analysis (per-condition median/min-max only for n>=2 per F07,
+  generated claim ledger, SVG/CSV charts); sanitizer; Citizens of Tech
+  index builder (pickup list, no fabricated footage).
+- `collect_pilot.py` — live streaming collector used for the bounded pilot;
+  diagnostics/calibration/warmups are separate ledger kinds, never pooled.
+- `analyze_pilot.py` — the one documented offline regeneration command.
+- `pilot-manifest.json` — frozen before timing (workload, model/build
+  hashes, conditions, comparisons, repetitions, stop rules).
+
+Designed for #358-#363 (same manifest/ledger/analysis contracts) without
+implementing their sweeps or any runtime optimization.
+
+## F01-F07 regression
+
+`tests/test_issue357_measurement_harness.py` (27 tests) reproduces from the
+accepted #355 bytes: corrected medians B0 5.9032, N0 6.5821, N0R 6.5963
+(n=2 bracket), N1 6.5382, N2 4.6319, N3 6.3447, N4 2.1564, N2BS 7.4304;
+legacy 64/63 defect ratio; F02 matched latency -2.959% and backend-sampling
++60.416%; F06 slopes B(N)=B1+(N-1)D (default 56,001.94 / 995,491.81 B per
+interval, backend-sampled return 1,307.14 B, 761.6x) with the zero-token
+intercept labeled extrapolation-only; F07 null statistics for singletons
+and no degenerate ranges. Historical missing observations stay missing;
+nothing is manufactured retroactively.
+
+Mutation table (isolated copies of measurement.py, evidence in the
+assignment root): decode-formula, warmup-pooling, counter-reset,
+retention-denominator, first-visible-event, and missing-as-zero mutations
+are each killed by a named probe; the singleton mutation is killed by the
+point-estimate assertion.
+
+## Pilot
+
+Bounded live pilot on pm01 (VMs 170/171, 8 vCPU / 48 GiB each, isolated
+vmbr3 data net, RPC bound to the data address only, guest-local shaping
+only). Preflight verified: VM configs (48 GiB, 100 GB thin disks on
+VM_Storage LVM), vmbr3 port-less, host available memory 236 GiB (host
+swap pre-existing full, untouched), no leftover shaping/processes in
+guests, binary SHA-256s equal the manifest on both guests, model
+SHA-256 `f407d44e...a752` (35,173,707,360 B) verified on both guests,
+guest swap 0. Access: guests accept the existing authorized key from
+cloud-init config; rotation state could not be independently proven from
+host observation and no credentials were changed (limitation).
+
+Pilot clock: first VM start 2026-12-13T20:28:55Z; all VMs powered down
+20:52:21Z (23.4 min elapsed, inside the 60-min cap including shutdown).
+Attempt 1 (5 failures in ~1 min) exposed two harness defects — ledger
+lifecycle-row reopen and a false-healthy `/health` poll — corrected and
+committed (7db3016f); the defective ledger is retained in the assignment
+evidence, not pooled. A later BS-phase delay was caused by leftover
+100 Mbps shaping during server load; unshaping before load restored
+normal startup. Raw pilot ledger (24 attempts: 12 timed streaming
+samples, 4 nonstreaming bridge singletons, 3 warmups, 3 diagnostics,
+2 calibrations; every attempt retained including failures):
+`tools/issue357-measurement/pilot-evidence/attempt-ledger.jsonl`.
+
+Medians (n=3 streaming per cell; independent recomputation agrees):
+
+| condition | decode tok/s | first visible s | wall s | server prompt s |
+|---|---|---|---|---|
+| REF1_S single unshaped | 7.9843 (7.5923-8.0952) | 1.1109 | 9.3298 | 1.109 |
+| SPLIT0_S split unshaped | 6.8284 (6.4526-6.9885) | 1.4412 | 11.1195 | 1.366 |
+| SPLIT100_S split 100 Mbps | 4.5821 (4.3682-4.7010) | 4.2106 | 17.7106 | 4.208 |
+| SPLIT100BS_S split 100 Mbps `-bs` | 7.4761 (7.0063-7.6670) | 3.7793 | 12.2066 | 3.777 |
+
+Matched claims (generated in `pilot-evidence/claim-ledger.json`):
+backend sampling at 100 Mbps improves median decode by +63.16%
+(4.5821 -> 7.4761 tok/s; #354 measured +60.42%); 100 Mbps retains 67.10%
+of unshaped split decode; unshaped split retains 85.52% of single-VM
+decode. Nonstreaming bridge singletons (exploratory, not narration
+approved): REF1_NS 7.3470, SPLIT0_NS 7.2971, SPLIT100_NS 4.5601,
+SPLIT100BS_NS 6.5182 tok/s — server decode timings agree with streaming
+arms within singleton noise, while first-visible exists only in
+streaming arms (by design). All 19 valid 64-token completions are
+byte-identical (one distinct content SHA-256); expected answer `85`
+present in all, instruction adherence `partial` (leading newlines before
+the answer, as in #354); token IDs were not exposed by this server
+build, so token agreement is null/unverified.
+
+Diagnostic pair (untimed, separate): CPU-sampled slopes from the pilot's
+own 1-token/64-token pair are 56,283 B (forward) and 995,620 B (return)
+per additional decode interval, corroborating #354's 56,002 / 995,492.
+The BS 64-token diagnostic was not run (time guard); BS per-request
+return totals are in the ledger.
+
+Timing validation: first-visible medians track server `prompt_ms`
+medians per condition (1.11/1.11, 1.44/1.37, 4.21/4.21, 3.78/3.78 s),
+cross-checking collector monotonic arrival against upstream timings.
+Calibration: ping RTT 0.264 ms (unshaped) / 0.253 ms (100 Mbps) was
+measured; bidirectional iperf rates are MISSING for this pilot — the
+collector omitted the iperf server side (attempt-1 defect, fixed in
+code afterward); no rates were invented. Shaping was verified by qdisc
+state and by the decode degradation matching #354.
+
+Instrumentation overhead: telemetry SSH reads flank each timed interval
+and do not overlap the client wall measurement; their measured duration
+is ~0.7 s per guest per read (~3 s per attempt total, outside the timed
+interval). Streaming-vs-nonstreaming wall differences are within
+singleton noise and are not claimed as an overhead figure.
+
+Storage attribution: guest diskstats deltas were recorded per attempt
+(e.g. SPLIT0_S lab01 reads unchanged across timed samples after load;
+writes ~1.7 MB/sample). Host physical attribution remains unsupported
+(no per-VM host counter was available), recorded as explicit missing —
+guest counters only, exactly the #360 prerequisite gap. RSS/PSS were
+captured (e.g. split lab01 RSS ~14.0 GB, PSS ~14.0 GB, HWM ~22.3 GB);
+minflt/majflt numeric deltas, CPU ticks, pressure (all zero) and swap
+(0 throughout) were recorded per attempt.
+
+Final state: shaping removed (guest qdisc back to default fq_codel),
+servers stopped, guests synced, both VMs powered down (`qm list`
+stopped), disks and model files retained. No shared bridges, host
+caches, unrelated guests, runtime pins or resident models were touched.
+
+## Citizens of Tech evidence
+
+See `tools/issue357-measurement/cot-index.md` (filled from the pilot
+ledger): representative run IDs chosen by measured medians, claim
+provenance, timing diagrams (SVG), reproduction commands, public-safe
+prompt, viewer worksheet, and an explicit pickup list where footage was
+not captured. No fabricated footage or publication.
+
+## Limitations
+
+Same-host CPU contention and emulated networking; host swap was fully
+used before the pilot (pre-existing, untouched) while guest swap stayed
+zero; host physical storage attribution unsupported (guest counters
+only); token IDs recorded only when the server exposes them; PSS may be
+missing where smaps_rollup is unreadable; access-rotation state is
+reported from host/guest observation, not independently proven.

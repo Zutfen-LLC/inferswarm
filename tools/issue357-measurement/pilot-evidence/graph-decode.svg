@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360">
+<title>Median decode tok/s by condition</title>
+<text x="60" y="24" font-size="16">Median decode tok/s by condition (decode_tok_s)</text>
+<rect x="60.0" y="60.0" width="90.0" height="240.0" fill="#3366cc"/>
+<text x="60.0" y="316" font-size="11">REF1_S 7.9843</text>
+<text x="60.0" y="54.0" font-size="10">[7.5923,8.0952]</text>
+<rect x="210.0" y="94.7" width="90.0" height="205.3" fill="#3366cc"/>
+<text x="210.0" y="316" font-size="11">SPLIT0_S 6.8284</text>
+<text x="210.0" y="88.7438351868951" font-size="10">[6.4526,6.9885]</text>
+<rect x="360.0" y="75.3" width="90.0" height="224.7" fill="#3366cc"/>
+<text x="360.0" y="316" font-size="11">SPLIT100BS_S 7.4761</text>
+<text x="360.0" y="69.27719452638442" font-size="10">[7.0063,7.6670]</text>
+<rect x="510.0" y="162.3" width="90.0" height="137.7" fill="#3366cc"/>
+<text x="510.0" y="316" font-size="11">SPLIT100_S 4.5821</text>
+<text x="510.0" y="156.2672549575219" font-size="10">[4.3682,4.7010]</text>
+</svg>

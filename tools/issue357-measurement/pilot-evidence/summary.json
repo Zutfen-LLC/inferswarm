@@ -1,0 +1,289 @@
+{
+ "attempts_total": 46,
+ "campaign_ids": [
+  "inferswarm357-pilot-20261213"
+ ],
+ "conditions": {
+  "CAL-SPLIT0": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-CAL006"
+   ],
+   "condition": "CAL-SPLIT0",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "valid": 0
+  },
+  "CAL-SPLIT100": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-CAL014"
+   ],
+   "condition": "CAL-SPLIT100",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "valid": 0
+  },
+  "DIAG-BS-1TOK": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A024"
+   ],
+   "condition": "DIAG-BS-1TOK",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "valid": 0
+  },
+  "DIAG-CPU-1TOK": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A012"
+   ],
+   "condition": "DIAG-CPU-1TOK",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "valid": 0
+  },
+  "DIAG-CPU-64TOK": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A013"
+   ],
+   "condition": "DIAG-CPU-64TOK",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "valid": 0
+  },
+  "REF1_NS": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A005"
+   ],
+   "condition": "REF1_NS",
+   "median": null,
+   "median_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "missing": 0,
+   "point_estimate": 7.3469687631378084,
+   "range": null,
+   "range_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A005"
+   ],
+   "valid": 1
+  },
+  "REF1_S": {
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A002",
+    "inferswarm357-pilot-20261213-A003",
+    "inferswarm357-pilot-20261213-A004"
+   ],
+   "condition": "REF1_S",
+   "median": 7.984301089768383,
+   "median_null_reason": null,
+   "missing": 0,
+   "range": [
+    7.592328133191128,
+    8.095212029022491
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A002",
+    "inferswarm357-pilot-20261213-A003",
+    "inferswarm357-pilot-20261213-A004"
+   ],
+   "valid": 3
+  },
+  "SPLIT0_NS": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A011"
+   ],
+   "condition": "SPLIT0_NS",
+   "median": null,
+   "median_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "missing": 0,
+   "point_estimate": 7.297134450049725,
+   "range": null,
+   "range_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A011"
+   ],
+   "valid": 1
+  },
+  "SPLIT0_S": {
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A008",
+    "inferswarm357-pilot-20261213-A009",
+    "inferswarm357-pilot-20261213-A010"
+   ],
+   "condition": "SPLIT0_S",
+   "median": 6.828445918328968,
+   "median_null_reason": null,
+   "missing": 0,
+   "range": [
+    6.452576990253843,
+    6.988524842209093
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A008",
+    "inferswarm357-pilot-20261213-A009",
+    "inferswarm357-pilot-20261213-A010"
+   ],
+   "valid": 3
+  },
+  "SPLIT100BS_NS": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A023"
+   ],
+   "condition": "SPLIT100BS_NS",
+   "median": null,
+   "median_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "missing": 0,
+   "point_estimate": 6.518188539534676,
+   "range": null,
+   "range_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A023"
+   ],
+   "valid": 1
+  },
+  "SPLIT100BS_S": {
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A020",
+    "inferswarm357-pilot-20261213-A021",
+    "inferswarm357-pilot-20261213-A022"
+   ],
+   "condition": "SPLIT100BS_S",
+   "median": 7.476060585994989,
+   "median_null_reason": null,
+   "missing": 0,
+   "range": [
+    7.006329829760642,
+    7.666972047436894
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A020",
+    "inferswarm357-pilot-20261213-A021",
+    "inferswarm357-pilot-20261213-A022"
+   ],
+   "valid": 3
+  },
+  "SPLIT100_NS": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A018"
+   ],
+   "condition": "SPLIT100_NS",
+   "median": null,
+   "median_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "missing": 0,
+   "point_estimate": 4.5600945546463265,
+   "range": null,
+   "range_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A018"
+   ],
+   "valid": 1
+  },
+  "SPLIT100_S": {
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A015",
+    "inferswarm357-pilot-20261213-A016",
+    "inferswarm357-pilot-20261213-A017"
+   ],
+   "condition": "SPLIT100_S",
+   "median": 4.582082109747703,
+   "median_null_reason": null,
+   "missing": 0,
+   "range": [
+    4.368160189170457,
+    4.7009873565825755
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A015",
+    "inferswarm357-pilot-20261213-A016",
+    "inferswarm357-pilot-20261213-A017"
+   ],
+   "valid": 3
+  },
+  "WARM-BS": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A019"
+   ],
+   "condition": "WARM-BS",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "valid": 0
+  },
+  "WARM-SINGLE": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A001"
+   ],
+   "condition": "WARM-SINGLE",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "valid": 0
+  },
+  "WARM-SPLIT": {
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A007"
+   ],
+   "condition": "WARM-SPLIT",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "valid": 0
+  }
+ },
+ "schema_version": 1
+}

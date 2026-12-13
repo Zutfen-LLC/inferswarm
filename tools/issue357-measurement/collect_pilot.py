@@ -85,12 +85,17 @@ def shape(guests, cfg, rate_mbit):
 
 
 def calibrate(guests, cfg):
+    """Bidirectional iperf3 + ping on the data net. Server side is started on
+    the peer guest for each direction (pilot attempt 1 omitted this and the
+    calibration correctly recorded errors instead of invented rates)."""
     res = {}
-    for label, cli, srv in (("lab01_to_lab02", cfg["lab01_mgmt"], cfg["lab02_data"]),
-                            ("lab02_to_lab01", cfg["lab02_mgmt"], cfg["lab01_data"])):
-        rc, out, err, _ = guests.run(cli, f"iperf3 -c {srv} -t 5 -J 2>/dev/null", timeout=60)
+    for label, cli, srv_host, srv_ip in (("lab01_to_lab02", cfg["lab01_mgmt"], cfg["lab02_mgmt"], cfg["lab02_data"]),
+                                         ("lab02_to_lab01", cfg["lab02_mgmt"], cfg["lab01_mgmt"], cfg["lab01_data"])):
+        guests.run(srv_host, f"pkill -x iperf3; sleep 1; setsid nohup iperf3 -s -B {srv_ip} >/tmp/is357-iperf.log 2>&1 < /dev/null & sleep 1")
+        rc, out, err, _ = guests.run(cli, f"iperf3 -c {srv_ip} -t 5 -J 2>/dev/null", timeout=60)
         try: res[label + "_mbps"] = json.loads(out)["end"]["sum_sent"]["bits_per_second"] / 1e6
         except Exception: res[label + "_error"] = (err or out)[:200]
+        guests.run(srv_host, "pkill -x iperf3; true")
     rc, out, err, _ = guests.run(cfg["lab01_mgmt"], f"ping -c 20 -i 0.2 -W 2 {cfg['lab02_data']} | tail -1")
     res["ping"] = out
     return res
