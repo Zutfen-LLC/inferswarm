@@ -429,7 +429,7 @@
    "valid": 0
   },
   {
-   "approved_for_narration": true,
+   "approved_for_narration": false,
    "claim": "SPLIT100BS_S vs SPLIT100_S: 7.4761 vs 4.5821 tok/s (+63.2%).",
    "claim_id": "K-BS100",
    "classification": "DERIVED",
@@ -458,7 +458,7 @@
    "valid": 6
   },
   {
-   "approved_for_narration": true,
+   "approved_for_narration": false,
    "claim": "SPLIT0_S vs REF1_S: 6.8284 vs 7.9843 tok/s (-14.5%).",
    "claim_id": "K-SPLIT0-REF",
    "classification": "DERIVED",
@@ -487,7 +487,7 @@
    "valid": 6
   },
   {
-   "approved_for_narration": true,
+   "approved_for_narration": false,
    "claim": "SPLIT100_S vs SPLIT0_S: 4.5821 vs 6.8284 tok/s (-32.9%).",
    "claim_id": "K-100-UNSHAPED",
    "classification": "DERIVED",

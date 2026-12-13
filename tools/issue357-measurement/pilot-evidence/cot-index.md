@@ -12,12 +12,14 @@ never transcribed).
    - Split, unshaped: 1.4412 s (SPLIT0_S, A008-A010).
    - Split, 100 Mbps: 4.2106 s (SPLIT100_S, A015-A017).
    Caveat: first visible = first nonempty streamed delta on the collector
-   clock; it tracks server prompt-processing time (see report).
-2. Does backend sampling help on a slow link? Yes, measured:
+   clock (whitespace-inclusive in the pilot; whitespace-corrected
+   visible time is >= this — see report erratum). It tracks server
+   prompt-processing time approximately (see report).
+2. Does backend sampling help on a slow link? Yes, measured at a configured 100 Mbps (achieved rate unverified in this pilot):
    +63.2% median decode at 100 Mbps (7.4761 vs 4.5821 tok/s, K-BS100;
    #354 measured +60.42% independently). Caveat: same-host emulated link.
 3. What does 100 Mbps cost without backend sampling? Retention 67.1%
-   of unshaped split decode (K-RET100). Caveat: egress shaping only.
+   of unshaped split decode (K-100-UNSHAPED). Caveat: egress shaping only.
 
 ## Representative runs (by measured median, not best take)
 

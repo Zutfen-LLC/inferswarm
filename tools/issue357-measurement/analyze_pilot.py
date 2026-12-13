@@ -9,7 +9,8 @@ script). --comparisons may override with a JSON list of
 {id,label,numerator,denominator}.
 Outputs (deterministic, no wall-clock/head fields): summary.json, chart-data.json,
 chart-data.csv, claim-ledger.json, graph-decode.svg, cot-index.json,
-cot-index.md, claims.txt
+cot-index-generated.md, claims.txt (cot-index.md is the hand-written
+editorial index in pilot-evidence/ and is not overwritten)
 """
 import argparse, json, sys
 from pathlib import Path
@@ -55,6 +56,8 @@ def main():
         comps = json.loads(Path(a.comparisons).read_text())
     else:
         mpath = a.manifest or (Path(__file__).resolve().parent / "pilot-manifest.json")
+        if a.manifest and not Path(mpath).exists():
+            raise SystemExit(f"--manifest given but not found: {mpath} (refusing to silently drop matched claims)")
         comps = comparisons_from_manifest(mpath) if Path(mpath).exists() else []
     for c in comps:
         claims.append(M.matched_claim(c["id"], c["label"], stats[c["numerator"]], stats[c["denominator"]],

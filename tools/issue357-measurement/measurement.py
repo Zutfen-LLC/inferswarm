@@ -40,8 +40,10 @@ def decode_rate(timings):
     out["corrected"] = (n - 1) / (ms / 1000.0)
     out["crosscheck"] = out["corrected"]
     out["legacy_defective"] = n / (ms / 1000.0)  # historical defect, labeled
-    if pps is not None:
+    if _finite_num(pps):
         out["crosscheck_abs_err"] = abs(out["crosscheck"] - pps)
+    else:
+        out["crosscheck_abs_err"] = None
     return out
 
 
@@ -78,6 +80,8 @@ def validate_manifest(m):
     for k in ("prompt", "prompt_sha256", "prompt_token_ids", "max_tokens", "sampling"):
         if k not in w: errs.append(f"workload.{k} missing")
     import hashlib
+    if not isinstance(w.get("prompt"), str):
+        errs.append("workload.prompt must be a string")
     if w.get("prompt"):
         if w.get("prompt_sha256") != hashlib.sha256(w["prompt"].encode()).hexdigest():
             errs.append("workload.prompt_sha256 does not match prompt bytes")
@@ -85,13 +89,19 @@ def validate_manifest(m):
         errs.append("workload.prompt empty/missing")
     pt = w.get("prompt_token_ids")
     if isinstance(pt, list):
+        if not pt: errs.append("prompt_token_ids empty list")
         if not all(type(x) is int for x in pt): errs.append("prompt_token_ids must be ints")
     elif isinstance(pt, dict):
+        if pt.get("value") is not None and not (isinstance(pt.get("value"), list) and all(type(x) is int for x in pt["value"])):
+            errs.append("prompt_token_ids marker value must be int list or null")
         if pt.get("value") is None and not pt.get("missing_reason"):
             errs.append("prompt_token_ids missing-marker requires missing_reason")
     elif pt is not None:
         errs.append("prompt_token_ids must be int list or explicit missing-marker")
-    model = m.get("model") or {}
+    if type(w.get("max_tokens")) is not int or (w.get("max_tokens") or 0) < 1:
+        errs.append("workload.max_tokens must be positive int")
+    model = m.get("model") if isinstance(m.get("model"), dict) else {}
+    if not isinstance(m.get("model"), dict): errs.append("model must be an object")
     if not re.fullmatch(r"[0-9a-f]{64}", str(model.get("sha256", ""))):
         errs.append("model.sha256 must be 64-hex")
     if not (m.get("build") or {}).get("llama_cpp_commit"): errs.append("build.llama_cpp_commit missing")
@@ -127,6 +137,8 @@ class AppendOnlyLedger:
     def reserve_attempt(self, attempt_id):
         if not isinstance(attempt_id, str) or not attempt_id:
             raise ValueError("attempt_id must be a nonempty string")
+        if self.path.exists():  # refresh: another live instance may have reserved since init
+            self._ids |= {r["attempt_id"] for r in read_ledger(self.path) if isinstance(r.get("attempt_id"), str)}
         if attempt_id in self._ids: raise ValueError(f"duplicate attempt_id {attempt_id}")
         self._ids.add(attempt_id)
         # Persist the reservation immediately so it survives process restart.
@@ -195,6 +207,7 @@ def streaming_measurements(events, prompt_done=None, request_start=None):
     prev = None
     for t, c in events:
         if not _finite_num(t): raise ValueError("event time must be finite")
+        if not isinstance(c, str): raise ValueError("event content must be str")
         if prev is not None and t < prev: raise ValueError("events out of monotonic order")
         prev = t; ev.append((t, c or ""))
     if prompt_done is not None:
@@ -207,6 +220,7 @@ def streaming_measurements(events, prompt_done=None, request_start=None):
         start = request_start; prompt_s = None
     else:
         start = ev[0][0] if ev else 0.0; prompt_s = None
+    if any(t < start for t, _ in ev): raise ValueError("event before request/prompt start")
     times = [t for t, _ in ev]
     token_times = [t for t, c in ev if c]
     visible_times = [t for t, c in ev if c.strip()]
@@ -230,8 +244,13 @@ def streaming_measurements(events, prompt_done=None, request_start=None):
 def parse_proc_stat(line):
     """Fields after comm (field2, may contain spaces/parens): rest[0]=field3 state,
     field10 minflt=rest[7], field12 majflt=rest[9], field14 utime=rest[11], field15 stime=rest[12]."""
-    rest = line.rsplit(")", 1)[1].split()
-    def I(i): return int(rest[i])
+    try:
+        rest = line.rsplit(")", 1)[1].split()
+    except Exception as e:
+        raise ValueError(f"malformed /proc/stat line: {e}") from e
+    def I(i):
+        try: return int(rest[i])
+        except Exception as e: raise ValueError(f"malformed /proc/stat field {i}: {e}") from e
     return {"state": rest[0], "minflt": I(7), "majflt": I(9), "utime_ticks": I(11), "stime_ticks": I(12)}
 
 
@@ -291,11 +310,11 @@ def parse_diskstats(line, device=None):
 
 def classify_cache(ev):
     ev = ev or {}
-    if ev.get("guest_cold_verified") and ev.get("host_cache_verified_cold"): return "cold_verified"
-    if ev.get("guest_cold_verified"): return "guest_cold_host_unverified"
-    if ev.get("process_restarted") and ev.get("warm_state_verified"): return "warm_reuse"
-    if ev.get("process_restarted"): return "process_restart_host_unverified"
-    if ev.get("warm_state_verified"): return "warm_reuse"
+    if ev.get("guest_cold_verified") is True and ev.get("host_cache_verified_cold") is True: return "cold_verified"
+    if ev.get("guest_cold_verified") is True: return "guest_cold_host_unverified"
+    if ev.get("process_restarted") is True and ev.get("warm_state_verified") is True: return "warm_reuse"
+    if ev.get("process_restarted") is True: return "process_restart_host_unverified"
+    if ev.get("warm_state_verified") is True: return "warm_reuse"
     return "unknown"
 
 
@@ -326,7 +345,7 @@ def _cond_of(row, cond_key):
 
 
 def condition_stats(rows, value_key="decode_tok_s", kind_key="attempt_kind", cond_key="condition_label"):
-    rows = latest_by_attempt(rows)  # started/final lifecycle rows collapse to the final row
+    rows = [r for r in latest_by_attempt(rows) if r.get(kind_key) != "reserved"]
     groups = {}
     for r in rows: groups.setdefault(str(_cond_of(r, cond_key)), []).append(r)
     out = {}
@@ -363,8 +382,8 @@ def narration_eligible(stat):
 
 
 def retention_percent(numerator_median, denominator_median):
-    if numerator_median is None or denominator_median in (None, 0):
-        raise ValueError("retention requires non-null nonzero denominator median")
+    if not _finite_num(numerator_median) or not _finite_num(denominator_median) or denominator_median == 0:
+        raise ValueError("retention requires finite numerator and nonzero finite denominator median")
     return 100.0 * numerator_median / denominator_median
 
 
@@ -373,8 +392,10 @@ def build_claims(rows, cond_key="condition_label", value_key="decode_tok_s", met
     claims = []
     for cond in sorted(stats):
         s = stats[cond]
-        if s["median"] is not None:
+        if s["median"] is not None and s["range"] is not None:
             text = f"{cond} median {metric} is {s['median']:.4f} {units} (range {s['range'][0]:.4f}--{s['range'][1]:.4f}, n={s['valid']})."
+        elif s["median"] is not None:
+            text = f"{cond} median {metric} is {s['median']:.4f} {units} (n={s['valid']}; range withheld: {s['range_null_reason']})."
         elif s.get("point_estimate") is not None:
             text = f"{cond} singleton {metric} point estimate {s['point_estimate']:.4f} {units} (n=1, exploratory, not narration-approved)."
         else:
@@ -394,7 +415,7 @@ def build_claims(rows, cond_key="condition_label", value_key="decode_tok_s", met
 
 
 def matched_claim(claim_id, label, num_stat, den_stat, metric="decode rate", units="tok/s", achieved_rate_status=None):
-    if num_stat["median"] is None or den_stat["median"] is None:
+    if not _finite_num(num_stat.get("median")) or not _finite_num(den_stat.get("median")):
         return {"claim_id": claim_id, "claim": f"{label}: unavailable (null median on one side)",
                 "approved_for_narration": False, "median_null_reason": "null median on numerator or denominator"}
     if den_stat["median"] == 0 or num_stat["median"] == 0:
@@ -415,14 +436,14 @@ def matched_claim(claim_id, label, num_stat, den_stat, metric="decode rate", uni
             "valid": num_stat["valid"] + den_stat["valid"], "median": None,
             "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
             "range": None, "range_null_reason": "derived comparison has no observed range",
-            "approved_for_narration": True, "limitations": "; ".join(lims),
+            "approved_for_narration": achieved_rate_status is None, "limitations": "; ".join(lims),
             "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den"}
 
 
 # ---------- charts (deterministic SVG) ----------
 def make_svg_bar_chart(stats, metric="decode_tok_s", title="chart"):
     conds = sorted(stats)
-    vals = [(c, stats[c]["median"]) for c in conds if stats[c].get("median") is not None]
+    vals = [(c, stats[c]["median"]) for c in conds if _finite_num(stats[c].get("median")) and stats[c]["median"] > 0]
     W, H, pad = 720, 360, 60
     mx = max([v for _, v in vals], default=1.0) or 1.0
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
@@ -447,19 +468,22 @@ def chart_csv(stats, metric="decode_tok_s"):
         med = "" if s["median"] is None else f"{s['median']:.10g}"
         lo = "" if not s["range"] else f"{s['range'][0]:.10g}"
         hi = "" if not s["range"] else f"{s['range'][1]:.10g}"
-        w.writerow([c, s["valid"], s["attempted"], med, lo, hi])
+        cc = ("'" + c) if str(c)[:1] in ("=", "+", "-", "@") else c
+        w.writerow([cc, s["valid"], s["attempted"], med, lo, hi])
     return buf.getvalue()
 
 
 # ---------- sanitizer + Citizens of Tech ----------
 SECRET_PATTERNS = [
-    r"(?i)\bBearer\s+\S+", r"(?i)\b(?:password|passwd|api[_-]?key|token|secret)\b\s*[:=]\s*\"?[^\s\",\}]+",
+    r"(?i)\bBearer\s+\S+", r"(?i)\bBasic\s+\S+",
+    r"(?i)(?:password|passwd|api[_-]?key|access[_-]?token|token|secret)\s*[:=]\s*\"?[^\s\",\}]+",
     r"(?i)\"(?:password|api[_-]?key|token|secret)\"\s*:\s*\"[^\"]*\"",
     r"\b\d{1,3}(?:\.\d{1,3}){3}\b",
     r"\b(?:[0-9a-fA-F]{1,4}:){2,}[0-9a-fA-F:]{2,}\b",
-    r"/home/[A-Za-z0-9_.-]+(?:/[^\s\"']*)?",
+    r"/(?:home|Users|root)/[A-Za-z0-9_.-]+(?:/[^\s\"']*)?",
     r"(?:ssh-ed25519|ssh-rsa|ecdsa-sha2-\S+)\s+[A-Za-z0-9+/=]{20,}",
     r"-----BEGIN[A-Z ]*PRIVATE KEY-----[\s\S]*?-----END[A-Z ]*PRIVATE KEY-----",
+    r"-----BEGIN[A-Z ]*PRIVATE KEY-----",
     r"://[^/\s:]+:[^@\s]+@",
 ]
 

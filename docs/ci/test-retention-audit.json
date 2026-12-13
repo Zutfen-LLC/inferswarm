@@ -5383,7 +5383,7 @@
     "test_issue357_measurement_harness": {
       "baseline_group": "repo-integrity",
       "baseline_serial_seconds": null,
-      "baseline_test_count": 37,
+      "baseline_test_count": 38,
       "category": "EVIDENCE_INTEGRITY",
       "disposition": "retain",
       "group": "repo-integrity",
@@ -5399,7 +5399,7 @@
       "pinned_by_evidence": [],
       "rationale": "Offline stdlib-only regressions over the reusable measurement library and committed #354 evidence; protects decode/streaming/network/storage/cache semantics for #358-#363. No hardware execution in CI.",
       "replacement": null,
-      "test_count_at_audit": 37
+      "test_count_at_audit": 38
     },
     "test_issue35_corrections": {
       "baseline_group": "vulkan-v0-b",

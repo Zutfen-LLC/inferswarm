@@ -348,5 +348,31 @@ class TestReviewProbes(unittest.TestCase):
             self.assertTrue((Path(d) / "cot-index-generated.md").exists())
 
 
+    def test_round3_blockers(self):
+        # degenerate identical replicates: build_claims must not crash
+        rows = [{"attempt_id": f"r{i}", "attempt_kind": "sample", "condition_label": "D", "status": "valid", "decode_tok_s": 4.0} for i in range(3)]
+        claims = M.build_claims(rows, cond_key="condition_label")
+        self.assertEqual(claims[0]["median"], 4.0); self.assertIsNone(claims[0]["range"])
+        # pps string must not crash crosscheck
+        d = M.decode_rate({"predicted_n": 64, "predicted_ms": 1000, "predicted_per_second": "x"})
+        self.assertIsNone(d["crosscheck_abs_err"]); self.assertIsNotNone(d["corrected"])
+        # retention strict finite
+        for bad in ((float("nan"), 5.0), (5.0, float("inf")), (True, 5.0), (5.0, -0.0)):
+            with self.assertRaises(ValueError): M.retention_percent(*bad)
+        # cache classifier strict-True only
+        self.assertEqual(M.classify_cache({"guest_cold_verified": "false", "host_cache_verified_cold": "false"}), "unknown")
+        # sanitizer round-3 probes
+        for dirty, secret in (("access_token=sekrit9", "sekrit9"), ("Authorization: Basic dXNlcjpwYXNz", "dXNlcjpwYXNz"),
+                              ("cat /Users/alice/secret.txt", "/Users/alice"), ("cat /root/.ssh/id", "/root/")):
+            self.assertNotIn(secret, M.sanitize_text(dirty), dirty)
+        # collector plan validation (upfront, loud)
+        sys.path.insert(0, str(ROOT / "tools" / "issue357-measurement"))
+        import collect_pilot as C
+        self.assertEqual(C.validate_plan([{"condition_label": "X", "rate_mbit": None}]), [])
+        self.assertNotEqual(C.validate_plan([{"condition_label": "X"}]), [])  # missing rate -> no silent carryover
+        self.assertNotEqual(C.validate_plan([{"condition_label": "X", "rate_mbit": 100, "action": "start_server"}]), [])
+        self.assertNotEqual(C.validate_plan([{"condition_label": "X", "rate_mbit": 100}, {"condition_label": "Y", "rate_mbit": 100, "action": "server"}]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

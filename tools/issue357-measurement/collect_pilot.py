@@ -135,6 +135,19 @@ def completion_stream(mgmt_ip, max_tokens, stream=True):
             "t_start": t_start, "t_prompt_done": t_prompt_done or (t_start, t_end), "wall_s": t_end - t_start}
 
 
+def validate_plan(plan):
+    errs = []
+    for i, step in enumerate(plan):
+        if not isinstance(step, dict): errs.append(f"step {i} not an object"); continue
+        act = str(step.get("action", ""))
+        if "server" in act: errs.append(f"step {i} action {act!r}: server lifecycle is operator-driver responsibility")
+        elif act: errs.append(f"step {i} unknown action {act!r}")
+        if step.get("calibrate"): continue
+        if "rate_mbit" not in step: errs.append(f"step {i} ({step.get('condition_label')}) missing explicit rate_mbit (null = unshaped)")
+        if not step.get("condition_label"): errs.append(f"step {i} missing condition_label")
+    return errs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True); ap.add_argument("--ledger", required=True)
@@ -145,6 +158,8 @@ def main():
     a = ap.parse_args()
     cfg = json.loads(Path(a.config).read_text())
     plan = json.loads(Path(a.plan).read_text())
+    perrs = validate_plan(plan)
+    if perrs: raise SystemExit("invalid plan (no attempts executed): " + "; ".join(perrs))
     guests = Guests(cfg); led = M.AppendOnlyLedger(a.ledger)
     pilot_start = time.monotonic()
     seq = len({r.get("attempt_id") for r in M.read_ledger(a.ledger)}) if Path(a.ledger).exists() else 0
@@ -155,6 +170,8 @@ def main():
             raise SystemExit("server lifecycle steps are operator-driver responsibility; "
                              "collector refuses to silently skip them (declare placement/backend_sampling in condition)")
         if step.get("calibrate"):
+            if "rate_mbit" in step and step["rate_mbit"] != current_rate:
+                shape(guests, cfg, step["rate_mbit"]); current_rate = step["rate_mbit"]
             seq += 1
             cid = f"{a.campaign_id}-CAL{seq:03d}"
             led.reserve_attempt(cid)
@@ -215,7 +232,7 @@ def main():
                 print(aid, step["condition_label"], "wall", round(wall, 2), "decode", dec["corrected"], flush=True)
             except Exception as e:
                 led.append({**row, "status": "failed", "error": M.sanitize_text(f"{type(e).__name__}: {e}")[:500], "ts_end_utc": utc()})
-                print(aid, "FAILED", e, flush=True)
+                print(aid, "FAILED", M.sanitize_text(str(e)), flush=True)
     return 0
 
 

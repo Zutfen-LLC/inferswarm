@@ -39,7 +39,7 @@ implementing their sweeps or any runtime optimization.
 
 ## F01-F07 regression
 
-`tests/test_issue357_measurement_harness.py` (27 tests) reproduces from the
+`tests/test_issue357_measurement_harness.py` (37 tests) reproduces from the
 accepted #355 bytes: corrected medians B0 5.9032, N0 6.5821, N0R 6.5963
 (n=2 bracket), N1 6.5382, N2 4.6319, N3 6.3447, N4 2.1564, N2BS 7.4304;
 legacy 64/63 defect ratio; F02 matched latency -2.959% and backend-sampling
@@ -82,16 +82,25 @@ samples, 4 nonstreaming bridge singletons, 3 warmups, 3 diagnostics,
 
 Medians (n=3 streaming per cell; independent recomputation agrees):
 
-| condition | decode tok/s | first visible s | wall s | server prompt s |
+| condition | decode tok/s | first nonempty s* | wall s | server prompt s |
 |---|---|---|---|---|
 | REF1_S single unshaped | 7.9843 (7.5923-8.0952) | 1.1109 | 9.3298 | 1.109 |
 | SPLIT0_S split unshaped | 6.8284 (6.4526-6.9885) | 1.4412 | 11.1195 | 1.366 |
 | SPLIT100_S split 100 Mbps | 4.5821 (4.3682-4.7010) | 4.2106 | 17.7106 | 4.208 |
 | SPLIT100BS_S split 100 Mbps `-bs` | 7.4761 (7.0063-7.6670) | 3.7793 | 12.2066 | 3.777 |
 
+* ERRATUM on timing labels: pilot `first_visible_s` was computed with the
+pre-correction definition (first nonempty delta, whitespace-inclusive);
+generated content begins with newlines, per-token deltas were not
+retained, so whitespace-corrected visible time is >= the values above
+and not derivable from the pilot ledger. The corrected definition
+(first non-whitespace delta) applies to future collections. Matched
+claims below are NOT narration-approved in the regenerated ledger
+because achieved rates are unverified (configured rates only).
+
 Matched claims (generated in `pilot-evidence/claim-ledger.json`):
-backend sampling at 100 Mbps improves median decode by +63.2%
-(4.5821 -> 7.4761 tok/s; #354 measured +60.42%); 100 Mbps retains 67.1%
+backend sampling at a configured 100 Mbps improves median decode by +63.2%
+(4.5821 -> 7.4761 tok/s; #354 measured +60.42%); Configured-100 Mbps retains 67.1%
 of unshaped split decode; unshaped split retains 85.5% of single-VM
 decode. Nonstreaming bridge singletons (exploratory, not narration
 approved): REF1_NS 7.3470, SPLIT0_NS 7.2971, SPLIT100_NS 4.5601,
