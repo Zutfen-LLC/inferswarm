@@ -1,0 +1,1364 @@
+{
+ "conditions": {
+  "BE-10": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A070",
+    "inferswarm358-bandwidth-20261214-A071",
+    "inferswarm358-bandwidth-20261214-A072"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 41.721381,
+   "decode_values": [
+    4.904568387472113,
+    4.934904303980706,
+    4.964940819087565
+   ],
+   "first_visible_s_median": 29.928245,
+   "lab01_rx_bytes_median": 30951366,
+   "lab01_tx_bytes_median": 6345239,
+   "lab02_rx_bytes_median": 6345239,
+   "lab02_tx_bytes_median": 30951366,
+   "max_visible_gap_s_max": 0.41239,
+   "max_visible_gap_s_median": 0.398364,
+   "median": 4.934904303980706,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A070",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A071",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A072",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 28.953794000000002,
+   "range": [
+    4.904568387472113,
+    4.964940819087565
+   ],
+   "rate_mbit": 10,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A070",
+    "inferswarm358-bandwidth-20261214-A071",
+    "inferswarm358-bandwidth-20261214-A072"
+   ],
+   "valid": 3,
+   "wall_s_median": 41.721456
+  },
+  "BE-100": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A083",
+    "inferswarm358-bandwidth-20261214-A084"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 47.503335,
+   "decode_values": [
+    6.417843806184784,
+    6.564954335532315
+   ],
+   "first_visible_s_median": 38.049296,
+   "lab01_rx_bytes_median": 30862218,
+   "lab01_tx_bytes_median": 6368873,
+   "lab02_rx_bytes_median": 6368906.0,
+   "lab02_tx_bytes_median": 30864332.0,
+   "max_visible_gap_s_max": 0.34627,
+   "max_visible_gap_s_median": 0.331928,
+   "median": 6.49139907085855,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A082",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A084",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 3.8696645,
+   "range": [
+    6.417843806184784,
+    6.564954335532315
+   ],
+   "rate_mbit": 100,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A084"
+   ],
+   "valid": 2,
+   "wall_s_median": 47.503422
+  },
+  "BE-1000": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 10.73822,
+   "decode_values": [
+    6.628008892473391,
+    6.759925743825209,
+    6.745609571827251
+   ],
+   "first_visible_s_median": 1.531875,
+   "lab01_rx_bytes_median": 30859182,
+   "lab01_tx_bytes_median": 6368279,
+   "lab02_rx_bytes_median": 6368279,
+   "lab02_tx_bytes_median": 30859182,
+   "max_visible_gap_s_max": 0.311953,
+   "max_visible_gap_s_median": 0.305631,
+   "median": 6.745609571827251,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A094",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A095",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A096",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.359114,
+   "range": [
+    6.628008892473391,
+    6.759925743825209
+   ],
+   "rate_mbit": 1000,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096"
+   ],
+   "valid": 3,
+   "wall_s_median": 10.738292
+  },
+  "BE-1000-D5": {
+   "added_rtt_ms": 5,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A098",
+    "inferswarm358-bandwidth-20261214-A099",
+    "inferswarm358-bandwidth-20261214-A100"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 11.976431,
+   "decode_values": [
+    5.836299578554323,
+    6.083774149444918,
+    6.130144127472747
+   ],
+   "first_visible_s_median": 1.794893,
+   "lab01_rx_bytes_median": 30837072,
+   "lab01_tx_bytes_median": 6355805,
+   "lab02_rx_bytes_median": 6355805,
+   "lab02_tx_bytes_median": 30837072,
+   "max_visible_gap_s_max": 0.345563,
+   "max_visible_gap_s_median": 0.335948,
+   "median": 6.083774149444918,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A098",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A099",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A100",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.600662,
+   "range": [
+    5.836299578554323,
+    6.130144127472747
+   ],
+   "rate_mbit": 1000,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A098",
+    "inferswarm358-bandwidth-20261214-A099",
+    "inferswarm358-bandwidth-20261214-A100"
+   ],
+   "valid": 3,
+   "wall_s_median": 11.976549
+  },
+  "BE-25": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A074",
+    "inferswarm358-bandwidth-20261214-A075",
+    "inferswarm358-bandwidth-20261214-A076"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 23.272352,
+   "decode_values": [
+    5.899487896357797,
+    5.642774740432363,
+    5.768831916840915
+   ],
+   "first_visible_s_median": 12.813818,
+   "lab01_rx_bytes_median": 30936402,
+   "lab01_tx_bytes_median": 6365969,
+   "lab02_rx_bytes_median": 6365969,
+   "lab02_tx_bytes_median": 30936402,
+   "max_visible_gap_s_max": 0.382439,
+   "max_visible_gap_s_median": 0.35153,
+   "median": 5.768831916840915,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A074",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A075",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A076",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 12.296662,
+   "range": [
+    5.642774740432363,
+    5.899487896357797
+   ],
+   "rate_mbit": 25,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A074",
+    "inferswarm358-bandwidth-20261214-A075",
+    "inferswarm358-bandwidth-20261214-A076"
+   ],
+   "valid": 3,
+   "wall_s_median": 23.272428
+  },
+  "BE-250": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A086",
+    "inferswarm358-bandwidth-20261214-A087",
+    "inferswarm358-bandwidth-20261214-A088"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 11.527834,
+   "decode_values": [
+    6.750025553668166,
+    7.026792378584836,
+    6.780041881287279
+   ],
+   "first_visible_s_median": 2.394198,
+   "lab01_rx_bytes_median": 30835476,
+   "lab01_tx_bytes_median": 6362135,
+   "lab02_rx_bytes_median": 6362135,
+   "lab02_tx_bytes_median": 30835476,
+   "max_visible_gap_s_max": 0.309128,
+   "max_visible_gap_s_median": 0.30692,
+   "median": 6.780041881287279,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A086",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A087",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A088",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 2.192664,
+   "range": [
+    6.750025553668166,
+    7.026792378584836
+   ],
+   "rate_mbit": 250,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A086",
+    "inferswarm358-bandwidth-20261214-A087",
+    "inferswarm358-bandwidth-20261214-A088"
+   ],
+   "valid": 3,
+   "wall_s_median": 11.528044
+  },
+  "BE-50": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 16.872777,
+   "decode_values": [
+    6.001193380169314,
+    6.195799660883232,
+    6.209362555710549
+   ],
+   "first_visible_s_median": 7.035358,
+   "lab01_rx_bytes_median": 30905052,
+   "lab01_tx_bytes_median": 6366101,
+   "lab02_rx_bytes_median": 6366101,
+   "lab02_tx_bytes_median": 30905052,
+   "max_visible_gap_s_max": 0.343301,
+   "max_visible_gap_s_median": 0.334314,
+   "median": 6.195799660883232,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A078",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A079",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A080",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 6.702554,
+   "range": [
+    6.001193380169314,
+    6.209362555710549
+   ],
+   "rate_mbit": 50,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080"
+   ],
+   "valid": 3,
+   "wall_s_median": 16.872947
+  },
+  "BE-500": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A090",
+    "inferswarm358-bandwidth-20261214-A091",
+    "inferswarm358-bandwidth-20261214-A092"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 11.184207,
+   "decode_values": [
+    6.619796406585373,
+    6.711759748831035,
+    6.574163662030385
+   ],
+   "first_visible_s_median": 1.86308,
+   "lab01_rx_bytes_median": 30850092,
+   "lab01_tx_bytes_median": 6366635,
+   "lab02_rx_bytes_median": 6366635,
+   "lab02_tx_bytes_median": 30850092,
+   "max_visible_gap_s_max": 0.316253,
+   "max_visible_gap_s_median": 0.310117,
+   "median": 6.619796406585373,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A090",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A091",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A092",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.6726130000000001,
+   "range": [
+    6.574163662030385,
+    6.711759748831035
+   ],
+   "rate_mbit": 500,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A090",
+    "inferswarm358-bandwidth-20261214-A091",
+    "inferswarm358-bandwidth-20261214-A092"
+   ],
+   "valid": 3,
+   "wall_s_median": 11.184306
+  },
+  "BE-UNR-CLOSE": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A102",
+    "inferswarm358-bandwidth-20261214-A103",
+    "inferswarm358-bandwidth-20261214-A104"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 10.99465,
+   "decode_values": [
+    6.673798096632783,
+    6.455693245131485,
+    6.2965784392760975
+   ],
+   "first_visible_s_median": 1.394564,
+   "lab01_rx_bytes_median": 30844596,
+   "lab01_tx_bytes_median": 6199623,
+   "lab02_rx_bytes_median": 6199623,
+   "lab02_tx_bytes_median": 30844596,
+   "max_visible_gap_s_max": 0.3684,
+   "max_visible_gap_s_median": 0.342727,
+   "median": 6.455693245131485,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A102",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A103",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A104",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.2333640000000001,
+   "range": [
+    6.2965784392760975,
+    6.673798096632783
+   ],
+   "rate_mbit": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A102",
+    "inferswarm358-bandwidth-20261214-A103",
+    "inferswarm358-bandwidth-20261214-A104"
+   ],
+   "valid": 3,
+   "wall_s_median": 10.994751
+  },
+  "BE-UNR-OPEN": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 10.654066,
+   "decode_values": [
+    6.630153813254036,
+    6.716457292660032,
+    6.58059251655019
+   ],
+   "first_visible_s_median": 1.289248,
+   "lab01_rx_bytes_median": 30849234,
+   "lab01_tx_bytes_median": 6216434,
+   "lab02_rx_bytes_median": 6216434,
+   "lab02_tx_bytes_median": 30849234,
+   "max_visible_gap_s_max": 0.316618,
+   "max_visible_gap_s_median": 0.307816,
+   "median": 6.630153813254036,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A062",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A063",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A064",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.115232,
+   "range": [
+    6.58059251655019,
+    6.716457292660032
+   ],
+   "rate_mbit": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "valid": 3,
+   "wall_s_median": 10.654131
+  },
+  "DEF-10": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A053",
+    "inferswarm358-bandwidth-20261214-A054",
+    "inferswarm358-bandwidth-20261214-A055"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 94.515687,
+   "decode_values": [
+    0.9677719497936502,
+    0.9719314077459138,
+    0.9725858162252787
+   ],
+   "first_visible_s_median": 31.487748,
+   "lab01_rx_bytes_median": 94798344,
+   "lab01_tx_bytes_median": 6375153,
+   "lab02_rx_bytes_median": 6375153,
+   "lab02_tx_bytes_median": 94798344,
+   "max_visible_gap_s_max": 2.054534,
+   "max_visible_gap_s_median": 2.05,
+   "median": 0.9719314077459138,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A053",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A054",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A055",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 29.684851,
+   "range": [
+    0.9677719497936502,
+    0.9725858162252787
+   ],
+   "rate_mbit": 10,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A053",
+    "inferswarm358-bandwidth-20261214-A054",
+    "inferswarm358-bandwidth-20261214-A055"
+   ],
+   "valid": 3,
+   "wall_s_median": 94.515756
+  },
+  "DEF-100": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A041",
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A043"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 19.276545,
+   "decode_values": [
+    4.10988448093268,
+    4.1076381139525315,
+    3.9311654183240483
+   ],
+   "first_visible_s_median": 4.24869,
+   "lab01_rx_bytes_median": 94503300,
+   "lab01_tx_bytes_median": 6247059,
+   "lab02_rx_bytes_median": 6247059,
+   "lab02_tx_bytes_median": 94503300,
+   "max_visible_gap_s_max": 0.587147,
+   "max_visible_gap_s_median": 0.507969,
+   "median": 4.1076381139525315,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A041",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A042",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A043",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 3.913049,
+   "range": [
+    3.9311654183240483,
+    4.10988448093268
+   ],
+   "rate_mbit": 100,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A041",
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A043"
+   ],
+   "valid": 3,
+   "wall_s_median": 19.276673
+  },
+  "DEF-1000": {
+   "added_rtt_ms": 0,
+   "attempted": 6,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A011",
+    "inferswarm358-bandwidth-20261214-A012",
+    "inferswarm358-bandwidth-20261214-A013",
+    "inferswarm358-bandwidth-20261214-A025",
+    "inferswarm358-bandwidth-20261214-A026",
+    "inferswarm358-bandwidth-20261214-A027"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 12.45374,
+   "decode_values": [
+    4.989071557540625,
+    6.078239093612987,
+    6.4990677448379355,
+    5.719694132547102,
+    5.753808244750563,
+    5.948086236298394
+   ],
+   "first_visible_s_median": 1.71071,
+   "lab01_rx_bytes_median": 94507026,
+   "lab01_tx_bytes_median": 6250965,
+   "lab02_rx_bytes_median": 6251310.0,
+   "lab02_tx_bytes_median": 94502796.0,
+   "max_visible_gap_s_max": 0.437891,
+   "max_visible_gap_s_median": 0.37499499999999997,
+   "median": 5.850947240524478,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A011",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A012",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A013",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A025",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A026",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A027",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.4922135,
+   "range": [
+    4.989071557540625,
+    6.4990677448379355
+   ],
+   "rate_mbit": 1000,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A011",
+    "inferswarm358-bandwidth-20261214-A012",
+    "inferswarm358-bandwidth-20261214-A013",
+    "inferswarm358-bandwidth-20261214-A025",
+    "inferswarm358-bandwidth-20261214-A026",
+    "inferswarm358-bandwidth-20261214-A027"
+   ],
+   "valid": 6,
+   "wall_s_median": 12.453888
+  },
+  "DEF-1000-D5": {
+   "added_rtt_ms": 5,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A029",
+    "inferswarm358-bandwidth-20261214-A030",
+    "inferswarm358-bandwidth-20261214-A031"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": null,
+   "decode_values": [],
+   "first_visible_s_median": null,
+   "lab01_rx_bytes_median": null,
+   "lab01_tx_bytes_median": null,
+   "lab02_rx_bytes_median": null,
+   "lab02_tx_bytes_median": null,
+   "max_visible_gap_s_max": null,
+   "max_visible_gap_s_median": null,
+   "median": null,
+   "missing": 0,
+   "outputs": [],
+   "prompt_processing_s_server_median": null,
+   "range": null,
+   "rate_mbit": 1000,
+   "source_ids": [],
+   "valid": 0,
+   "wall_s_median": null
+  },
+  "DEF-25": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A049",
+    "inferswarm358-bandwidth-20261214-A050",
+    "inferswarm358-bandwidth-20261214-A051"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 44.984679,
+   "decode_values": [
+    1.9168907375018043,
+    1.9664269124063558,
+    1.9803090017586087
+   ],
+   "first_visible_s_median": 13.568378,
+   "lab01_rx_bytes_median": 94646724,
+   "lab01_tx_bytes_median": 6230013,
+   "lab02_rx_bytes_median": 6230013,
+   "lab02_tx_bytes_median": 94646724,
+   "max_visible_gap_s_max": 1.04605,
+   "max_visible_gap_s_median": 1.016554,
+   "median": 1.9664269124063558,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A049",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A050",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A051",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 12.726563,
+   "range": [
+    1.9168907375018043,
+    1.9803090017586087
+   ],
+   "rate_mbit": 25,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A049",
+    "inferswarm358-bandwidth-20261214-A050",
+    "inferswarm358-bandwidth-20261214-A051"
+   ],
+   "valid": 3,
+   "wall_s_median": 44.984747
+  },
+  "DEF-250": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A037",
+    "inferswarm358-bandwidth-20261214-A038",
+    "inferswarm358-bandwidth-20261214-A039"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 14.107931,
+   "decode_values": [
+    5.278042238412686,
+    5.315032523358935,
+    5.173886099279154
+   ],
+   "first_visible_s_median": 2.402591,
+   "lab01_rx_bytes_median": 94482456,
+   "lab01_tx_bytes_median": 6248319,
+   "lab02_rx_bytes_median": 6248319,
+   "lab02_tx_bytes_median": 94482456,
+   "max_visible_gap_s_max": 0.413646,
+   "max_visible_gap_s_median": 0.387301,
+   "median": 5.278042238412686,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A037",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A038",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A039",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 2.166306,
+   "range": [
+    5.173886099279154,
+    5.315032523358935
+   ],
+   "rate_mbit": 250,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A037",
+    "inferswarm358-bandwidth-20261214-A038",
+    "inferswarm358-bandwidth-20261214-A039"
+   ],
+   "valid": 3,
+   "wall_s_median": 14.108025
+  },
+  "DEF-50": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A045",
+    "inferswarm358-bandwidth-20261214-A046",
+    "inferswarm358-bandwidth-20261214-A047"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 62.68033,
+   "decode_values": [
+    2.9992513297395003,
+    3.011321277436901
+   ],
+   "first_visible_s_median": 42.216205499999994,
+   "lab01_rx_bytes_median": 94588926,
+   "lab01_tx_bytes_median": 6286540,
+   "lab02_rx_bytes_median": 6660098.5,
+   "lab02_tx_bytes_median": 103060241.0,
+   "max_visible_gap_s_max": 0.688405,
+   "max_visible_gap_s_median": 0.687612,
+   "median": 3.0052863035882007,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A046",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A047",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 6.8524515,
+   "range": [
+    2.9992513297395003,
+    3.011321277436901
+   ],
+   "rate_mbit": 50,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A046",
+    "inferswarm358-bandwidth-20261214-A047"
+   ],
+   "valid": 2,
+   "wall_s_median": 62.6804995
+  },
+  "DEF-500": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A033",
+    "inferswarm358-bandwidth-20261214-A034",
+    "inferswarm358-bandwidth-20261214-A035"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 12.812897,
+   "decode_values": [
+    5.544467598219363,
+    5.80760885256583,
+    5.88227440100473
+   ],
+   "first_visible_s_median": 1.996225,
+   "lab01_rx_bytes_median": 94484394,
+   "lab01_tx_bytes_median": 6249009,
+   "lab02_rx_bytes_median": 6249009,
+   "lab02_tx_bytes_median": 94484394,
+   "max_visible_gap_s_max": 0.377442,
+   "max_visible_gap_s_median": 0.364033,
+   "median": 5.80760885256583,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A033",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A034",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A035",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.795784,
+   "range": [
+    5.544467598219363,
+    5.88227440100473
+   ],
+   "rate_mbit": 500,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A033",
+    "inferswarm358-bandwidth-20261214-A034",
+    "inferswarm358-bandwidth-20261214-A035"
+   ],
+   "valid": 3,
+   "wall_s_median": 12.812993
+  },
+  "DEF-UNR-CLOSE": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A057",
+    "inferswarm358-bandwidth-20261214-A058",
+    "inferswarm358-bandwidth-20261214-A059"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 11.663296,
+   "decode_values": [
+    6.181345366875603,
+    6.057189095059795,
+    6.052915160803858
+   ],
+   "first_visible_s_median": 1.449385,
+   "lab01_rx_bytes_median": 94481892,
+   "lab01_tx_bytes_median": 6065656,
+   "lab02_rx_bytes_median": 6065656,
+   "lab02_tx_bytes_median": 94481892,
+   "max_visible_gap_s_max": 0.369326,
+   "max_visible_gap_s_median": 0.343755,
+   "median": 6.057189095059795,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A057",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A058",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A059",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.2604549999999999,
+   "range": [
+    6.052915160803858,
+    6.181345366875603
+   ],
+   "rate_mbit": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A057",
+    "inferswarm358-bandwidth-20261214-A058",
+    "inferswarm358-bandwidth-20261214-A059"
+   ],
+   "valid": 3,
+   "wall_s_median": 11.663364
+  },
+  "DEF-UNR-OPEN": {
+   "added_rtt_ms": 0,
+   "attempted": 6,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A003",
+    "inferswarm358-bandwidth-20261214-A004",
+    "inferswarm358-bandwidth-20261214-A005",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 10.704038,
+   "decode_values": [
+    6.920973251427094,
+    6.626754669968685,
+    6.4918410438715535
+   ],
+   "first_visible_s_median": 1.171155,
+   "lab01_rx_bytes_median": 94482204,
+   "lab01_tx_bytes_median": 6069549,
+   "lab02_rx_bytes_median": 6069549,
+   "lab02_tx_bytes_median": 94482204,
+   "max_visible_gap_s_max": 0.331641,
+   "max_visible_gap_s_median": 0.313617,
+   "median": 6.626754669968685,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A017",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A018",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A019",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 0.9976,
+   "range": [
+    6.4918410438715535,
+    6.920973251427094
+   ],
+   "rate_mbit": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "valid": 3,
+   "wall_s_median": 10.704106
+  }
+ },
+ "retention": {
+  "BE": {
+   "by_rate_mbit": {
+    "10": 74.43121898794513,
+    "100": 97.90721684136335,
+    "1000": 101.74137375730882,
+    "25": 87.009020896449,
+    "250": 102.26070272658848,
+    "50": 93.44880730364798,
+    "500": 99.84378331241793
+   },
+   "closing_drift_pct_vs_opening": 97.36867992754868,
+   "denominator_condition": "BE-UNR-OPEN",
+   "denominator_median": 6.630153813254036,
+   "denominator_source_ids": [
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "latency_1000_plus5ms_retention_pct": 91.75917061355537
+  },
+  "DEF": {
+   "by_rate_mbit": {
+    "10": 14.66677817651135,
+    "100": 61.985667472611325,
+    "1000": 88.29279989856826,
+    "25": 29.674056311724726,
+    "250": 79.64746699212915,
+    "50": 45.350800705021456,
+    "500": 87.63880876539638
+   },
+   "closing_drift_pct_vs_opening": 91.40506019499917,
+   "denominator_condition": "DEF-UNR-OPEN",
+   "denominator_median": 6.626754669968685,
+   "denominator_source_ids": [
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "latency_1000_plus5ms_retention_pct": null
+  }
+ }
+}

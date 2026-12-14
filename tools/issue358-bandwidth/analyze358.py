@@ -111,16 +111,21 @@ def diagnostic_traffic(latest, pfx):
     return res
 
 
+def _sanitize_deep(v):
+    if isinstance(v, str): return M.sanitize_text(v)
+    if isinstance(v, dict): return {k: _sanitize_deep(x) for k, x in v.items()}
+    if isinstance(v, list): return [_sanitize_deep(x) for x in v]
+    return v
+
+
 def sanitize_row(r):
     drop = {"telemetry_before", "telemetry_after"}
     out = {}
     for k, v in r.items():
         if k in drop:
             out[k] = {"redacted_reason": "raw telemetry removed in sanitized ledger; parsed deltas retained"}
-        elif isinstance(v, str):
-            out[k] = M.sanitize_text(v)
         else:
-            out[k] = v
+            out[k] = _sanitize_deep(v)
     return out
 
 
@@ -200,7 +205,7 @@ def main():
             "retransmits_lab02_to_lab01": cal.get("lab02_to_lab01_retransmits"),
             "ping_rtt_avg_ms": ping.get("rtt_avg_ms"), "ping_packet_loss_pct": ping.get("packet_loss_pct"),
             "ping_reverse_rtt_avg_ms": (cal.get("ping_reverse") or {}).get("rtt_avg_ms"),
-            "qdisc_verification": r.get("qdisc_verification"),
+            "qdisc_verification": _sanitize_deep(r.get("qdisc_verification")),
             "error": r.get("error")})
 
     # retention analysis

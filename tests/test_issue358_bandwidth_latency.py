@@ -162,6 +162,14 @@ class TestAnalysisSemantics(unittest.TestCase):
         none = A.lowest_retaining({1000: 80.0}, 90.0)
         self.assertIsNone(none["rate_mbit"])
 
+    def test_sanitized_ledger_redacts_nested_addresses(self):
+        row = {"attempt_id": "X", "qdisc_verification": {"lab01": {"apply_err": "ssh: connect to host 10.0.0.192 port 22 failed", "nested": ["see /home/hermes/model/file.gguf"]}},
+               "telemetry_before": {"raw": "10.0.0.192"}}
+        s = A.sanitize_row(row)
+        blob = json.dumps(s)
+        self.assertNotIn("10.0.0.192", blob); self.assertNotIn("/home/hermes", blob)
+        self.assertIn("redacted_reason", json.dumps(s["telemetry_before"]))
+
     def test_streaming_gap_invariants_preserved(self):
         # whitespace-inclusive content gaps and separate visible gaps (FIX2-era 357 semantics)
         ev = [(10.0, " 8"), (10.5, "5"), (12.0, " "), (13.0, "x")]
