@@ -103,8 +103,10 @@ class TestShaping(unittest.TestCase):
         # wrong rate rejected
         ok4, _ = C.verify_qdisc("qdisc netem 8001: root refcnt 5 limit 1000 rate 100Mbit", 1000, 0)
         self.assertFalse(ok4)
-        # unrestricted accepts noqueue/pfifo but not netem
+        # unrestricted accepts any unshaped default qdisc but not netem
         self.assertTrue(C.verify_qdisc("qdisc pfifo_fast 0: root refcnt 2 bands 3 priomap 1 2 2 2 1 2 0 0", None, 0)[0])
+        self.assertTrue(C.verify_qdisc("qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64", None, 0)[0])
+        self.assertFalse(C.verify_qdisc("qdisc tbf 8001: root refcnt 2 rate 100Mbit burst 1000Kb latency 100ms", None, 0)[0])
         self.assertFalse(C.verify_qdisc(txt0, None, 0)[0])
 
     def test_parse_ping_and_iperf(self):

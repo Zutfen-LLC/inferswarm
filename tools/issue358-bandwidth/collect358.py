@@ -82,7 +82,9 @@ def verify_qdisc(text, rate_mbit, added_rtt_ms):
     parsed = parse_qdisc(text)
     expect_delay = per_direction_delay_ms(added_rtt_ms or 0)
     if rate_mbit is None and not expect_delay:
-        ok = parsed["type"] in (None, "noqueue", "pfifo_fast") or not parsed["present"]
+        # Unrestricted = no operator-shaped qdisc. Debian virtio default is
+        # fq_codel; pfifo_fast/noqueue/mq are also unshaped defaults.
+        ok = parsed["type"] in (None, "noqueue", "pfifo_fast", "fq_codel", "mq") or not parsed["present"]
         return (bool(ok), {**parsed, "expectation": "unrestricted (no shaping qdisc)"})
     if parsed.get("type") != "netem":
         return (False, {**parsed, "expectation": f"netem rate={rate_mbit} delay_per_dir={expect_delay}ms"})
