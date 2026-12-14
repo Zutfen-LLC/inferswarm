@@ -1,0 +1,757 @@
+{
+ "claims": [
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-CAL006"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-SPLIT0': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-SPLIT0 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-SPLIT0",
+   "classification": "DERIVED",
+   "condition": "CAL-SPLIT0",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-SPLIT0': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-CAL014"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-SPLIT100': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-SPLIT100 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-SPLIT100",
+   "classification": "DERIVED",
+   "condition": "CAL-SPLIT100",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-SPLIT100': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A024"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'DIAG-BS-1TOK': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DIAG-BS-1TOK has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-DIAG-BS-1TOK",
+   "classification": "DERIVED",
+   "condition": "DIAG-BS-1TOK",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'DIAG-BS-1TOK': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A012"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'DIAG-CPU-1TOK': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DIAG-CPU-1TOK has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-DIAG-CPU-1TOK",
+   "classification": "DERIVED",
+   "condition": "DIAG-CPU-1TOK",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'DIAG-CPU-1TOK': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A013"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'DIAG-CPU-64TOK': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DIAG-CPU-64TOK has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-DIAG-CPU-64TOK",
+   "classification": "DERIVED",
+   "condition": "DIAG-CPU-64TOK",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'DIAG-CPU-64TOK': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A005"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "REF1_NS singleton decode rate point estimate 7.3470 tok/s (n=1, exploratory, not narration-approved).",
+   "claim_id": "C-REF1_NS",
+   "classification": "DERIVED",
+   "condition": "REF1_NS",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "median": null,
+   "median_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": 7.3469687631378084,
+   "range": null,
+   "range_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A005"
+   ],
+   "units": "tok/s",
+   "valid": 1
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A002",
+    "inferswarm357-pilot-20261213-A003",
+    "inferswarm357-pilot-20261213-A004"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "REF1_S median decode rate is 7.9843 tok/s (range 7.5923--8.0952, n=3).",
+   "claim_id": "C-REF1_S",
+   "classification": "DERIVED",
+   "condition": "REF1_S",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies",
+   "median": 7.984301089768383,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    7.592328133191128,
+    8.095212029022491
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A002",
+    "inferswarm357-pilot-20261213-A003",
+    "inferswarm357-pilot-20261213-A004"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A011"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "SPLIT0_NS singleton decode rate point estimate 7.2971 tok/s (n=1, exploratory, not narration-approved).",
+   "claim_id": "C-SPLIT0_NS",
+   "classification": "DERIVED",
+   "condition": "SPLIT0_NS",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "median": null,
+   "median_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": 7.297134450049725,
+   "range": null,
+   "range_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A011"
+   ],
+   "units": "tok/s",
+   "valid": 1
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A008",
+    "inferswarm357-pilot-20261213-A009",
+    "inferswarm357-pilot-20261213-A010"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "SPLIT0_S median decode rate is 6.8284 tok/s (range 6.4526--6.9885, n=3).",
+   "claim_id": "C-SPLIT0_S",
+   "classification": "DERIVED",
+   "condition": "SPLIT0_S",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies",
+   "median": 6.828445918328968,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    6.452576990253843,
+    6.988524842209093
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A008",
+    "inferswarm357-pilot-20261213-A009",
+    "inferswarm357-pilot-20261213-A010"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A023"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "SPLIT100BS_NS sample inferswarm357-pilot-20261213-A023: missing calibration_refs"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "claim": "SPLIT100BS_NS singleton decode rate point estimate 6.5182 tok/s (n=1, exploratory, not narration-approved).",
+   "claim_id": "C-SPLIT100BS_NS",
+   "classification": "DERIVED",
+   "condition": "SPLIT100BS_NS",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "singleton (n=1): median/range withheld per F07; point value in values[]; configured rate only; achieved rate unverified (SPLIT100BS_NS sample inferswarm357-pilot-20261213-A023: missing calibration_refs)",
+   "median": null,
+   "median_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": 6.518188539534676,
+   "range": null,
+   "range_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A023"
+   ],
+   "units": "tok/s",
+   "valid": 1
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A020",
+    "inferswarm357-pilot-20261213-A021",
+    "inferswarm357-pilot-20261213-A022"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A020: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A021: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A022: missing calibration_refs"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "claim": "SPLIT100BS_S median decode rate is 7.4761 tok/s (range 7.0063--7.6670, n=3).",
+   "claim_id": "C-SPLIT100BS_S",
+   "classification": "DERIVED",
+   "condition": "SPLIT100BS_S",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate only; achieved rate unverified (SPLIT100BS_S sample inferswarm357-pilot-20261213-A020: missing calibration_refs; SPLIT100BS_S sample inferswarm357-pilot-20261213-A021: missing calibration_refs; SPLIT100BS_S sample inferswarm357-pilot-20261213-A022: missing calibration_refs)",
+   "median": 7.476060585994989,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    7.006329829760642,
+    7.666972047436894
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A020",
+    "inferswarm357-pilot-20261213-A021",
+    "inferswarm357-pilot-20261213-A022"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A018"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "SPLIT100_NS sample inferswarm357-pilot-20261213-A018: missing calibration_refs"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "claim": "SPLIT100_NS singleton decode rate point estimate 4.5601 tok/s (n=1, exploratory, not narration-approved).",
+   "claim_id": "C-SPLIT100_NS",
+   "classification": "DERIVED",
+   "condition": "SPLIT100_NS",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "singleton (n=1): median/range withheld per F07; point value in values[]; configured rate only; achieved rate unverified (SPLIT100_NS sample inferswarm357-pilot-20261213-A018: missing calibration_refs)",
+   "median": null,
+   "median_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": 4.5600945546463265,
+   "range": null,
+   "range_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A018"
+   ],
+   "units": "tok/s",
+   "valid": 1
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A015",
+    "inferswarm357-pilot-20261213-A016",
+    "inferswarm357-pilot-20261213-A017"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "claim": "SPLIT100_S median decode rate is 4.5821 tok/s (range 4.3682--4.7010, n=3).",
+   "claim_id": "C-SPLIT100_S",
+   "classification": "DERIVED",
+   "condition": "SPLIT100_S",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate only; achieved rate unverified (SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs)",
+   "median": 4.582082109747703,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    4.368160189170457,
+    4.7009873565825755
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A015",
+    "inferswarm357-pilot-20261213-A016",
+    "inferswarm357-pilot-20261213-A017"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A019"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'WARM-BS': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "WARM-BS has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-WARM-BS",
+   "classification": "DERIVED",
+   "condition": "WARM-BS",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'WARM-BS': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A001"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'WARM-SINGLE': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "WARM-SINGLE has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-WARM-SINGLE",
+   "classification": "DERIVED",
+   "condition": "WARM-SINGLE",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'WARM-SINGLE': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm357-pilot-20261213-A007"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'WARM-SPLIT': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "WARM-SPLIT has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-WARM-SPLIT",
+   "classification": "DERIVED",
+   "condition": "WARM-SPLIT",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'WARM-SPLIT': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A020: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A021: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A022: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "claim": "SPLIT100BS_S vs SPLIT100_S: 7.4761 vs 4.5821 tok/s (+63.2%).",
+   "claim_id": "K-BS100",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate only; achieved rate unverified: SPLIT100BS_S sample inferswarm357-pilot-20261213-A020: missing calibration_refs; SPLIT100BS_S sample inferswarm357-pilot-20261213-A021: missing calibration_refs; SPLIT100BS_S sample inferswarm357-pilot-20261213-A022: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 4.582082109747703,
+    "numerator_median": 7.476060585994989,
+    "pct_change": 63.15859050388411,
+    "retention_pct": 163.1585905038841
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A020",
+    "inferswarm357-pilot-20261213-A021",
+    "inferswarm357-pilot-20261213-A022",
+    "inferswarm357-pilot-20261213-A015",
+    "inferswarm357-pilot-20261213-A016",
+    "inferswarm357-pilot-20261213-A017"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "SPLIT0_S vs REF1_S: 6.8284 vs 7.9843 tok/s (-14.5%).",
+   "claim_id": "K-SPLIT0-REF",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; calibration-independent comparison: no shaped split-network condition requires calibration",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 7.984301089768383,
+    "numerator_median": 6.828445918328968,
+    "pct_change": -14.476597994539627,
+    "retention_pct": 85.52340200546037
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A008",
+    "inferswarm357-pilot-20261213-A009",
+    "inferswarm357-pilot-20261213-A010",
+    "inferswarm357-pilot-20261213-A002",
+    "inferswarm357-pilot-20261213-A003",
+    "inferswarm357-pilot-20261213-A004"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": false,
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": []
+   },
+   "claim": "SPLIT100_S vs SPLIT0_S: 4.5821 vs 6.8284 tok/s (-32.9%).",
+   "claim_id": "K-100-UNSHAPED",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate only; achieved rate unverified: SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.828445918328968,
+    "numerator_median": 4.582082109747703,
+    "pct_change": -32.8971457846881,
+    "retention_pct": 67.10285421531191
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm357-pilot-20261213-A015",
+    "inferswarm357-pilot-20261213-A016",
+    "inferswarm357-pilot-20261213-A017",
+    "inferswarm357-pilot-20261213-A008",
+    "inferswarm357-pilot-20261213-A009",
+    "inferswarm357-pilot-20261213-A010"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  }
+ ],
+ "schema_version": 1
+}

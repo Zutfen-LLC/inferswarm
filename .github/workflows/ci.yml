@@ -197,6 +197,9 @@ jobs:
       - name: Check issue 354 evidence correction regressions
         run: python3 -m scripts.ci_unittest tests.test_issue354_evidence_correction -v
 
+      - name: Check issue 357 measurement harness regressions
+        run: python3 -m scripts.ci_unittest tests.test_issue357_measurement_harness -v
+
       - name: Check internal Markdown links
         run: |
           python3 - <<'EOF'
