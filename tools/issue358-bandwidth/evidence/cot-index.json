@@ -1,0 +1,3698 @@
+{
+ "claims": [
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A070",
+    "inferswarm358-bandwidth-20261214-A071",
+    "inferswarm358-bandwidth-20261214-A072"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL069"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 10
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL069",
+      "configured_rate_mbit": 10,
+      "lab01_to_lab02_mbps": 14.884917785851142,
+      "lab02_to_lab01_mbps": 14.465745799686538
+     }
+    ]
+   },
+   "claim": "BE-10 median decode rate is 4.9349 tok/s (range 4.9046--4.9649, n=3).",
+   "claim_id": "C-BE-10",
+   "classification": "DERIVED",
+   "condition": "BE-10",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL069: configured 10 Mbit/s, achieved lab01_to_lab02_mbps=14.884917785851142 Mbit/s, lab02_to_lab01_mbps=14.465745799686538 Mbit/s)",
+   "median": 4.934904303980706,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    4.904568387472113,
+    4.964940819087565
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A070",
+    "inferswarm358-bandwidth-20261214-A071",
+    "inferswarm358-bandwidth-20261214-A072"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A083",
+    "inferswarm358-bandwidth-20261214-A084"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL081"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL081",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 100.0030694460162,
+      "lab02_to_lab01_mbps": 100.21115667846016
+     }
+    ]
+   },
+   "claim": "BE-100 median decode rate is 6.4914 tok/s (range 6.4178--6.5650, n=2).",
+   "claim_id": "C-BE-100",
+   "classification": "DERIVED",
+   "condition": "BE-100",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL081: configured 100 Mbit/s, achieved lab01_to_lab02_mbps=100.0030694460162 Mbit/s, lab02_to_lab01_mbps=100.21115667846016 Mbit/s)",
+   "median": 6.49139907085855,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    6.417843806184784,
+    6.564954335532315
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A084"
+   ],
+   "units": "tok/s",
+   "valid": 2
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL093"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL093",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.606499592331,
+      "lab02_to_lab01_mbps": 962.30349956803
+     }
+    ]
+   },
+   "claim": "BE-1000 median decode rate is 6.7456 tok/s (range 6.6280--6.7599, n=3).",
+   "claim_id": "C-BE-1000",
+   "classification": "DERIVED",
+   "condition": "BE-1000",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL093: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.606499592331 Mbit/s, lab02_to_lab01_mbps=962.30349956803 Mbit/s)",
+   "median": 6.745609571827251,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    6.628008892473391,
+    6.759925743825209
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A098",
+    "inferswarm358-bandwidth-20261214-A099",
+    "inferswarm358-bandwidth-20261214-A100"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL097"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 5,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL097",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 955.2622282369616,
+      "lab02_to_lab01_mbps": 956.8016563739748
+     }
+    ]
+   },
+   "claim": "BE-1000-D5 median decode rate is 6.0838 tok/s (range 5.8363--6.1301, n=3).",
+   "claim_id": "C-BE-1000-D5",
+   "classification": "DERIVED",
+   "condition": "BE-1000-D5",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL097: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=955.2622282369616 Mbit/s, lab02_to_lab01_mbps=956.8016563739748 Mbit/s)",
+   "median": 6.083774149444918,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    5.836299578554323,
+    6.130144127472747
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A098",
+    "inferswarm358-bandwidth-20261214-A099",
+    "inferswarm358-bandwidth-20261214-A100"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A074",
+    "inferswarm358-bandwidth-20261214-A075",
+    "inferswarm358-bandwidth-20261214-A076"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL073"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 25
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL073",
+      "configured_rate_mbit": 25,
+      "lab01_to_lab02_mbps": 26.624809914401,
+      "lab02_to_lab01_mbps": 26.6241338904371
+     }
+    ]
+   },
+   "claim": "BE-25 median decode rate is 5.7688 tok/s (range 5.6428--5.8995, n=3).",
+   "claim_id": "C-BE-25",
+   "classification": "DERIVED",
+   "condition": "BE-25",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL073: configured 25 Mbit/s, achieved lab01_to_lab02_mbps=26.624809914401 Mbit/s, lab02_to_lab01_mbps=26.6241338904371 Mbit/s)",
+   "median": 5.768831916840915,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    5.642774740432363,
+    5.899487896357797
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A074",
+    "inferswarm358-bandwidth-20261214-A075",
+    "inferswarm358-bandwidth-20261214-A076"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A086",
+    "inferswarm358-bandwidth-20261214-A087",
+    "inferswarm358-bandwidth-20261214-A088"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL085"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 250
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL085",
+      "configured_rate_mbit": 250,
+      "lab01_to_lab02_mbps": 243.40671463635252,
+      "lab02_to_lab01_mbps": 244.01532774786585
+     }
+    ]
+   },
+   "claim": "BE-250 median decode rate is 6.7800 tok/s (range 6.7500--7.0268, n=3).",
+   "claim_id": "C-BE-250",
+   "classification": "DERIVED",
+   "condition": "BE-250",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL085: configured 250 Mbit/s, achieved lab01_to_lab02_mbps=243.40671463635252 Mbit/s, lab02_to_lab01_mbps=244.01532774786585 Mbit/s)",
+   "median": 6.780041881287279,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    6.750025553668166,
+    7.026792378584836
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A086",
+    "inferswarm358-bandwidth-20261214-A087",
+    "inferswarm358-bandwidth-20261214-A088"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL077"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 50
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL077",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 53.66997047941706,
+      "lab02_to_lab01_mbps": 53.87746439028388
+     }
+    ]
+   },
+   "claim": "BE-50 median decode rate is 6.1958 tok/s (range 6.0012--6.2094, n=3).",
+   "claim_id": "C-BE-50",
+   "classification": "DERIVED",
+   "condition": "BE-50",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL077: configured 50 Mbit/s, achieved lab01_to_lab02_mbps=53.66997047941706 Mbit/s, lab02_to_lab01_mbps=53.87746439028388 Mbit/s)",
+   "median": 6.195799660883232,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    6.001193380169314,
+    6.209362555710549
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A090",
+    "inferswarm358-bandwidth-20261214-A091",
+    "inferswarm358-bandwidth-20261214-A092"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL089"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 500
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL089",
+      "configured_rate_mbit": 500,
+      "lab01_to_lab02_mbps": 483.4629502518369,
+      "lab02_to_lab01_mbps": 484.05997463703426
+     }
+    ]
+   },
+   "claim": "BE-500 median decode rate is 6.6198 tok/s (range 6.5742--6.7118, n=3).",
+   "claim_id": "C-BE-500",
+   "classification": "DERIVED",
+   "condition": "BE-500",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL089: configured 500 Mbit/s, achieved lab01_to_lab02_mbps=483.4629502518369 Mbit/s, lab02_to_lab01_mbps=484.05997463703426 Mbit/s)",
+   "median": 6.619796406585373,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    6.574163662030385,
+    6.711759748831035
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A090",
+    "inferswarm358-bandwidth-20261214-A091",
+    "inferswarm358-bandwidth-20261214-A092"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A102",
+    "inferswarm358-bandwidth-20261214-A103",
+    "inferswarm358-bandwidth-20261214-A104"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "BE-UNR-CLOSE median decode rate is 6.4557 tok/s (range 6.2966--6.6738, n=3).",
+   "claim_id": "C-BE-UNR-CLOSE",
+   "classification": "DERIVED",
+   "condition": "BE-UNR-CLOSE",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies",
+   "median": 6.455693245131485,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    6.2965784392760975,
+    6.673798096632783
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A102",
+    "inferswarm358-bandwidth-20261214-A103",
+    "inferswarm358-bandwidth-20261214-A104"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "BE-UNR-OPEN median decode rate is 6.6302 tok/s (range 6.5806--6.7165, n=3).",
+   "claim_id": "C-BE-UNR-OPEN",
+   "classification": "DERIVED",
+   "condition": "BE-UNR-OPEN",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies",
+   "median": 6.630153813254036,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    6.58059251655019,
+    6.716457292660032
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL069"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-BE-10': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-BE-10 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-BE-10",
+   "classification": "DERIVED",
+   "condition": "CAL-BE-10",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-BE-10': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL081"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-BE-100': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-BE-100 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-BE-100",
+   "classification": "DERIVED",
+   "condition": "CAL-BE-100",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-BE-100': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL093"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-BE-1000': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-BE-1000 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-BE-1000",
+   "classification": "DERIVED",
+   "condition": "CAL-BE-1000",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-BE-1000': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL097"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-BE-1000-D5': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-BE-1000-D5 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-BE-1000-D5",
+   "classification": "DERIVED",
+   "condition": "CAL-BE-1000-D5",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-BE-1000-D5': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL073"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-BE-25': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-BE-25 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-BE-25",
+   "classification": "DERIVED",
+   "condition": "CAL-BE-25",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-BE-25': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL085"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-BE-250': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-BE-250 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-BE-250",
+   "classification": "DERIVED",
+   "condition": "CAL-BE-250",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-BE-250': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL077"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-BE-50': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-BE-50 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-BE-50",
+   "classification": "DERIVED",
+   "condition": "CAL-BE-50",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-BE-50': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL089"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-BE-500': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-BE-500 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-BE-500",
+   "classification": "DERIVED",
+   "condition": "CAL-BE-500",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-BE-500': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL101"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-BE-UNR-CLOSE': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-BE-UNR-CLOSE has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-BE-UNR-CLOSE",
+   "classification": "DERIVED",
+   "condition": "CAL-BE-UNR-CLOSE",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-BE-UNR-CLOSE': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL060"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-BE-UNR-OPEN': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-BE-UNR-OPEN has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-BE-UNR-OPEN",
+   "classification": "DERIVED",
+   "condition": "CAL-BE-UNR-OPEN",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-BE-UNR-OPEN': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL052"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-DEF-10': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-DEF-10 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-DEF-10",
+   "classification": "DERIVED",
+   "condition": "CAL-DEF-10",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-DEF-10': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL040"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-DEF-100': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-DEF-100 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-DEF-100",
+   "classification": "DERIVED",
+   "condition": "CAL-DEF-100",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-DEF-100': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 2,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL010",
+    "inferswarm358-bandwidth-20261214-CAL024"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-DEF-1000': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-DEF-1000 has no valid decode rate samples (attempted=2).",
+   "claim_id": "C-CAL-DEF-1000",
+   "classification": "DERIVED",
+   "condition": "CAL-DEF-1000",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-DEF-1000': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL028"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-DEF-1000-D5': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-DEF-1000-D5 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-DEF-1000-D5",
+   "classification": "DERIVED",
+   "condition": "CAL-DEF-1000-D5",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-DEF-1000-D5': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL048"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-DEF-25': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-DEF-25 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-DEF-25",
+   "classification": "DERIVED",
+   "condition": "CAL-DEF-25",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-DEF-25': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL036"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-DEF-250': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-DEF-250 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-DEF-250",
+   "classification": "DERIVED",
+   "condition": "CAL-DEF-250",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-DEF-250': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL044"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-DEF-50': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-DEF-50 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-DEF-50",
+   "classification": "DERIVED",
+   "condition": "CAL-DEF-50",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-DEF-50': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL032"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-DEF-500': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-DEF-500 has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-DEF-500",
+   "classification": "DERIVED",
+   "condition": "CAL-DEF-500",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-DEF-500': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL056"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-DEF-UNR-CLOSE': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-DEF-UNR-CLOSE has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-CAL-DEF-UNR-CLOSE",
+   "classification": "DERIVED",
+   "condition": "CAL-DEF-UNR-CLOSE",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-DEF-UNR-CLOSE': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 2,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-CAL001",
+    "inferswarm358-bandwidth-20261214-CAL015"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'CAL-DEF-UNR-OPEN': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "CAL-DEF-UNR-OPEN has no valid decode rate samples (attempted=2).",
+   "claim_id": "C-CAL-DEF-UNR-OPEN",
+   "classification": "DERIVED",
+   "condition": "CAL-DEF-UNR-OPEN",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'CAL-DEF-UNR-OPEN': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A053",
+    "inferswarm358-bandwidth-20261214-A054",
+    "inferswarm358-bandwidth-20261214-A055"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL052"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 10
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL052",
+      "configured_rate_mbit": 10,
+      "lab01_to_lab02_mbps": 15.723294080012796,
+      "lab02_to_lab01_mbps": 13.836188965119039
+     }
+    ]
+   },
+   "claim": "DEF-10 median decode rate is 0.9719 tok/s (range 0.9678--0.9726, n=3).",
+   "claim_id": "C-DEF-10",
+   "classification": "DERIVED",
+   "condition": "DEF-10",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL052: configured 10 Mbit/s, achieved lab01_to_lab02_mbps=15.723294080012796 Mbit/s, lab02_to_lab01_mbps=13.836188965119039 Mbit/s)",
+   "median": 0.9719314077459138,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    0.9677719497936502,
+    0.9725858162252787
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A053",
+    "inferswarm358-bandwidth-20261214-A054",
+    "inferswarm358-bandwidth-20261214-A055"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A041",
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A043"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL040"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL040",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 102.09865125132983,
+      "lab02_to_lab01_mbps": 100.42068298425436
+     }
+    ]
+   },
+   "claim": "DEF-100 median decode rate is 4.1076 tok/s (range 3.9312--4.1099, n=3).",
+   "claim_id": "C-DEF-100",
+   "classification": "DERIVED",
+   "condition": "DEF-100",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL040: configured 100 Mbit/s, achieved lab01_to_lab02_mbps=102.09865125132983 Mbit/s, lab02_to_lab01_mbps=100.42068298425436 Mbit/s)",
+   "median": 4.1076381139525315,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    3.9311654183240483,
+    4.10988448093268
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A041",
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A043"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 6,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A011",
+    "inferswarm358-bandwidth-20261214-A012",
+    "inferswarm358-bandwidth-20261214-A013",
+    "inferswarm358-bandwidth-20261214-A025",
+    "inferswarm358-bandwidth-20261214-A026",
+    "inferswarm358-bandwidth-20261214-A027"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL010",
+     "inferswarm358-bandwidth-20261214-CAL024"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL010",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 961.0229131715498,
+      "lab02_to_lab01_mbps": 962.0732652086028
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL024",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.6234011354153,
+      "lab02_to_lab01_mbps": 961.0286774748274
+     }
+    ]
+   },
+   "claim": "DEF-1000 median decode rate is 5.8509 tok/s (range 4.9891--6.4991, n=6).",
+   "claim_id": "C-DEF-1000",
+   "classification": "DERIVED",
+   "condition": "DEF-1000",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL010: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=961.0229131715498 Mbit/s, lab02_to_lab01_mbps=962.0732652086028 Mbit/s; inferswarm358-bandwidth-20261214-CAL024: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.6234011354153 Mbit/s, lab02_to_lab01_mbps=961.0286774748274 Mbit/s)",
+   "median": 5.850947240524478,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    4.989071557540625,
+    6.4990677448379355
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A011",
+    "inferswarm358-bandwidth-20261214-A012",
+    "inferswarm358-bandwidth-20261214-A013",
+    "inferswarm358-bandwidth-20261214-A025",
+    "inferswarm358-bandwidth-20261214-A026",
+    "inferswarm358-bandwidth-20261214-A027"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A029",
+    "inferswarm358-bandwidth-20261214-A030",
+    "inferswarm358-bandwidth-20261214-A031"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "DEF-1000-D5: no contributing samples to verify"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": []
+   },
+   "claim": "DEF-1000-D5 has no valid decode rate samples (attempted=3).",
+   "claim_id": "C-DEF-1000-D5",
+   "classification": "DERIVED",
+   "condition": "DEF-1000-D5",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; configured rate only; achieved rate unverified (DEF-1000-D5: no contributing samples to verify)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A049",
+    "inferswarm358-bandwidth-20261214-A050",
+    "inferswarm358-bandwidth-20261214-A051"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL048"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 25
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL048",
+      "configured_rate_mbit": 25,
+      "lab01_to_lab02_mbps": 27.46340307707933,
+      "lab02_to_lab01_mbps": 27.673285285170007
+     }
+    ]
+   },
+   "claim": "DEF-25 median decode rate is 1.9664 tok/s (range 1.9169--1.9803, n=3).",
+   "claim_id": "C-DEF-25",
+   "classification": "DERIVED",
+   "condition": "DEF-25",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL048: configured 25 Mbit/s, achieved lab01_to_lab02_mbps=27.46340307707933 Mbit/s, lab02_to_lab01_mbps=27.673285285170007 Mbit/s)",
+   "median": 1.9664269124063558,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    1.9168907375018043,
+    1.9803090017586087
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A049",
+    "inferswarm358-bandwidth-20261214-A050",
+    "inferswarm358-bandwidth-20261214-A051"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A037",
+    "inferswarm358-bandwidth-20261214-A038",
+    "inferswarm358-bandwidth-20261214-A039"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL036"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 250
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL036",
+      "configured_rate_mbit": 250,
+      "lab01_to_lab02_mbps": 244.02898815565888,
+      "lab02_to_lab01_mbps": 244.4435901613943
+     }
+    ]
+   },
+   "claim": "DEF-250 median decode rate is 5.2780 tok/s (range 5.1739--5.3150, n=3).",
+   "claim_id": "C-DEF-250",
+   "classification": "DERIVED",
+   "condition": "DEF-250",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL036: configured 250 Mbit/s, achieved lab01_to_lab02_mbps=244.02898815565888 Mbit/s, lab02_to_lab01_mbps=244.4435901613943 Mbit/s)",
+   "median": 5.278042238412686,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    5.173886099279154,
+    5.315032523358935
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A037",
+    "inferswarm358-bandwidth-20261214-A038",
+    "inferswarm358-bandwidth-20261214-A039"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A045",
+    "inferswarm358-bandwidth-20261214-A046",
+    "inferswarm358-bandwidth-20261214-A047"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL044"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 50
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL044",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 54.087050261905716,
+      "lab02_to_lab01_mbps": 53.669315922566454
+     }
+    ]
+   },
+   "claim": "DEF-50 median decode rate is 3.0053 tok/s (range 2.9993--3.0113, n=2).",
+   "claim_id": "C-DEF-50",
+   "classification": "DERIVED",
+   "condition": "DEF-50",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL044: configured 50 Mbit/s, achieved lab01_to_lab02_mbps=54.087050261905716 Mbit/s, lab02_to_lab01_mbps=53.669315922566454 Mbit/s)",
+   "median": 3.0052863035882007,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    2.9992513297395003,
+    3.011321277436901
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A046",
+    "inferswarm358-bandwidth-20261214-A047"
+   ],
+   "units": "tok/s",
+   "valid": 2
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A033",
+    "inferswarm358-bandwidth-20261214-A034",
+    "inferswarm358-bandwidth-20261214-A035"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL032"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 500
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL032",
+      "configured_rate_mbit": 500,
+      "lab01_to_lab02_mbps": 483.68788471301315,
+      "lab02_to_lab01_mbps": 483.8745192222142
+     }
+    ]
+   },
+   "claim": "DEF-500 median decode rate is 5.8076 tok/s (range 5.5445--5.8823, n=3).",
+   "claim_id": "C-DEF-500",
+   "classification": "DERIVED",
+   "condition": "DEF-500",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL032: configured 500 Mbit/s, achieved lab01_to_lab02_mbps=483.68788471301315 Mbit/s, lab02_to_lab01_mbps=483.8745192222142 Mbit/s)",
+   "median": 5.80760885256583,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    5.544467598219363,
+    5.88227440100473
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A033",
+    "inferswarm358-bandwidth-20261214-A034",
+    "inferswarm358-bandwidth-20261214-A035"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A057",
+    "inferswarm358-bandwidth-20261214-A058",
+    "inferswarm358-bandwidth-20261214-A059"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DEF-UNR-CLOSE median decode rate is 6.0572 tok/s (range 6.0529--6.1813, n=3).",
+   "claim_id": "C-DEF-UNR-CLOSE",
+   "classification": "DERIVED",
+   "condition": "DEF-UNR-CLOSE",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies",
+   "median": 6.057189095059795,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    6.052915160803858,
+    6.181345366875603
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A057",
+    "inferswarm358-bandwidth-20261214-A058",
+    "inferswarm358-bandwidth-20261214-A059"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": true,
+   "attempted": 6,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A003",
+    "inferswarm358-bandwidth-20261214-A004",
+    "inferswarm358-bandwidth-20261214-A005",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DEF-UNR-OPEN median decode rate is 6.6268 tok/s (range 6.4918--6.9210, n=3).",
+   "claim_id": "C-DEF-UNR-OPEN",
+   "classification": "DERIVED",
+   "condition": "DEF-UNR-OPEN",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "small-n screen; same-host limitation applies",
+   "median": 6.626754669968685,
+   "median_null_reason": null,
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": [
+    6.4918410438715535,
+    6.920973251427094
+   ],
+   "range_null_reason": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 3
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 2,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A065",
+    "inferswarm358-bandwidth-20261214-A066"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'DIAG-BE-1TOK': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DIAG-BE-1TOK has no valid decode rate samples (attempted=2).",
+   "claim_id": "C-DIAG-BE-1TOK",
+   "classification": "DERIVED",
+   "condition": "DIAG-BE-1TOK",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'DIAG-BE-1TOK': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 2,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A067",
+    "inferswarm358-bandwidth-20261214-A068"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'DIAG-BE-64TOK': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DIAG-BE-64TOK has no valid decode rate samples (attempted=2).",
+   "claim_id": "C-DIAG-BE-64TOK",
+   "classification": "DERIVED",
+   "condition": "DIAG-BE-64TOK",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'DIAG-BE-64TOK': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 4,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A006",
+    "inferswarm358-bandwidth-20261214-A007",
+    "inferswarm358-bandwidth-20261214-A020",
+    "inferswarm358-bandwidth-20261214-A021"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'DIAG-DEF-1TOK': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DIAG-DEF-1TOK has no valid decode rate samples (attempted=4).",
+   "claim_id": "C-DIAG-DEF-1TOK",
+   "classification": "DERIVED",
+   "condition": "DIAG-DEF-1TOK",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'DIAG-DEF-1TOK': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 4,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A008",
+    "inferswarm358-bandwidth-20261214-A009",
+    "inferswarm358-bandwidth-20261214-A022",
+    "inferswarm358-bandwidth-20261214-A023"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'DIAG-DEF-64TOK': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DIAG-DEF-64TOK has no valid decode rate samples (attempted=4).",
+   "claim_id": "C-DIAG-DEF-64TOK",
+   "classification": "DERIVED",
+   "condition": "DIAG-DEF-64TOK",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'DIAG-DEF-64TOK': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 1,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A061"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'WARM-BE-OPEN': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "WARM-BE-OPEN has no valid decode rate samples (attempted=1).",
+   "claim_id": "C-WARM-BE-OPEN",
+   "classification": "DERIVED",
+   "condition": "WARM-BE-OPEN",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'WARM-BE-OPEN': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": false,
+   "attempted": 2,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A002",
+    "inferswarm358-bandwidth-20261214-A016"
+   ],
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "unknown participating condition 'WARM-DEF-OPEN': condition not found in manifest conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "WARM-DEF-OPEN has no valid decode rate samples (attempted=2).",
+   "claim_id": "C-WARM-DEF-OPEN",
+   "classification": "DERIVED",
+   "condition": "WARM-DEF-OPEN",
+   "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
+   "formula": "median of decode_tok_s over valid sample attempts in condition",
+   "limitations": "no valid samples; calibration eligibility not established (unknown participating condition 'WARM-DEF-OPEN': condition not found in manifest conditions)",
+   "median": null,
+   "median_null_reason": "no valid samples",
+   "metric": "decode rate",
+   "missing": 0,
+   "point_estimate": null,
+   "range": null,
+   "range_null_reason": "no valid samples",
+   "source_ids": [],
+   "units": "tok/s",
+   "valid": 0
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL010",
+     "inferswarm358-bandwidth-20261214-CAL024"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL010",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 961.0229131715498,
+      "lab02_to_lab01_mbps": 962.0732652086028
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL024",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.6234011354153,
+      "lab02_to_lab01_mbps": 961.0286774748274
+     }
+    ]
+   },
+   "claim": "DEF-1000 retention vs DEF-UNR-OPEN: 5.8509 vs 6.6268 tok/s (-11.7%).",
+   "claim_id": "R-DEF-1000",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=6/3); ratio uncertainty not quantified (no CI); per-condition ranges overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL010: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=961.0229131715498 Mbit/s, lab02_to_lab01_mbps=962.0732652086028 Mbit/s; inferswarm358-bandwidth-20261214-CAL024: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.6234011354153 Mbit/s, lab02_to_lab01_mbps=961.0286774748274 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL010, inferswarm358-bandwidth-20261214-CAL024",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 5.850947240524478,
+    "pct_change": -11.707200101431745,
+    "retention_pct": 88.29279989856826
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A011",
+    "inferswarm358-bandwidth-20261214-A012",
+    "inferswarm358-bandwidth-20261214-A013",
+    "inferswarm358-bandwidth-20261214-A025",
+    "inferswarm358-bandwidth-20261214-A026",
+    "inferswarm358-bandwidth-20261214-A027",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 9
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL032"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 500
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL032",
+      "configured_rate_mbit": 500,
+      "lab01_to_lab02_mbps": 483.68788471301315,
+      "lab02_to_lab01_mbps": 483.8745192222142
+     }
+    ]
+   },
+   "claim": "DEF-500 retention vs DEF-UNR-OPEN: 5.8076 vs 6.6268 tok/s (-12.4%).",
+   "claim_id": "R-DEF-500",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL032: configured 500 Mbit/s, achieved lab01_to_lab02_mbps=483.68788471301315 Mbit/s, lab02_to_lab01_mbps=483.8745192222142 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL032",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 5.80760885256583,
+    "pct_change": -12.361191234603623,
+    "retention_pct": 87.63880876539638
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A033",
+    "inferswarm358-bandwidth-20261214-A034",
+    "inferswarm358-bandwidth-20261214-A035",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL036"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 250
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL036",
+      "configured_rate_mbit": 250,
+      "lab01_to_lab02_mbps": 244.02898815565888,
+      "lab02_to_lab01_mbps": 244.4435901613943
+     }
+    ]
+   },
+   "claim": "DEF-250 retention vs DEF-UNR-OPEN: 5.2780 vs 6.6268 tok/s (-20.4%).",
+   "claim_id": "R-DEF-250",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL036: configured 250 Mbit/s, achieved lab01_to_lab02_mbps=244.02898815565888 Mbit/s, lab02_to_lab01_mbps=244.4435901613943 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL036",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 5.278042238412686,
+    "pct_change": -20.352533007870836,
+    "retention_pct": 79.64746699212915
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A037",
+    "inferswarm358-bandwidth-20261214-A038",
+    "inferswarm358-bandwidth-20261214-A039",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL040"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL040",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 102.09865125132983,
+      "lab02_to_lab01_mbps": 100.42068298425436
+     }
+    ]
+   },
+   "claim": "DEF-100 retention vs DEF-UNR-OPEN: 4.1076 vs 6.6268 tok/s (-38.0%).",
+   "claim_id": "R-DEF-100",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL040: configured 100 Mbit/s, achieved lab01_to_lab02_mbps=102.09865125132983 Mbit/s, lab02_to_lab01_mbps=100.42068298425436 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL040",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 4.1076381139525315,
+    "pct_change": -38.01433252738867,
+    "retention_pct": 61.985667472611325
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A041",
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A043",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL044"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 50
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL044",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 54.087050261905716,
+      "lab02_to_lab01_mbps": 53.669315922566454
+     }
+    ]
+   },
+   "claim": "DEF-50 retention vs DEF-UNR-OPEN: 3.0053 vs 6.6268 tok/s (-54.6%).",
+   "claim_id": "R-DEF-50",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=2/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL044: configured 50 Mbit/s, achieved lab01_to_lab02_mbps=54.087050261905716 Mbit/s, lab02_to_lab01_mbps=53.669315922566454 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL044",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 3.0052863035882007,
+    "pct_change": -54.649199294978544,
+    "retention_pct": 45.350800705021456
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A046",
+    "inferswarm358-bandwidth-20261214-A047",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 5
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL048"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 25
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL048",
+      "configured_rate_mbit": 25,
+      "lab01_to_lab02_mbps": 27.46340307707933,
+      "lab02_to_lab01_mbps": 27.673285285170007
+     }
+    ]
+   },
+   "claim": "DEF-25 retention vs DEF-UNR-OPEN: 1.9664 vs 6.6268 tok/s (-70.3%).",
+   "claim_id": "R-DEF-25",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL048: configured 25 Mbit/s, achieved lab01_to_lab02_mbps=27.46340307707933 Mbit/s, lab02_to_lab01_mbps=27.673285285170007 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL048",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 1.9664269124063558,
+    "pct_change": -70.32594368827527,
+    "retention_pct": 29.674056311724726
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A049",
+    "inferswarm358-bandwidth-20261214-A050",
+    "inferswarm358-bandwidth-20261214-A051",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL052"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 10
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL052",
+      "configured_rate_mbit": 10,
+      "lab01_to_lab02_mbps": 15.723294080012796,
+      "lab02_to_lab01_mbps": 13.836188965119039
+     }
+    ]
+   },
+   "claim": "DEF-10 retention vs DEF-UNR-OPEN: 0.9719 vs 6.6268 tok/s (-85.3%).",
+   "claim_id": "R-DEF-10",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL052: configured 10 Mbit/s, achieved lab01_to_lab02_mbps=15.723294080012796 Mbit/s, lab02_to_lab01_mbps=13.836188965119039 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL052",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 0.9719314077459138,
+    "pct_change": -85.33322182348866,
+    "retention_pct": 14.66677817651135
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A053",
+    "inferswarm358-bandwidth-20261214-A054",
+    "inferswarm358-bandwidth-20261214-A055",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": false,
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "DEF-1000-D5: no contributing samples to verify"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": []
+   },
+   "claim": "DEF-1000-D5 retention vs DEF-UNR-OPEN: unavailable (null median on one side)",
+   "claim_id": "R-DEF-1000-D5",
+   "median_null_reason": "null median on numerator or denominator"
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL093"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL093",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.606499592331,
+      "lab02_to_lab01_mbps": 962.30349956803
+     }
+    ]
+   },
+   "claim": "BE-1000 retention vs BE-UNR-OPEN: 6.7456 vs 6.6302 tok/s (+1.7%).",
+   "claim_id": "R-BE-1000",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL093: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.606499592331 Mbit/s, lab02_to_lab01_mbps=962.30349956803 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL093",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.745609571827251,
+    "pct_change": 1.7413737573088177,
+    "retention_pct": 101.74137375730882
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL089"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 500
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL089",
+      "configured_rate_mbit": 500,
+      "lab01_to_lab02_mbps": 483.4629502518369,
+      "lab02_to_lab01_mbps": 484.05997463703426
+     }
+    ]
+   },
+   "claim": "BE-500 retention vs BE-UNR-OPEN: 6.6198 vs 6.6302 tok/s (-0.2%).",
+   "claim_id": "R-BE-500",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL089: configured 500 Mbit/s, achieved lab01_to_lab02_mbps=483.4629502518369 Mbit/s, lab02_to_lab01_mbps=484.05997463703426 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL089",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.619796406585373,
+    "pct_change": -0.15621668758207743,
+    "retention_pct": 99.84378331241793
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A090",
+    "inferswarm358-bandwidth-20261214-A091",
+    "inferswarm358-bandwidth-20261214-A092",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL085"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 250
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL085",
+      "configured_rate_mbit": 250,
+      "lab01_to_lab02_mbps": 243.40671463635252,
+      "lab02_to_lab01_mbps": 244.01532774786585
+     }
+    ]
+   },
+   "claim": "BE-250 retention vs BE-UNR-OPEN: 6.7800 vs 6.6302 tok/s (+2.3%).",
+   "claim_id": "R-BE-250",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL085: configured 250 Mbit/s, achieved lab01_to_lab02_mbps=243.40671463635252 Mbit/s, lab02_to_lab01_mbps=244.01532774786585 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL085",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.780041881287279,
+    "pct_change": 2.260702726588475,
+    "retention_pct": 102.26070272658848
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A086",
+    "inferswarm358-bandwidth-20261214-A087",
+    "inferswarm358-bandwidth-20261214-A088",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL081"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL081",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 100.0030694460162,
+      "lab02_to_lab01_mbps": 100.21115667846016
+     }
+    ]
+   },
+   "claim": "BE-100 retention vs BE-UNR-OPEN: 6.4914 vs 6.6302 tok/s (-2.1%).",
+   "claim_id": "R-BE-100",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=2/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL081: configured 100 Mbit/s, achieved lab01_to_lab02_mbps=100.0030694460162 Mbit/s, lab02_to_lab01_mbps=100.21115667846016 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL081",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.49139907085855,
+    "pct_change": -2.0927831586366485,
+    "retention_pct": 97.90721684136335
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A084",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 5
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL077"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 50
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL077",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 53.66997047941706,
+      "lab02_to_lab01_mbps": 53.87746439028388
+     }
+    ]
+   },
+   "claim": "BE-50 retention vs BE-UNR-OPEN: 6.1958 vs 6.6302 tok/s (-6.6%).",
+   "claim_id": "R-BE-50",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL077: configured 50 Mbit/s, achieved lab01_to_lab02_mbps=53.66997047941706 Mbit/s, lab02_to_lab01_mbps=53.87746439028388 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL077",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.195799660883232,
+    "pct_change": -6.551192696352029,
+    "retention_pct": 93.44880730364798
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL073"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 25
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL073",
+      "configured_rate_mbit": 25,
+      "lab01_to_lab02_mbps": 26.624809914401,
+      "lab02_to_lab01_mbps": 26.6241338904371
+     }
+    ]
+   },
+   "claim": "BE-25 retention vs BE-UNR-OPEN: 5.7688 vs 6.6302 tok/s (-13.0%).",
+   "claim_id": "R-BE-25",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL073: configured 25 Mbit/s, achieved lab01_to_lab02_mbps=26.624809914401 Mbit/s, lab02_to_lab01_mbps=26.6241338904371 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL073",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 5.768831916840915,
+    "pct_change": -12.99097910355099,
+    "retention_pct": 87.009020896449
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A074",
+    "inferswarm358-bandwidth-20261214-A075",
+    "inferswarm358-bandwidth-20261214-A076",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL069"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 10
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL069",
+      "configured_rate_mbit": 10,
+      "lab01_to_lab02_mbps": 14.884917785851142,
+      "lab02_to_lab01_mbps": 14.465745799686538
+     }
+    ]
+   },
+   "claim": "BE-10 retention vs BE-UNR-OPEN: 4.9349 vs 6.6302 tok/s (-25.6%).",
+   "claim_id": "R-BE-10",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL069: configured 10 Mbit/s, achieved lab01_to_lab02_mbps=14.884917785851142 Mbit/s, lab02_to_lab01_mbps=14.465745799686538 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL069",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 4.934904303980706,
+    "pct_change": -25.56878101205487,
+    "retention_pct": 74.43121898794513
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A070",
+    "inferswarm358-bandwidth-20261214-A071",
+    "inferswarm358-bandwidth-20261214-A072",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL097"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 5,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL097",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 955.2622282369616,
+      "lab02_to_lab01_mbps": 956.8016563739748
+     }
+    ]
+   },
+   "claim": "BE-1000-D5 retention vs BE-UNR-OPEN: 6.0838 vs 6.6302 tok/s (-8.2%).",
+   "claim_id": "R-BE-1000-D5",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL097: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=955.2622282369616 Mbit/s, lab02_to_lab01_mbps=956.8016563739748 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL097",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.083774149444918,
+    "pct_change": -8.24082938644463,
+    "retention_pct": 91.75917061355537
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A098",
+    "inferswarm358-bandwidth-20261214-A099",
+    "inferswarm358-bandwidth-20261214-A100",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DEF-UNR-CLOSE drift vs DEF-UNR-OPEN: 6.0572 vs 6.6268 tok/s (-8.6%).",
+   "claim_id": "DRIFT-DEF",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; calibration-independent comparison: no shaped split-network condition requires calibration",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 6.057189095059795,
+    "pct_change": -8.594939805000834,
+    "retention_pct": 91.40506019499917
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A057",
+    "inferswarm358-bandwidth-20261214-A058",
+    "inferswarm358-bandwidth-20261214-A059",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "BE-UNR-CLOSE drift vs BE-UNR-OPEN: 6.4557 vs 6.6302 tok/s (-2.6%).",
+   "claim_id": "DRIFT-BE",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges overlap; calibration-independent comparison: no shaped split-network condition requires calibration",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.455693245131485,
+    "pct_change": -2.6313200724513286,
+    "retention_pct": 97.36867992754868
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A102",
+    "inferswarm358-bandwidth-20261214-A103",
+    "inferswarm358-bandwidth-20261214-A104",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL093",
+     "inferswarm358-bandwidth-20261214-CAL010",
+     "inferswarm358-bandwidth-20261214-CAL024"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL093",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.606499592331,
+      "lab02_to_lab01_mbps": 962.30349956803
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL010",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 961.0229131715498,
+      "lab02_to_lab01_mbps": 962.0732652086028
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL024",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.6234011354153,
+      "lab02_to_lab01_mbps": 961.0286774748274
+     }
+    ]
+   },
+   "claim": "BE-1000 vs DEF-1000 (backend sampling at Gigabit): 6.7456 vs 5.8509 tok/s (+15.3%).",
+   "claim_id": "K-BE-1000",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/6); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL093: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.606499592331 Mbit/s, lab02_to_lab01_mbps=962.30349956803 Mbit/s; inferswarm358-bandwidth-20261214-CAL010: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=961.0229131715498 Mbit/s, lab02_to_lab01_mbps=962.0732652086028 Mbit/s; inferswarm358-bandwidth-20261214-CAL024: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.6234011354153 Mbit/s, lab02_to_lab01_mbps=961.0286774748274 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL093, inferswarm358-bandwidth-20261214-CAL010, inferswarm358-bandwidth-20261214-CAL024",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 5.850947240524478,
+    "numerator_median": 6.745609571827251,
+    "pct_change": 15.290897260296875,
+    "retention_pct": 115.29089726029687
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096",
+    "inferswarm358-bandwidth-20261214-A011",
+    "inferswarm358-bandwidth-20261214-A012",
+    "inferswarm358-bandwidth-20261214-A013",
+    "inferswarm358-bandwidth-20261214-A025",
+    "inferswarm358-bandwidth-20261214-A026",
+    "inferswarm358-bandwidth-20261214-A027"
+   ],
+   "units": "tok/s",
+   "valid": 9
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL089",
+     "inferswarm358-bandwidth-20261214-CAL032"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 500
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL089",
+      "configured_rate_mbit": 500,
+      "lab01_to_lab02_mbps": 483.4629502518369,
+      "lab02_to_lab01_mbps": 484.05997463703426
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL032",
+      "configured_rate_mbit": 500,
+      "lab01_to_lab02_mbps": 483.68788471301315,
+      "lab02_to_lab01_mbps": 483.8745192222142
+     }
+    ]
+   },
+   "claim": "BE-500 vs DEF-500: 6.6198 vs 5.8076 tok/s (+14.0%).",
+   "claim_id": "K-BE-500",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL089: configured 500 Mbit/s, achieved lab01_to_lab02_mbps=483.4629502518369 Mbit/s, lab02_to_lab01_mbps=484.05997463703426 Mbit/s; inferswarm358-bandwidth-20261214-CAL032: configured 500 Mbit/s, achieved lab01_to_lab02_mbps=483.68788471301315 Mbit/s, lab02_to_lab01_mbps=483.8745192222142 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL089, inferswarm358-bandwidth-20261214-CAL032",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 5.80760885256583,
+    "numerator_median": 6.619796406585373,
+    "pct_change": 13.984887320032158,
+    "retention_pct": 113.98488732003217
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A090",
+    "inferswarm358-bandwidth-20261214-A091",
+    "inferswarm358-bandwidth-20261214-A092",
+    "inferswarm358-bandwidth-20261214-A033",
+    "inferswarm358-bandwidth-20261214-A034",
+    "inferswarm358-bandwidth-20261214-A035"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL085",
+     "inferswarm358-bandwidth-20261214-CAL036"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 250
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL085",
+      "configured_rate_mbit": 250,
+      "lab01_to_lab02_mbps": 243.40671463635252,
+      "lab02_to_lab01_mbps": 244.01532774786585
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL036",
+      "configured_rate_mbit": 250,
+      "lab01_to_lab02_mbps": 244.02898815565888,
+      "lab02_to_lab01_mbps": 244.4435901613943
+     }
+    ]
+   },
+   "claim": "BE-250 vs DEF-250: 6.7800 vs 5.2780 tok/s (+28.5%).",
+   "claim_id": "K-BE-250",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL085: configured 250 Mbit/s, achieved lab01_to_lab02_mbps=243.40671463635252 Mbit/s, lab02_to_lab01_mbps=244.01532774786585 Mbit/s; inferswarm358-bandwidth-20261214-CAL036: configured 250 Mbit/s, achieved lab01_to_lab02_mbps=244.02898815565888 Mbit/s, lab02_to_lab01_mbps=244.4435901613943 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL085, inferswarm358-bandwidth-20261214-CAL036",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 5.278042238412686,
+    "numerator_median": 6.780041881287279,
+    "pct_change": 28.457514643276202,
+    "retention_pct": 128.4575146432762
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A086",
+    "inferswarm358-bandwidth-20261214-A087",
+    "inferswarm358-bandwidth-20261214-A088",
+    "inferswarm358-bandwidth-20261214-A037",
+    "inferswarm358-bandwidth-20261214-A038",
+    "inferswarm358-bandwidth-20261214-A039"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL081",
+     "inferswarm358-bandwidth-20261214-CAL040"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL081",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 100.0030694460162,
+      "lab02_to_lab01_mbps": 100.21115667846016
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL040",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 102.09865125132983,
+      "lab02_to_lab01_mbps": 100.42068298425436
+     }
+    ]
+   },
+   "claim": "BE-100 vs DEF-100 (replication of prior ~60-63% configured-100Mbps uplift): 6.4914 vs 4.1076 tok/s (+58.0%).",
+   "claim_id": "K-BE-100",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=2/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL081: configured 100 Mbit/s, achieved lab01_to_lab02_mbps=100.0030694460162 Mbit/s, lab02_to_lab01_mbps=100.21115667846016 Mbit/s; inferswarm358-bandwidth-20261214-CAL040: configured 100 Mbit/s, achieved lab01_to_lab02_mbps=102.09865125132983 Mbit/s, lab02_to_lab01_mbps=100.42068298425436 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL081, inferswarm358-bandwidth-20261214-CAL040",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 4.1076381139525315,
+    "numerator_median": 6.49139907085855,
+    "pct_change": 58.03239941729602,
+    "retention_pct": 158.032399417296
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A084",
+    "inferswarm358-bandwidth-20261214-A041",
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A043"
+   ],
+   "units": "tok/s",
+   "valid": 5
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL077",
+     "inferswarm358-bandwidth-20261214-CAL044"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 50
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL077",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 53.66997047941706,
+      "lab02_to_lab01_mbps": 53.87746439028388
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL044",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 54.087050261905716,
+      "lab02_to_lab01_mbps": 53.669315922566454
+     }
+    ]
+   },
+   "claim": "BE-50 vs DEF-50: 6.1958 vs 3.0053 tok/s (+106.2%).",
+   "claim_id": "K-BE-50",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/2); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL077: configured 50 Mbit/s, achieved lab01_to_lab02_mbps=53.66997047941706 Mbit/s, lab02_to_lab01_mbps=53.87746439028388 Mbit/s; inferswarm358-bandwidth-20261214-CAL044: configured 50 Mbit/s, achieved lab01_to_lab02_mbps=54.087050261905716 Mbit/s, lab02_to_lab01_mbps=53.669315922566454 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL077, inferswarm358-bandwidth-20261214-CAL044",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 3.0052863035882007,
+    "numerator_median": 6.195799660883232,
+    "pct_change": 106.16337463374707,
+    "retention_pct": 206.16337463374708
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080",
+    "inferswarm358-bandwidth-20261214-A046",
+    "inferswarm358-bandwidth-20261214-A047"
+   ],
+   "units": "tok/s",
+   "valid": 5
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL073",
+     "inferswarm358-bandwidth-20261214-CAL048"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 25
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL073",
+      "configured_rate_mbit": 25,
+      "lab01_to_lab02_mbps": 26.624809914401,
+      "lab02_to_lab01_mbps": 26.6241338904371
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL048",
+      "configured_rate_mbit": 25,
+      "lab01_to_lab02_mbps": 27.46340307707933,
+      "lab02_to_lab01_mbps": 27.673285285170007
+     }
+    ]
+   },
+   "claim": "BE-25 vs DEF-25: 5.7688 vs 1.9664 tok/s (+193.4%).",
+   "claim_id": "K-BE-25",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL073: configured 25 Mbit/s, achieved lab01_to_lab02_mbps=26.624809914401 Mbit/s, lab02_to_lab01_mbps=26.6241338904371 Mbit/s; inferswarm358-bandwidth-20261214-CAL048: configured 25 Mbit/s, achieved lab01_to_lab02_mbps=27.46340307707933 Mbit/s, lab02_to_lab01_mbps=27.673285285170007 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL073, inferswarm358-bandwidth-20261214-CAL048",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 1.9664269124063558,
+    "numerator_median": 5.768831916840915,
+    "pct_change": 193.36620041379925,
+    "retention_pct": 293.3662004137993
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A074",
+    "inferswarm358-bandwidth-20261214-A075",
+    "inferswarm358-bandwidth-20261214-A076",
+    "inferswarm358-bandwidth-20261214-A049",
+    "inferswarm358-bandwidth-20261214-A050",
+    "inferswarm358-bandwidth-20261214-A051"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL069",
+     "inferswarm358-bandwidth-20261214-CAL052"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 10
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL069",
+      "configured_rate_mbit": 10,
+      "lab01_to_lab02_mbps": 14.884917785851142,
+      "lab02_to_lab01_mbps": 14.465745799686538
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL052",
+      "configured_rate_mbit": 10,
+      "lab01_to_lab02_mbps": 15.723294080012796,
+      "lab02_to_lab01_mbps": 13.836188965119039
+     }
+    ]
+   },
+   "claim": "BE-10 vs DEF-10: 4.9349 vs 0.9719 tok/s (+407.7%).",
+   "claim_id": "K-BE-10",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL069: configured 10 Mbit/s, achieved lab01_to_lab02_mbps=14.884917785851142 Mbit/s, lab02_to_lab01_mbps=14.465745799686538 Mbit/s; inferswarm358-bandwidth-20261214-CAL052: configured 10 Mbit/s, achieved lab01_to_lab02_mbps=15.723294080012796 Mbit/s, lab02_to_lab01_mbps=13.836188965119039 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL069, inferswarm358-bandwidth-20261214-CAL052",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 0.9719314077459138,
+    "numerator_median": 4.934904303980706,
+    "pct_change": 407.74203453571363,
+    "retention_pct": 507.7420345357137
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A070",
+    "inferswarm358-bandwidth-20261214-A071",
+    "inferswarm358-bandwidth-20261214-A072",
+    "inferswarm358-bandwidth-20261214-A053",
+    "inferswarm358-bandwidth-20261214-A054",
+    "inferswarm358-bandwidth-20261214-A055"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": false,
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL097"
+    ],
+    "reasons": [
+     "DEF-1000-D5: no contributing samples to verify"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 5,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL097",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 955.2622282369616,
+      "lab02_to_lab01_mbps": 956.8016563739748
+     }
+    ]
+   },
+   "claim": "BE-1000-D5 vs DEF-1000-D5: unavailable (null median on one side)",
+   "claim_id": "K-BE-1000-D5",
+   "median_null_reason": "null median on numerator or denominator"
+  },
+  {
+   "approved_for_narration": false,
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL010",
+     "inferswarm358-bandwidth-20261214-CAL024"
+    ],
+    "reasons": [
+     "DEF-1000-D5: no contributing samples to verify"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     },
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL010",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 961.0229131715498,
+      "lab02_to_lab01_mbps": 962.0732652086028
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL024",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.6234011354153,
+      "lab02_to_lab01_mbps": 961.0286774748274
+     }
+    ]
+   },
+   "claim": "DEF-1000-D5 vs DEF-1000 (matched +5ms RTT effect, default): unavailable (null median on one side)",
+   "claim_id": "K-LAT-DEF",
+   "median_null_reason": "null median on numerator or denominator"
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL097",
+     "inferswarm358-bandwidth-20261214-CAL093"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     },
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 5,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL097",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 955.2622282369616,
+      "lab02_to_lab01_mbps": 956.8016563739748
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL093",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.606499592331,
+      "lab02_to_lab01_mbps": 962.30349956803
+     }
+    ]
+   },
+   "claim": "BE-1000-D5 vs BE-1000 (matched +5ms RTT effect, backend): 6.0838 vs 6.7456 tok/s (-9.8%).",
+   "claim_id": "K-LAT-BE",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL097: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=955.2622282369616 Mbit/s, lab02_to_lab01_mbps=956.8016563739748 Mbit/s; inferswarm358-bandwidth-20261214-CAL093: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.606499592331 Mbit/s, lab02_to_lab01_mbps=962.30349956803 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL097, inferswarm358-bandwidth-20261214-CAL093",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.745609571827251,
+    "numerator_median": 6.083774149444918,
+    "pct_change": -9.811350854731657,
+    "retention_pct": 90.18864914526834
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A098",
+    "inferswarm358-bandwidth-20261214-A099",
+    "inferswarm358-bandwidth-20261214-A100",
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  {
+   "approved_for_narration": false,
+   "calibration": {
+    "eligible": false,
+    "reasons": [
+     "no tested rate retained >= 90.0% for this mode"
+    ]
+   },
+   "claim": "No tested rate retained >= 90% for DEF",
+   "claim_id": "THR-DEF-90",
+   "classification": "DERIVED",
+   "formula": "retention = 100 * median(profile) / median(same-mode unrestricted opening); lowest tested rate with retention >= threshold (no interpolation)",
+   "limitations": "no tested rate retained >= 90.0% for this mode",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ]
+  },
+  {
+   "approved_for_narration": false,
+   "calibration": {
+    "eligible": false,
+    "reasons": [
+     "no tested rate retained >= 95.0% for this mode"
+    ]
+   },
+   "claim": "No tested rate retained >= 95% for DEF",
+   "claim_id": "THR-DEF-95",
+   "classification": "DERIVED",
+   "formula": "retention = 100 * median(profile) / median(same-mode unrestricted opening); lowest tested rate with retention >= threshold (no interpolation)",
+   "limitations": "no tested rate retained >= 95.0% for this mode",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ]
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL077"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 50
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL077",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 53.66997047941706,
+      "lab02_to_lab01_mbps": 53.87746439028388
+     }
+    ]
+   },
+   "claim": "Lowest tested rate retaining >= 90% for BE: 50 Mbit/s (retention 93.45%, denominator BE-UNR-OPEN)",
+   "claim_id": "THR-BE-90",
+   "classification": "DERIVED",
+   "formula": "retention = 100 * median(profile) / median(same-mode unrestricted opening); lowest tested rate with retention >= threshold (no interpolation)",
+   "limitations": "all contributing shaped samples reference prior verified calibrations",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ]
+  },
+  {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL081"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL081",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 100.0030694460162,
+      "lab02_to_lab01_mbps": 100.21115667846016
+     }
+    ]
+   },
+   "claim": "Lowest tested rate retaining >= 95% for BE: 100 Mbit/s (retention 97.91%, denominator BE-UNR-OPEN)",
+   "claim_id": "THR-BE-95",
+   "classification": "DERIVED",
+   "formula": "retention = 100 * median(profile) / median(same-mode unrestricted opening); lowest tested rate with retention >= threshold (no interpolation)",
+   "limitations": "all contributing shaped samples reference prior verified calibrations",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A084",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ]
+  }
+ ],
+ "demonstrations": [
+  {
+   "attempt_ids": [
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A082"
+   ],
+   "footage_status": "unavailable_pickup_listed",
+   "note": "No fabricated footage; see pickup_list for required captures.",
+   "protected_intervals": "from before Enter through completion; priming/server load logged separately and excluded from waits",
+   "run_id": "inferswarm358-bandwidth-20261214"
+  }
+ ],
+ "pickup_list": [
+  "Median-selected DEF-100 attempt inferswarm358-bandwidth-20261214-A042: capture a fresh matched 100 Mbps default-sampling run uninterrupted from before Enter through completion (not a reenactment of a past run).",
+  "Median-selected BE-100 attempt inferswarm358-bandwidth-20261214-A082: capture the matched backend-sampling 100 Mbps run the same way.",
+  "Capture unrestricted-opening and 10 Mbps runs for both modes if footage is reshot; keep all waits intact and reconcile against the ledger timecodes.",
+  "No footage was recorded during the timed campaign; do not label reconstructions as measurements."
+ ],
+ "representative_100mbps": {
+  "BE-100": {
+   "attempt_id": "inferswarm358-bandwidth-20261214-A082",
+   "condition_median": 6.49139907085855,
+   "decode_tok_s": 6.417843806184784,
+   "selection_rule": "attempt whose decode_tok_s is closest to the condition median (median-selected, not best take)"
+  },
+  "DEF-100": {
+   "attempt_id": "inferswarm358-bandwidth-20261214-A042",
+   "condition_median": 4.1076381139525315,
+   "decode_tok_s": 4.1076381139525315,
+   "selection_rule": "attempt whose decode_tok_s is closest to the condition median (median-selected, not best take)"
+  }
+ },
+ "reproduction": "python3 tools/issue358-bandwidth/analyze358.py --ledger <attempt-ledger.jsonl> --out <outdir>",
+ "schema_version": 1,
+ "worksheet": "For each run: record stopwatch time to first visible content and to completion; compare with ledger first_visible_s/completion_s; note condition, run ID and any stall >2s."
+}

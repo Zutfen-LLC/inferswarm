@@ -180,6 +180,8 @@ GROUP_TEST_MODULES = {
         "test_issue354_evidence_correction",
         # Issue #357 measurement harness + #354 F01-F07 regression.
         "test_issue357_measurement_harness",
+        # Issue #358 bandwidth/latency harness regressions (offline).
+        "test_issue358_bandwidth_latency",
     ],
     "issue-74-79": [
         "test_issue74_methodology",
@@ -524,6 +526,8 @@ PATH_GROUPS = {
     "tests/test_issue354_evidence_correction.py": ["repo-integrity"],
     "tests/test_issue357_measurement_harness.py": ["repo-integrity"],
     "tools/issue357-measurement/": ["repo-integrity"],
+    "tests/test_issue358_bandwidth_latency.py": ["repo-integrity"],
+    "tools/issue358-bandwidth/": ["repo-integrity"],
     "tests/test_issue187_r7a.py": ["issue-187-r7a"],
     "tests/test_issue209_r7b.py": ["issue-209-r7b"],
     "tests/test_issue222_r7c.py": ["issue-222-r7c"],

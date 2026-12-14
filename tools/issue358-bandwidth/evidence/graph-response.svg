@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400">
+<title>Median time to visible content / completion (s)</title>
+<text x="70" y="24" font-size="16">Median time to visible content / completion (s)</text>
+<text x="10" y="200" font-size="12" transform="rotate(-90 14 200)">s</text>
+<polyline fill="none" stroke="#3366cc" stroke-width="2" points="70.0,326.4 144.4,324.8 218.9,324.0 293.3,322.8 367.8,317.4 442.2,206.4 516.7,290.1 591.1,237.8 740.0,325.6"/>
+<circle cx="70.0" cy="326.4" r="3.5" fill="#3366cc"/><text x="70.0" y="318.4" font-size="10" text-anchor="middle">1.17</text>
+<circle cx="144.4" cy="324.8" r="3.5" fill="#3366cc"/><text x="144.4" y="316.8" font-size="10" text-anchor="middle">1.71</text>
+<circle cx="218.9" cy="324.0" r="3.5" fill="#3366cc"/><text x="218.9" y="316.0" font-size="10" text-anchor="middle">2</text>
+<circle cx="293.3" cy="322.8" r="3.5" fill="#3366cc"/><text x="293.3" y="314.8" font-size="10" text-anchor="middle">2.4</text>
+<circle cx="367.8" cy="317.4" r="3.5" fill="#3366cc"/><text x="367.8" y="309.4" font-size="10" text-anchor="middle">4.25</text>
+<circle cx="442.2" cy="206.4" r="3.5" fill="#3366cc"/><text x="442.2" y="198.4" font-size="10" text-anchor="middle">42.2</text>
+<circle cx="516.7" cy="290.1" r="3.5" fill="#3366cc"/><text x="516.7" y="282.1" font-size="10" text-anchor="middle">13.6</text>
+<circle cx="591.1" cy="237.8" r="3.5" fill="#3366cc"/><text x="591.1" y="229.8" font-size="10" text-anchor="middle">31.5</text>
+<circle cx="740.0" cy="325.6" r="3.5" fill="#3366cc"/><text x="740.0" y="317.6" font-size="10" text-anchor="middle">1.45</text>
+<text x="70" y="388" font-size="12" fill="#3366cc">DEF first_visible</text>
+<polyline fill="none" stroke="#cc7a1a" stroke-width="2" points="70.0,326.0 144.4,325.3 218.9,324.3 293.3,322.8 367.8,218.6 442.2,309.2 516.7,292.3 591.1,242.3 665.6,324.5 740.0,325.7"/>
+<circle cx="70.0" cy="326.0" r="3.5" fill="#cc7a1a"/><text x="70.0" y="318.0" font-size="10" text-anchor="middle">1.29</text>
+<circle cx="144.4" cy="325.3" r="3.5" fill="#cc7a1a"/><text x="144.4" y="317.3" font-size="10" text-anchor="middle">1.53</text>
+<circle cx="218.9" cy="324.3" r="3.5" fill="#cc7a1a"/><text x="218.9" y="316.3" font-size="10" text-anchor="middle">1.86</text>
+<circle cx="293.3" cy="322.8" r="3.5" fill="#cc7a1a"/><text x="293.3" y="314.8" font-size="10" text-anchor="middle">2.39</text>
+<circle cx="367.8" cy="218.6" r="3.5" fill="#cc7a1a"/><text x="367.8" y="210.6" font-size="10" text-anchor="middle">38</text>
+<circle cx="442.2" cy="309.2" r="3.5" fill="#cc7a1a"/><text x="442.2" y="301.2" font-size="10" text-anchor="middle">7.04</text>
+<circle cx="516.7" cy="292.3" r="3.5" fill="#cc7a1a"/><text x="516.7" y="284.3" font-size="10" text-anchor="middle">12.8</text>
+<circle cx="591.1" cy="242.3" r="3.5" fill="#cc7a1a"/><text x="591.1" y="234.3" font-size="10" text-anchor="middle">29.9</text>
+<circle cx="665.6" cy="324.5" r="3.5" fill="#cc7a1a"/><text x="665.6" y="316.5" font-size="10" text-anchor="middle">1.79</text>
+<circle cx="740.0" cy="325.7" r="3.5" fill="#cc7a1a"/><text x="740.0" y="317.7" font-size="10" text-anchor="middle">1.39</text>
+<text x="250" y="388" font-size="12" fill="#cc7a1a">BE first_visible</text>
+<polyline fill="none" stroke="#2a9d5f" stroke-width="2" points="70.0,298.5 144.4,293.4 218.9,292.3 293.3,288.6 367.8,273.5 442.2,146.7 516.7,198.4 591.1,53.6 740.0,295.7"/>
+<circle cx="70.0" cy="298.5" r="3.5" fill="#2a9d5f"/><text x="70.0" y="290.5" font-size="10" text-anchor="middle">10.7</text>
+<circle cx="144.4" cy="293.4" r="3.5" fill="#2a9d5f"/><text x="144.4" y="285.4" font-size="10" text-anchor="middle">12.5</text>
+<circle cx="218.9" cy="292.3" r="3.5" fill="#2a9d5f"/><text x="218.9" y="284.3" font-size="10" text-anchor="middle">12.8</text>
+<circle cx="293.3" cy="288.6" r="3.5" fill="#2a9d5f"/><text x="293.3" y="280.6" font-size="10" text-anchor="middle">14.1</text>
+<circle cx="367.8" cy="273.5" r="3.5" fill="#2a9d5f"/><text x="367.8" y="265.5" font-size="10" text-anchor="middle">19.3</text>
+<circle cx="442.2" cy="146.7" r="3.5" fill="#2a9d5f"/><text x="442.2" y="138.7" font-size="10" text-anchor="middle">62.7</text>
+<circle cx="516.7" cy="198.4" r="3.5" fill="#2a9d5f"/><text x="516.7" y="190.4" font-size="10" text-anchor="middle">45</text>
+<circle cx="591.1" cy="53.6" r="3.5" fill="#2a9d5f"/><text x="591.1" y="45.6" font-size="10" text-anchor="middle">94.5</text>
+<circle cx="740.0" cy="295.7" r="3.5" fill="#2a9d5f"/><text x="740.0" y="287.7" font-size="10" text-anchor="middle">11.7</text>
+<text x="430" y="388" font-size="12" fill="#2a9d5f">DEF completion</text>
+<polyline fill="none" stroke="#3366cc" stroke-width="2" points="70.0,298.7 144.4,298.4 218.9,297.1 293.3,296.1 367.8,191.0 442.2,280.5 516.7,261.8 591.1,207.9 665.6,294.8 740.0,297.7"/>
+<circle cx="70.0" cy="298.7" r="3.5" fill="#3366cc"/><text x="70.0" y="290.7" font-size="10" text-anchor="middle">10.7</text>
+<circle cx="144.4" cy="298.4" r="3.5" fill="#3366cc"/><text x="144.4" y="290.4" font-size="10" text-anchor="middle">10.7</text>
+<circle cx="218.9" cy="297.1" r="3.5" fill="#3366cc"/><text x="218.9" y="289.1" font-size="10" text-anchor="middle">11.2</text>
+<circle cx="293.3" cy="296.1" r="3.5" fill="#3366cc"/><text x="293.3" y="288.1" font-size="10" text-anchor="middle">11.5</text>
+<circle cx="367.8" cy="191.0" r="3.5" fill="#3366cc"/><text x="367.8" y="183.0" font-size="10" text-anchor="middle">47.5</text>
+<circle cx="442.2" cy="280.5" r="3.5" fill="#3366cc"/><text x="442.2" y="272.5" font-size="10" text-anchor="middle">16.9</text>
+<circle cx="516.7" cy="261.8" r="3.5" fill="#3366cc"/><text x="516.7" y="253.8" font-size="10" text-anchor="middle">23.3</text>
+<circle cx="591.1" cy="207.9" r="3.5" fill="#3366cc"/><text x="591.1" y="199.9" font-size="10" text-anchor="middle">41.7</text>
+<circle cx="665.6" cy="294.8" r="3.5" fill="#3366cc"/><text x="665.6" y="286.8" font-size="10" text-anchor="middle">12</text>
+<circle cx="740.0" cy="297.7" r="3.5" fill="#3366cc"/><text x="740.0" y="289.7" font-size="10" text-anchor="middle">11</text>
+<text x="610" y="388" font-size="12" fill="#3366cc">BE completion</text>
+<text x="70.0" y="356" font-size="11" text-anchor="middle">UNR-OPEN</text>
+<text x="144.4" y="356" font-size="11" text-anchor="middle">1000</text>
+<text x="218.9" y="356" font-size="11" text-anchor="middle">500</text>
+<text x="293.3" y="356" font-size="11" text-anchor="middle">250</text>
+<text x="367.8" y="356" font-size="11" text-anchor="middle">100</text>
+<text x="442.2" y="356" font-size="11" text-anchor="middle">50</text>
+<text x="516.7" y="356" font-size="11" text-anchor="middle">25</text>
+<text x="591.1" y="356" font-size="11" text-anchor="middle">10</text>
+<text x="665.6" y="356" font-size="11" text-anchor="middle">1000+5ms</text>
+<text x="740.0" y="356" font-size="11" text-anchor="middle">UNR-CLOSE</text>
+</svg>

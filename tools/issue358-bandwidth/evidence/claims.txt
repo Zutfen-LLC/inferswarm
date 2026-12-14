@@ -1,0 +1,78 @@
+BE-10 median decode rate is 4.9349 tok/s (range 4.9046--4.9649, n=3).
+BE-100 median decode rate is 6.4914 tok/s (range 6.4178--6.5650, n=2).
+BE-1000 median decode rate is 6.7456 tok/s (range 6.6280--6.7599, n=3).
+BE-1000-D5 median decode rate is 6.0838 tok/s (range 5.8363--6.1301, n=3).
+BE-25 median decode rate is 5.7688 tok/s (range 5.6428--5.8995, n=3).
+BE-250 median decode rate is 6.7800 tok/s (range 6.7500--7.0268, n=3).
+BE-50 median decode rate is 6.1958 tok/s (range 6.0012--6.2094, n=3).
+BE-500 median decode rate is 6.6198 tok/s (range 6.5742--6.7118, n=3).
+BE-UNR-CLOSE median decode rate is 6.4557 tok/s (range 6.2966--6.6738, n=3).
+BE-UNR-OPEN median decode rate is 6.6302 tok/s (range 6.5806--6.7165, n=3).
+CAL-BE-10 has no valid decode rate samples (attempted=1).
+CAL-BE-100 has no valid decode rate samples (attempted=1).
+CAL-BE-1000 has no valid decode rate samples (attempted=1).
+CAL-BE-1000-D5 has no valid decode rate samples (attempted=1).
+CAL-BE-25 has no valid decode rate samples (attempted=1).
+CAL-BE-250 has no valid decode rate samples (attempted=1).
+CAL-BE-50 has no valid decode rate samples (attempted=1).
+CAL-BE-500 has no valid decode rate samples (attempted=1).
+CAL-BE-UNR-CLOSE has no valid decode rate samples (attempted=1).
+CAL-BE-UNR-OPEN has no valid decode rate samples (attempted=1).
+CAL-DEF-10 has no valid decode rate samples (attempted=1).
+CAL-DEF-100 has no valid decode rate samples (attempted=1).
+CAL-DEF-1000 has no valid decode rate samples (attempted=2).
+CAL-DEF-1000-D5 has no valid decode rate samples (attempted=1).
+CAL-DEF-25 has no valid decode rate samples (attempted=1).
+CAL-DEF-250 has no valid decode rate samples (attempted=1).
+CAL-DEF-50 has no valid decode rate samples (attempted=1).
+CAL-DEF-500 has no valid decode rate samples (attempted=1).
+CAL-DEF-UNR-CLOSE has no valid decode rate samples (attempted=1).
+CAL-DEF-UNR-OPEN has no valid decode rate samples (attempted=2).
+DEF-10 median decode rate is 0.9719 tok/s (range 0.9678--0.9726, n=3).
+DEF-100 median decode rate is 4.1076 tok/s (range 3.9312--4.1099, n=3).
+DEF-1000 median decode rate is 5.8509 tok/s (range 4.9891--6.4991, n=6).
+DEF-1000-D5 has no valid decode rate samples (attempted=3).
+DEF-25 median decode rate is 1.9664 tok/s (range 1.9169--1.9803, n=3).
+DEF-250 median decode rate is 5.2780 tok/s (range 5.1739--5.3150, n=3).
+DEF-50 median decode rate is 3.0053 tok/s (range 2.9993--3.0113, n=2).
+DEF-500 median decode rate is 5.8076 tok/s (range 5.5445--5.8823, n=3).
+DEF-UNR-CLOSE median decode rate is 6.0572 tok/s (range 6.0529--6.1813, n=3).
+DEF-UNR-OPEN median decode rate is 6.6268 tok/s (range 6.4918--6.9210, n=3).
+DIAG-BE-1TOK has no valid decode rate samples (attempted=2).
+DIAG-BE-64TOK has no valid decode rate samples (attempted=2).
+DIAG-DEF-1TOK has no valid decode rate samples (attempted=4).
+DIAG-DEF-64TOK has no valid decode rate samples (attempted=4).
+WARM-BE-OPEN has no valid decode rate samples (attempted=1).
+WARM-DEF-OPEN has no valid decode rate samples (attempted=2).
+DEF-1000 retention vs DEF-UNR-OPEN: 5.8509 vs 6.6268 tok/s (-11.7%).
+DEF-500 retention vs DEF-UNR-OPEN: 5.8076 vs 6.6268 tok/s (-12.4%).
+DEF-250 retention vs DEF-UNR-OPEN: 5.2780 vs 6.6268 tok/s (-20.4%).
+DEF-100 retention vs DEF-UNR-OPEN: 4.1076 vs 6.6268 tok/s (-38.0%).
+DEF-50 retention vs DEF-UNR-OPEN: 3.0053 vs 6.6268 tok/s (-54.6%).
+DEF-25 retention vs DEF-UNR-OPEN: 1.9664 vs 6.6268 tok/s (-70.3%).
+DEF-10 retention vs DEF-UNR-OPEN: 0.9719 vs 6.6268 tok/s (-85.3%).
+DEF-1000-D5 retention vs DEF-UNR-OPEN: unavailable (null median on one side)
+BE-1000 retention vs BE-UNR-OPEN: 6.7456 vs 6.6302 tok/s (+1.7%).
+BE-500 retention vs BE-UNR-OPEN: 6.6198 vs 6.6302 tok/s (-0.2%).
+BE-250 retention vs BE-UNR-OPEN: 6.7800 vs 6.6302 tok/s (+2.3%).
+BE-100 retention vs BE-UNR-OPEN: 6.4914 vs 6.6302 tok/s (-2.1%).
+BE-50 retention vs BE-UNR-OPEN: 6.1958 vs 6.6302 tok/s (-6.6%).
+BE-25 retention vs BE-UNR-OPEN: 5.7688 vs 6.6302 tok/s (-13.0%).
+BE-10 retention vs BE-UNR-OPEN: 4.9349 vs 6.6302 tok/s (-25.6%).
+BE-1000-D5 retention vs BE-UNR-OPEN: 6.0838 vs 6.6302 tok/s (-8.2%).
+DEF-UNR-CLOSE drift vs DEF-UNR-OPEN: 6.0572 vs 6.6268 tok/s (-8.6%).
+BE-UNR-CLOSE drift vs BE-UNR-OPEN: 6.4557 vs 6.6302 tok/s (-2.6%).
+BE-1000 vs DEF-1000 (backend sampling at Gigabit): 6.7456 vs 5.8509 tok/s (+15.3%).
+BE-500 vs DEF-500: 6.6198 vs 5.8076 tok/s (+14.0%).
+BE-250 vs DEF-250: 6.7800 vs 5.2780 tok/s (+28.5%).
+BE-100 vs DEF-100 (replication of prior ~60-63% configured-100Mbps uplift): 6.4914 vs 4.1076 tok/s (+58.0%).
+BE-50 vs DEF-50: 6.1958 vs 3.0053 tok/s (+106.2%).
+BE-25 vs DEF-25: 5.7688 vs 1.9664 tok/s (+193.4%).
+BE-10 vs DEF-10: 4.9349 vs 0.9719 tok/s (+407.7%).
+BE-1000-D5 vs DEF-1000-D5: unavailable (null median on one side)
+DEF-1000-D5 vs DEF-1000 (matched +5ms RTT effect, default): unavailable (null median on one side)
+BE-1000-D5 vs BE-1000 (matched +5ms RTT effect, backend): 6.0838 vs 6.7456 tok/s (-9.8%).
+No tested rate retained >= 90% for DEF
+No tested rate retained >= 95% for DEF
+Lowest tested rate retaining >= 90% for BE: 50 Mbit/s (retention 93.45%, denominator BE-UNR-OPEN)
+Lowest tested rate retaining >= 95% for BE: 100 Mbit/s (retention 97.91%, denominator BE-UNR-OPEN)

@@ -1,0 +1,3772 @@
+{
+ "attempts_raw_rows": 288,
+ "attempts_total": 104,
+ "calibrations": [
+  {
+   "achieved_lab01_to_lab02_mbps": null,
+   "achieved_lab02_to_lab01_mbps": null,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL001",
+   "condition_label": "CAL-DEF-UNR-OPEN",
+   "configured_rate_mbit": null,
+   "error": "calibration failed closed (shaping, qdisc readback, or achieved rates); see calibration/qdisc_verification",
+   "ping_packet_loss_pct": null,
+   "ping_reverse_rtt_avg_ms": null,
+   "ping_rtt_avg_ms": null,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": false,
+     "qdisc": {
+      "expectation": "unrestricted (no shaping qdisc)",
+      "present": true,
+      "type": "fq_codel"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": null,
+   "retransmits_lab02_to_lab01": null,
+   "status": "failed"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 961.0229131715498,
+   "achieved_lab02_to_lab01_mbps": 962.0732652086028,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL010",
+   "condition_label": "CAL-DEF-1000",
+   "configured_rate_mbit": 1000,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.299,
+   "ping_rtt_avg_ms": 0.382,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=1000 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 1000.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=1000 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 1000.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 16318.61831636618,
+   "achieved_lab02_to_lab01_mbps": 19879.58524504385,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL015",
+   "condition_label": "CAL-DEF-UNR-OPEN",
+   "configured_rate_mbit": null,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.344,
+   "ping_rtt_avg_ms": 0.355,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "unrestricted (no shaping qdisc)",
+      "present": true,
+      "type": "fq_codel"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "unrestricted (no shaping qdisc)",
+      "present": true,
+      "type": "fq_codel"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 960.6234011354153,
+   "achieved_lab02_to_lab01_mbps": 961.0286774748274,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL024",
+   "condition_label": "CAL-DEF-1000",
+   "configured_rate_mbit": 1000,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.358,
+   "ping_rtt_avg_ms": 0.384,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=1000 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 1000.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=1000 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 1000.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": null,
+   "achieved_lab02_to_lab01_mbps": null,
+   "added_rtt_ms": 5,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL028",
+   "condition_label": "CAL-DEF-1000-D5",
+   "configured_rate_mbit": 1000,
+   "error": "calibration failed closed (shaping, qdisc readback, or achieved rates); see calibration/qdisc_verification",
+   "ping_packet_loss_pct": null,
+   "ping_reverse_rtt_avg_ms": null,
+   "ping_rtt_avg_ms": null,
+   "qdisc_verification": {
+    "lab01": {
+     "apply_err": "ssh: connect to host [REDACTED] port 22: Connection timed out",
+     "apply_rc": 255
+    }
+   },
+   "retransmits_lab01_to_lab02": null,
+   "retransmits_lab02_to_lab01": null,
+   "status": "failed"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 483.68788471301315,
+   "achieved_lab02_to_lab01_mbps": 483.8745192222142,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL032",
+   "condition_label": "CAL-DEF-500",
+   "configured_rate_mbit": 500,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.468,
+   "ping_rtt_avg_ms": 0.428,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=500 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 500.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=500 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 500.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 244.02898815565888,
+   "achieved_lab02_to_lab01_mbps": 244.4435901613943,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL036",
+   "condition_label": "CAL-DEF-250",
+   "configured_rate_mbit": 250,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.454,
+   "ping_rtt_avg_ms": 0.407,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=250 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 250.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=250 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 250.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 102.09865125132983,
+   "achieved_lab02_to_lab01_mbps": 100.42068298425436,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL040",
+   "condition_label": "CAL-DEF-100",
+   "configured_rate_mbit": 100,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.473,
+   "ping_rtt_avg_ms": 0.419,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=100 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 100.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=100 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 100.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 54.087050261905716,
+   "achieved_lab02_to_lab01_mbps": 53.669315922566454,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL044",
+   "condition_label": "CAL-DEF-50",
+   "configured_rate_mbit": 50,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.365,
+   "ping_rtt_avg_ms": 0.393,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=50 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 50.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=50 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 50.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 27.46340307707933,
+   "achieved_lab02_to_lab01_mbps": 27.673285285170007,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL048",
+   "condition_label": "CAL-DEF-25",
+   "configured_rate_mbit": 25,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.43,
+   "ping_rtt_avg_ms": 0.388,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=25 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 25.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=25 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 25.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 15.723294080012796,
+   "achieved_lab02_to_lab01_mbps": 13.836188965119039,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL052",
+   "condition_label": "CAL-DEF-10",
+   "configured_rate_mbit": 10,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.455,
+   "ping_rtt_avg_ms": 0.439,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=10 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 10.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=10 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 10.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 23443.81411488008,
+   "achieved_lab02_to_lab01_mbps": 19468.74116195698,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL056",
+   "condition_label": "CAL-DEF-UNR-CLOSE",
+   "configured_rate_mbit": null,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.403,
+   "ping_rtt_avg_ms": 0.359,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "unrestricted (no shaping qdisc)",
+      "present": true,
+      "type": "fq_codel"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "unrestricted (no shaping qdisc)",
+      "present": true,
+      "type": "fq_codel"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 20174.159657566743,
+   "achieved_lab02_to_lab01_mbps": 21227.49104560394,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL060",
+   "condition_label": "CAL-BE-UNR-OPEN",
+   "configured_rate_mbit": null,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.383,
+   "ping_rtt_avg_ms": 0.38,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "unrestricted (no shaping qdisc)",
+      "present": true,
+      "type": "fq_codel"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "unrestricted (no shaping qdisc)",
+      "present": true,
+      "type": "fq_codel"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 14.884917785851142,
+   "achieved_lab02_to_lab01_mbps": 14.465745799686538,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL069",
+   "condition_label": "CAL-BE-10",
+   "configured_rate_mbit": 10,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.506,
+   "ping_rtt_avg_ms": 0.469,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=10 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 10.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=10 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 10.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 26.624809914401,
+   "achieved_lab02_to_lab01_mbps": 26.6241338904371,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL073",
+   "condition_label": "CAL-BE-25",
+   "configured_rate_mbit": 25,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.46,
+   "ping_rtt_avg_ms": 0.52,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=25 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 25.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=25 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 25.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 53.66997047941706,
+   "achieved_lab02_to_lab01_mbps": 53.87746439028388,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL077",
+   "condition_label": "CAL-BE-50",
+   "configured_rate_mbit": 50,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.339,
+   "ping_rtt_avg_ms": 0.384,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=50 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 50.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=50 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 50.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 100.0030694460162,
+   "achieved_lab02_to_lab01_mbps": 100.21115667846016,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL081",
+   "condition_label": "CAL-BE-100",
+   "configured_rate_mbit": 100,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.433,
+   "ping_rtt_avg_ms": 0.406,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=100 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 100.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=100 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 100.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 243.40671463635252,
+   "achieved_lab02_to_lab01_mbps": 244.01532774786585,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL085",
+   "condition_label": "CAL-BE-250",
+   "configured_rate_mbit": 250,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.365,
+   "ping_rtt_avg_ms": 0.434,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=250 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 250.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=250 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 250.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 483.4629502518369,
+   "achieved_lab02_to_lab01_mbps": 484.05997463703426,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL089",
+   "condition_label": "CAL-BE-500",
+   "configured_rate_mbit": 500,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.43,
+   "ping_rtt_avg_ms": 0.388,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=500 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 500.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=500 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 500.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 960.606499592331,
+   "achieved_lab02_to_lab01_mbps": 962.30349956803,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL093",
+   "condition_label": "CAL-BE-1000",
+   "configured_rate_mbit": 1000,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.338,
+   "ping_rtt_avg_ms": 0.303,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=1000 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 1000.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "rate_mbit=1000 delay_per_dir_ms=0.0",
+      "present": true,
+      "rate_mbit": 1000.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 955.2622282369616,
+   "achieved_lab02_to_lab01_mbps": 956.8016563739748,
+   "added_rtt_ms": 5,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL097",
+   "condition_label": "CAL-BE-1000-D5",
+   "configured_rate_mbit": 1000,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 5.564,
+   "ping_rtt_avg_ms": 5.458,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "delay_ms_per_direction": 2.5,
+      "expectation": "rate_mbit=1000 delay_per_dir_ms=2.5",
+      "present": true,
+      "rate_mbit": 1000.0,
+      "type": "netem"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "delay_ms_per_direction": 2.5,
+      "expectation": "rate_mbit=1000 delay_per_dir_ms=2.5",
+      "present": true,
+      "rate_mbit": 1000.0,
+      "type": "netem"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  },
+  {
+   "achieved_lab01_to_lab02_mbps": 15645.972833279382,
+   "achieved_lab02_to_lab01_mbps": 16287.327405715529,
+   "added_rtt_ms": 0,
+   "calibration_id": "inferswarm358-bandwidth-20261214-CAL101",
+   "condition_label": "CAL-BE-UNR-CLOSE",
+   "configured_rate_mbit": null,
+   "error": null,
+   "ping_packet_loss_pct": 0.0,
+   "ping_reverse_rtt_avg_ms": 0.33,
+   "ping_rtt_avg_ms": 0.332,
+   "qdisc_verification": {
+    "lab01": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "unrestricted (no shaping qdisc)",
+      "present": true,
+      "type": "fq_codel"
+     }
+    },
+    "lab02": {
+     "ok": true,
+     "qdisc": {
+      "expectation": "unrestricted (no shaping qdisc)",
+      "present": true,
+      "type": "fq_codel"
+     }
+    }
+   },
+   "retransmits_lab01_to_lab02": 0,
+   "retransmits_lab02_to_lab01": 0,
+   "status": "valid"
+  }
+ ],
+ "campaign_id": "inferswarm358-bandwidth-20261214",
+ "comparisons": {
+  "DRIFT-BE": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "BE-UNR-CLOSE drift vs BE-UNR-OPEN: 6.4557 vs 6.6302 tok/s (-2.6%).",
+   "claim_id": "DRIFT-BE",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges overlap; calibration-independent comparison: no shaped split-network condition requires calibration",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.455693245131485,
+    "pct_change": -2.6313200724513286,
+    "retention_pct": 97.36867992754868
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A102",
+    "inferswarm358-bandwidth-20261214-A103",
+    "inferswarm358-bandwidth-20261214-A104",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "DRIFT-DEF": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "calibration not required: no shaped split-network condition among participating conditions"
+    ],
+    "required": false,
+    "required_profiles": [],
+    "verified_rates": []
+   },
+   "claim": "DEF-UNR-CLOSE drift vs DEF-UNR-OPEN: 6.0572 vs 6.6268 tok/s (-8.6%).",
+   "claim_id": "DRIFT-DEF",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; calibration-independent comparison: no shaped split-network condition requires calibration",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 6.057189095059795,
+    "pct_change": -8.594939805000834,
+    "retention_pct": 91.40506019499917
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A057",
+    "inferswarm358-bandwidth-20261214-A058",
+    "inferswarm358-bandwidth-20261214-A059",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "K-BE-10": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL069",
+     "inferswarm358-bandwidth-20261214-CAL052"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 10
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL069",
+      "configured_rate_mbit": 10,
+      "lab01_to_lab02_mbps": 14.884917785851142,
+      "lab02_to_lab01_mbps": 14.465745799686538
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL052",
+      "configured_rate_mbit": 10,
+      "lab01_to_lab02_mbps": 15.723294080012796,
+      "lab02_to_lab01_mbps": 13.836188965119039
+     }
+    ]
+   },
+   "claim": "BE-10 vs DEF-10: 4.9349 vs 0.9719 tok/s (+407.7%).",
+   "claim_id": "K-BE-10",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL069: configured 10 Mbit/s, achieved lab01_to_lab02_mbps=14.884917785851142 Mbit/s, lab02_to_lab01_mbps=14.465745799686538 Mbit/s; inferswarm358-bandwidth-20261214-CAL052: configured 10 Mbit/s, achieved lab01_to_lab02_mbps=15.723294080012796 Mbit/s, lab02_to_lab01_mbps=13.836188965119039 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL069, inferswarm358-bandwidth-20261214-CAL052",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 0.9719314077459138,
+    "numerator_median": 4.934904303980706,
+    "pct_change": 407.74203453571363,
+    "retention_pct": 507.7420345357137
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A070",
+    "inferswarm358-bandwidth-20261214-A071",
+    "inferswarm358-bandwidth-20261214-A072",
+    "inferswarm358-bandwidth-20261214-A053",
+    "inferswarm358-bandwidth-20261214-A054",
+    "inferswarm358-bandwidth-20261214-A055"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "K-BE-100": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL081",
+     "inferswarm358-bandwidth-20261214-CAL040"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL081",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 100.0030694460162,
+      "lab02_to_lab01_mbps": 100.21115667846016
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL040",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 102.09865125132983,
+      "lab02_to_lab01_mbps": 100.42068298425436
+     }
+    ]
+   },
+   "claim": "BE-100 vs DEF-100 (replication of prior ~60-63% configured-100Mbps uplift): 6.4914 vs 4.1076 tok/s (+58.0%).",
+   "claim_id": "K-BE-100",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=2/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL081: configured 100 Mbit/s, achieved lab01_to_lab02_mbps=100.0030694460162 Mbit/s, lab02_to_lab01_mbps=100.21115667846016 Mbit/s; inferswarm358-bandwidth-20261214-CAL040: configured 100 Mbit/s, achieved lab01_to_lab02_mbps=102.09865125132983 Mbit/s, lab02_to_lab01_mbps=100.42068298425436 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL081, inferswarm358-bandwidth-20261214-CAL040",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 4.1076381139525315,
+    "numerator_median": 6.49139907085855,
+    "pct_change": 58.03239941729602,
+    "retention_pct": 158.032399417296
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A084",
+    "inferswarm358-bandwidth-20261214-A041",
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A043"
+   ],
+   "units": "tok/s",
+   "valid": 5
+  },
+  "K-BE-1000": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL093",
+     "inferswarm358-bandwidth-20261214-CAL010",
+     "inferswarm358-bandwidth-20261214-CAL024"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL093",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.606499592331,
+      "lab02_to_lab01_mbps": 962.30349956803
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL010",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 961.0229131715498,
+      "lab02_to_lab01_mbps": 962.0732652086028
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL024",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.6234011354153,
+      "lab02_to_lab01_mbps": 961.0286774748274
+     }
+    ]
+   },
+   "claim": "BE-1000 vs DEF-1000 (backend sampling at Gigabit): 6.7456 vs 5.8509 tok/s (+15.3%).",
+   "claim_id": "K-BE-1000",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/6); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL093: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.606499592331 Mbit/s, lab02_to_lab01_mbps=962.30349956803 Mbit/s; inferswarm358-bandwidth-20261214-CAL010: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=961.0229131715498 Mbit/s, lab02_to_lab01_mbps=962.0732652086028 Mbit/s; inferswarm358-bandwidth-20261214-CAL024: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.6234011354153 Mbit/s, lab02_to_lab01_mbps=961.0286774748274 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL093, inferswarm358-bandwidth-20261214-CAL010, inferswarm358-bandwidth-20261214-CAL024",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 5.850947240524478,
+    "numerator_median": 6.745609571827251,
+    "pct_change": 15.290897260296875,
+    "retention_pct": 115.29089726029687
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096",
+    "inferswarm358-bandwidth-20261214-A011",
+    "inferswarm358-bandwidth-20261214-A012",
+    "inferswarm358-bandwidth-20261214-A013",
+    "inferswarm358-bandwidth-20261214-A025",
+    "inferswarm358-bandwidth-20261214-A026",
+    "inferswarm358-bandwidth-20261214-A027"
+   ],
+   "units": "tok/s",
+   "valid": 9
+  },
+  "K-BE-1000-D5": {
+   "approved_for_narration": false,
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL097"
+    ],
+    "reasons": [
+     "DEF-1000-D5: no contributing samples to verify"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 5,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL097",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 955.2622282369616,
+      "lab02_to_lab01_mbps": 956.8016563739748
+     }
+    ]
+   },
+   "claim": "BE-1000-D5 vs DEF-1000-D5: unavailable (null median on one side)",
+   "claim_id": "K-BE-1000-D5",
+   "median_null_reason": "null median on numerator or denominator"
+  },
+  "K-BE-25": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL073",
+     "inferswarm358-bandwidth-20261214-CAL048"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 25
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL073",
+      "configured_rate_mbit": 25,
+      "lab01_to_lab02_mbps": 26.624809914401,
+      "lab02_to_lab01_mbps": 26.6241338904371
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL048",
+      "configured_rate_mbit": 25,
+      "lab01_to_lab02_mbps": 27.46340307707933,
+      "lab02_to_lab01_mbps": 27.673285285170007
+     }
+    ]
+   },
+   "claim": "BE-25 vs DEF-25: 5.7688 vs 1.9664 tok/s (+193.4%).",
+   "claim_id": "K-BE-25",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL073: configured 25 Mbit/s, achieved lab01_to_lab02_mbps=26.624809914401 Mbit/s, lab02_to_lab01_mbps=26.6241338904371 Mbit/s; inferswarm358-bandwidth-20261214-CAL048: configured 25 Mbit/s, achieved lab01_to_lab02_mbps=27.46340307707933 Mbit/s, lab02_to_lab01_mbps=27.673285285170007 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL073, inferswarm358-bandwidth-20261214-CAL048",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 1.9664269124063558,
+    "numerator_median": 5.768831916840915,
+    "pct_change": 193.36620041379925,
+    "retention_pct": 293.3662004137993
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A074",
+    "inferswarm358-bandwidth-20261214-A075",
+    "inferswarm358-bandwidth-20261214-A076",
+    "inferswarm358-bandwidth-20261214-A049",
+    "inferswarm358-bandwidth-20261214-A050",
+    "inferswarm358-bandwidth-20261214-A051"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "K-BE-250": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL085",
+     "inferswarm358-bandwidth-20261214-CAL036"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 250
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL085",
+      "configured_rate_mbit": 250,
+      "lab01_to_lab02_mbps": 243.40671463635252,
+      "lab02_to_lab01_mbps": 244.01532774786585
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL036",
+      "configured_rate_mbit": 250,
+      "lab01_to_lab02_mbps": 244.02898815565888,
+      "lab02_to_lab01_mbps": 244.4435901613943
+     }
+    ]
+   },
+   "claim": "BE-250 vs DEF-250: 6.7800 vs 5.2780 tok/s (+28.5%).",
+   "claim_id": "K-BE-250",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL085: configured 250 Mbit/s, achieved lab01_to_lab02_mbps=243.40671463635252 Mbit/s, lab02_to_lab01_mbps=244.01532774786585 Mbit/s; inferswarm358-bandwidth-20261214-CAL036: configured 250 Mbit/s, achieved lab01_to_lab02_mbps=244.02898815565888 Mbit/s, lab02_to_lab01_mbps=244.4435901613943 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL085, inferswarm358-bandwidth-20261214-CAL036",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 5.278042238412686,
+    "numerator_median": 6.780041881287279,
+    "pct_change": 28.457514643276202,
+    "retention_pct": 128.4575146432762
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A086",
+    "inferswarm358-bandwidth-20261214-A087",
+    "inferswarm358-bandwidth-20261214-A088",
+    "inferswarm358-bandwidth-20261214-A037",
+    "inferswarm358-bandwidth-20261214-A038",
+    "inferswarm358-bandwidth-20261214-A039"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "K-BE-50": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL077",
+     "inferswarm358-bandwidth-20261214-CAL044"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 50
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL077",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 53.66997047941706,
+      "lab02_to_lab01_mbps": 53.87746439028388
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL044",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 54.087050261905716,
+      "lab02_to_lab01_mbps": 53.669315922566454
+     }
+    ]
+   },
+   "claim": "BE-50 vs DEF-50: 6.1958 vs 3.0053 tok/s (+106.2%).",
+   "claim_id": "K-BE-50",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/2); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL077: configured 50 Mbit/s, achieved lab01_to_lab02_mbps=53.66997047941706 Mbit/s, lab02_to_lab01_mbps=53.87746439028388 Mbit/s; inferswarm358-bandwidth-20261214-CAL044: configured 50 Mbit/s, achieved lab01_to_lab02_mbps=54.087050261905716 Mbit/s, lab02_to_lab01_mbps=53.669315922566454 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL077, inferswarm358-bandwidth-20261214-CAL044",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 3.0052863035882007,
+    "numerator_median": 6.195799660883232,
+    "pct_change": 106.16337463374707,
+    "retention_pct": 206.16337463374708
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080",
+    "inferswarm358-bandwidth-20261214-A046",
+    "inferswarm358-bandwidth-20261214-A047"
+   ],
+   "units": "tok/s",
+   "valid": 5
+  },
+  "K-BE-500": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL089",
+     "inferswarm358-bandwidth-20261214-CAL032"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 500
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL089",
+      "configured_rate_mbit": 500,
+      "lab01_to_lab02_mbps": 483.4629502518369,
+      "lab02_to_lab01_mbps": 484.05997463703426
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL032",
+      "configured_rate_mbit": 500,
+      "lab01_to_lab02_mbps": 483.68788471301315,
+      "lab02_to_lab01_mbps": 483.8745192222142
+     }
+    ]
+   },
+   "claim": "BE-500 vs DEF-500: 6.6198 vs 5.8076 tok/s (+14.0%).",
+   "claim_id": "K-BE-500",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL089: configured 500 Mbit/s, achieved lab01_to_lab02_mbps=483.4629502518369 Mbit/s, lab02_to_lab01_mbps=484.05997463703426 Mbit/s; inferswarm358-bandwidth-20261214-CAL032: configured 500 Mbit/s, achieved lab01_to_lab02_mbps=483.68788471301315 Mbit/s, lab02_to_lab01_mbps=483.8745192222142 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL089, inferswarm358-bandwidth-20261214-CAL032",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 5.80760885256583,
+    "numerator_median": 6.619796406585373,
+    "pct_change": 13.984887320032158,
+    "retention_pct": 113.98488732003217
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A090",
+    "inferswarm358-bandwidth-20261214-A091",
+    "inferswarm358-bandwidth-20261214-A092",
+    "inferswarm358-bandwidth-20261214-A033",
+    "inferswarm358-bandwidth-20261214-A034",
+    "inferswarm358-bandwidth-20261214-A035"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "K-LAT-BE": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL097",
+     "inferswarm358-bandwidth-20261214-CAL093"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     },
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 5,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL097",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 955.2622282369616,
+      "lab02_to_lab01_mbps": 956.8016563739748
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL093",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.606499592331,
+      "lab02_to_lab01_mbps": 962.30349956803
+     }
+    ]
+   },
+   "claim": "BE-1000-D5 vs BE-1000 (matched +5ms RTT effect, backend): 6.0838 vs 6.7456 tok/s (-9.8%).",
+   "claim_id": "K-LAT-BE",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL097: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=955.2622282369616 Mbit/s, lab02_to_lab01_mbps=956.8016563739748 Mbit/s; inferswarm358-bandwidth-20261214-CAL093: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.606499592331 Mbit/s, lab02_to_lab01_mbps=962.30349956803 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL097, inferswarm358-bandwidth-20261214-CAL093",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.745609571827251,
+    "numerator_median": 6.083774149444918,
+    "pct_change": -9.811350854731657,
+    "retention_pct": 90.18864914526834
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A098",
+    "inferswarm358-bandwidth-20261214-A099",
+    "inferswarm358-bandwidth-20261214-A100",
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "K-LAT-DEF": {
+   "approved_for_narration": false,
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL010",
+     "inferswarm358-bandwidth-20261214-CAL024"
+    ],
+    "reasons": [
+     "DEF-1000-D5: no contributing samples to verify"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     },
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL010",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 961.0229131715498,
+      "lab02_to_lab01_mbps": 962.0732652086028
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL024",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.6234011354153,
+      "lab02_to_lab01_mbps": 961.0286774748274
+     }
+    ]
+   },
+   "claim": "DEF-1000-D5 vs DEF-1000 (matched +5ms RTT effect, default): unavailable (null median on one side)",
+   "claim_id": "K-LAT-DEF",
+   "median_null_reason": "null median on numerator or denominator"
+  },
+  "R-BE-10": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL069"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 10
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL069",
+      "configured_rate_mbit": 10,
+      "lab01_to_lab02_mbps": 14.884917785851142,
+      "lab02_to_lab01_mbps": 14.465745799686538
+     }
+    ]
+   },
+   "claim": "BE-10 retention vs BE-UNR-OPEN: 4.9349 vs 6.6302 tok/s (-25.6%).",
+   "claim_id": "R-BE-10",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL069: configured 10 Mbit/s, achieved lab01_to_lab02_mbps=14.884917785851142 Mbit/s, lab02_to_lab01_mbps=14.465745799686538 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL069",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 4.934904303980706,
+    "pct_change": -25.56878101205487,
+    "retention_pct": 74.43121898794513
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A070",
+    "inferswarm358-bandwidth-20261214-A071",
+    "inferswarm358-bandwidth-20261214-A072",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-BE-100": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL081"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL081",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 100.0030694460162,
+      "lab02_to_lab01_mbps": 100.21115667846016
+     }
+    ]
+   },
+   "claim": "BE-100 retention vs BE-UNR-OPEN: 6.4914 vs 6.6302 tok/s (-2.1%).",
+   "claim_id": "R-BE-100",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=2/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL081: configured 100 Mbit/s, achieved lab01_to_lab02_mbps=100.0030694460162 Mbit/s, lab02_to_lab01_mbps=100.21115667846016 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL081",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.49139907085855,
+    "pct_change": -2.0927831586366485,
+    "retention_pct": 97.90721684136335
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A084",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 5
+  },
+  "R-BE-1000": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL093"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL093",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.606499592331,
+      "lab02_to_lab01_mbps": 962.30349956803
+     }
+    ]
+   },
+   "claim": "BE-1000 retention vs BE-UNR-OPEN: 6.7456 vs 6.6302 tok/s (+1.7%).",
+   "claim_id": "R-BE-1000",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL093: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.606499592331 Mbit/s, lab02_to_lab01_mbps=962.30349956803 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL093",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.745609571827251,
+    "pct_change": 1.7413737573088177,
+    "retention_pct": 101.74137375730882
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-BE-1000-D5": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL097"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 5,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL097",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 955.2622282369616,
+      "lab02_to_lab01_mbps": 956.8016563739748
+     }
+    ]
+   },
+   "claim": "BE-1000-D5 retention vs BE-UNR-OPEN: 6.0838 vs 6.6302 tok/s (-8.2%).",
+   "claim_id": "R-BE-1000-D5",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL097: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=955.2622282369616 Mbit/s, lab02_to_lab01_mbps=956.8016563739748 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL097",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.083774149444918,
+    "pct_change": -8.24082938644463,
+    "retention_pct": 91.75917061355537
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A098",
+    "inferswarm358-bandwidth-20261214-A099",
+    "inferswarm358-bandwidth-20261214-A100",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-BE-25": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL073"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 25
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL073",
+      "configured_rate_mbit": 25,
+      "lab01_to_lab02_mbps": 26.624809914401,
+      "lab02_to_lab01_mbps": 26.6241338904371
+     }
+    ]
+   },
+   "claim": "BE-25 retention vs BE-UNR-OPEN: 5.7688 vs 6.6302 tok/s (-13.0%).",
+   "claim_id": "R-BE-25",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL073: configured 25 Mbit/s, achieved lab01_to_lab02_mbps=26.624809914401 Mbit/s, lab02_to_lab01_mbps=26.6241338904371 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL073",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 5.768831916840915,
+    "pct_change": -12.99097910355099,
+    "retention_pct": 87.009020896449
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A074",
+    "inferswarm358-bandwidth-20261214-A075",
+    "inferswarm358-bandwidth-20261214-A076",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-BE-250": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL085"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 250
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL085",
+      "configured_rate_mbit": 250,
+      "lab01_to_lab02_mbps": 243.40671463635252,
+      "lab02_to_lab01_mbps": 244.01532774786585
+     }
+    ]
+   },
+   "claim": "BE-250 retention vs BE-UNR-OPEN: 6.7800 vs 6.6302 tok/s (+2.3%).",
+   "claim_id": "R-BE-250",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL085: configured 250 Mbit/s, achieved lab01_to_lab02_mbps=243.40671463635252 Mbit/s, lab02_to_lab01_mbps=244.01532774786585 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL085",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.780041881287279,
+    "pct_change": 2.260702726588475,
+    "retention_pct": 102.26070272658848
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A086",
+    "inferswarm358-bandwidth-20261214-A087",
+    "inferswarm358-bandwidth-20261214-A088",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-BE-50": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL077"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 50
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL077",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 53.66997047941706,
+      "lab02_to_lab01_mbps": 53.87746439028388
+     }
+    ]
+   },
+   "claim": "BE-50 retention vs BE-UNR-OPEN: 6.1958 vs 6.6302 tok/s (-6.6%).",
+   "claim_id": "R-BE-50",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL077: configured 50 Mbit/s, achieved lab01_to_lab02_mbps=53.66997047941706 Mbit/s, lab02_to_lab01_mbps=53.87746439028388 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL077",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.195799660883232,
+    "pct_change": -6.551192696352029,
+    "retention_pct": 93.44880730364798
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-BE-500": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL089"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 500
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL089",
+      "configured_rate_mbit": 500,
+      "lab01_to_lab02_mbps": 483.4629502518369,
+      "lab02_to_lab01_mbps": 484.05997463703426
+     }
+    ]
+   },
+   "claim": "BE-500 retention vs BE-UNR-OPEN: 6.6198 vs 6.6302 tok/s (-0.2%).",
+   "claim_id": "R-BE-500",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL089: configured 500 Mbit/s, achieved lab01_to_lab02_mbps=483.4629502518369 Mbit/s, lab02_to_lab01_mbps=484.05997463703426 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL089",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.630153813254036,
+    "numerator_median": 6.619796406585373,
+    "pct_change": -0.15621668758207743,
+    "retention_pct": 99.84378331241793
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A090",
+    "inferswarm358-bandwidth-20261214-A091",
+    "inferswarm358-bandwidth-20261214-A092",
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-DEF-10": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL052"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 10
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL052",
+      "configured_rate_mbit": 10,
+      "lab01_to_lab02_mbps": 15.723294080012796,
+      "lab02_to_lab01_mbps": 13.836188965119039
+     }
+    ]
+   },
+   "claim": "DEF-10 retention vs DEF-UNR-OPEN: 0.9719 vs 6.6268 tok/s (-85.3%).",
+   "claim_id": "R-DEF-10",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL052: configured 10 Mbit/s, achieved lab01_to_lab02_mbps=15.723294080012796 Mbit/s, lab02_to_lab01_mbps=13.836188965119039 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL052",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 0.9719314077459138,
+    "pct_change": -85.33322182348866,
+    "retention_pct": 14.66677817651135
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A053",
+    "inferswarm358-bandwidth-20261214-A054",
+    "inferswarm358-bandwidth-20261214-A055",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-DEF-100": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL040"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 100
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL040",
+      "configured_rate_mbit": 100,
+      "lab01_to_lab02_mbps": 102.09865125132983,
+      "lab02_to_lab01_mbps": 100.42068298425436
+     }
+    ]
+   },
+   "claim": "DEF-100 retention vs DEF-UNR-OPEN: 4.1076 vs 6.6268 tok/s (-38.0%).",
+   "claim_id": "R-DEF-100",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL040: configured 100 Mbit/s, achieved lab01_to_lab02_mbps=102.09865125132983 Mbit/s, lab02_to_lab01_mbps=100.42068298425436 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL040",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 4.1076381139525315,
+    "pct_change": -38.01433252738867,
+    "retention_pct": 61.985667472611325
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A041",
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A043",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-DEF-1000": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL010",
+     "inferswarm358-bandwidth-20261214-CAL024"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL010",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 961.0229131715498,
+      "lab02_to_lab01_mbps": 962.0732652086028
+     },
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL024",
+      "configured_rate_mbit": 1000,
+      "lab01_to_lab02_mbps": 960.6234011354153,
+      "lab02_to_lab01_mbps": 961.0286774748274
+     }
+    ]
+   },
+   "claim": "DEF-1000 retention vs DEF-UNR-OPEN: 5.8509 vs 6.6268 tok/s (-11.7%).",
+   "claim_id": "R-DEF-1000",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=6/3); ratio uncertainty not quantified (no CI); per-condition ranges overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL010: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=961.0229131715498 Mbit/s, lab02_to_lab01_mbps=962.0732652086028 Mbit/s; inferswarm358-bandwidth-20261214-CAL024: configured 1000 Mbit/s, achieved lab01_to_lab02_mbps=960.6234011354153 Mbit/s, lab02_to_lab01_mbps=961.0286774748274 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL010, inferswarm358-bandwidth-20261214-CAL024",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 5.850947240524478,
+    "pct_change": -11.707200101431745,
+    "retention_pct": 88.29279989856826
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A011",
+    "inferswarm358-bandwidth-20261214-A012",
+    "inferswarm358-bandwidth-20261214-A013",
+    "inferswarm358-bandwidth-20261214-A025",
+    "inferswarm358-bandwidth-20261214-A026",
+    "inferswarm358-bandwidth-20261214-A027",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 9
+  },
+  "R-DEF-1000-D5": {
+   "approved_for_narration": false,
+   "calibration": {
+    "eligible": false,
+    "matched_calibration_ids": [],
+    "reasons": [
+     "DEF-1000-D5: no contributing samples to verify"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 5,
+      "placement": "split",
+      "rate_mbit": 1000
+     }
+    ],
+    "verified_rates": []
+   },
+   "claim": "DEF-1000-D5 retention vs DEF-UNR-OPEN: unavailable (null median on one side)",
+   "claim_id": "R-DEF-1000-D5",
+   "median_null_reason": "null median on numerator or denominator"
+  },
+  "R-DEF-25": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL048"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 25
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL048",
+      "configured_rate_mbit": 25,
+      "lab01_to_lab02_mbps": 27.46340307707933,
+      "lab02_to_lab01_mbps": 27.673285285170007
+     }
+    ]
+   },
+   "claim": "DEF-25 retention vs DEF-UNR-OPEN: 1.9664 vs 6.6268 tok/s (-70.3%).",
+   "claim_id": "R-DEF-25",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL048: configured 25 Mbit/s, achieved lab01_to_lab02_mbps=27.46340307707933 Mbit/s, lab02_to_lab01_mbps=27.673285285170007 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL048",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 1.9664269124063558,
+    "pct_change": -70.32594368827527,
+    "retention_pct": 29.674056311724726
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A049",
+    "inferswarm358-bandwidth-20261214-A050",
+    "inferswarm358-bandwidth-20261214-A051",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-DEF-250": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL036"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 250
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL036",
+      "configured_rate_mbit": 250,
+      "lab01_to_lab02_mbps": 244.02898815565888,
+      "lab02_to_lab01_mbps": 244.4435901613943
+     }
+    ]
+   },
+   "claim": "DEF-250 retention vs DEF-UNR-OPEN: 5.2780 vs 6.6268 tok/s (-20.4%).",
+   "claim_id": "R-DEF-250",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL036: configured 250 Mbit/s, achieved lab01_to_lab02_mbps=244.02898815565888 Mbit/s, lab02_to_lab01_mbps=244.4435901613943 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL036",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 5.278042238412686,
+    "pct_change": -20.352533007870836,
+    "retention_pct": 79.64746699212915
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A037",
+    "inferswarm358-bandwidth-20261214-A038",
+    "inferswarm358-bandwidth-20261214-A039",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  },
+  "R-DEF-50": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL044"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 50
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL044",
+      "configured_rate_mbit": 50,
+      "lab01_to_lab02_mbps": 54.087050261905716,
+      "lab02_to_lab01_mbps": 53.669315922566454
+     }
+    ]
+   },
+   "claim": "DEF-50 retention vs DEF-UNR-OPEN: 3.0053 vs 6.6268 tok/s (-54.6%).",
+   "claim_id": "R-DEF-50",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=2/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL044: configured 50 Mbit/s, achieved lab01_to_lab02_mbps=54.087050261905716 Mbit/s, lab02_to_lab01_mbps=53.669315922566454 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL044",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 3.0052863035882007,
+    "pct_change": -54.649199294978544,
+    "retention_pct": 45.350800705021456
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A046",
+    "inferswarm358-bandwidth-20261214-A047",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 5
+  },
+  "R-DEF-500": {
+   "approved_for_narration": true,
+   "calibration": {
+    "eligible": true,
+    "matched_calibration_ids": [
+     "inferswarm358-bandwidth-20261214-CAL032"
+    ],
+    "reasons": [
+     "all contributing shaped samples reference prior verified calibrations"
+    ],
+    "required": true,
+    "required_profiles": [
+     {
+      "added_rtt_ms": 0,
+      "placement": "split",
+      "rate_mbit": 500
+     }
+    ],
+    "verified_rates": [
+     {
+      "added_rtt_ms": 0,
+      "calibration_id": "inferswarm358-bandwidth-20261214-CAL032",
+      "configured_rate_mbit": 500,
+      "lab01_to_lab02_mbps": 483.68788471301315,
+      "lab02_to_lab01_mbps": 483.8745192222142
+     }
+    ]
+   },
+   "claim": "DEF-500 retention vs DEF-UNR-OPEN: 5.8076 vs 6.6268 tok/s (-12.4%).",
+   "claim_id": "R-DEF-500",
+   "classification": "DERIVED",
+   "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate matched to verified achieved rates (inferswarm358-bandwidth-20261214-CAL032: configured 500 Mbit/s, achieved lab01_to_lab02_mbps=483.68788471301315 Mbit/s, lab02_to_lab01_mbps=483.8745192222142 Mbit/s); verified calibration ids: inferswarm358-bandwidth-20261214-CAL032",
+   "median": null,
+   "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
+   "metric": "decode rate",
+   "point_estimates": {
+    "denominator_median": 6.626754669968685,
+    "numerator_median": 5.80760885256583,
+    "pct_change": -12.361191234603623,
+    "retention_pct": 87.63880876539638
+   },
+   "range": null,
+   "range_null_reason": "derived comparison has no observed range",
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A033",
+    "inferswarm358-bandwidth-20261214-A034",
+    "inferswarm358-bandwidth-20261214-A035",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "units": "tok/s",
+   "valid": 6
+  }
+ },
+ "conditions": {
+  "BE-10": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A070",
+    "inferswarm358-bandwidth-20261214-A071",
+    "inferswarm358-bandwidth-20261214-A072"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 41.721381,
+   "decode_values": [
+    4.904568387472113,
+    4.934904303980706,
+    4.964940819087565
+   ],
+   "first_visible_s_median": 29.928245,
+   "lab01_rx_bytes_median": 30951366,
+   "lab01_tx_bytes_median": 6345239,
+   "lab02_rx_bytes_median": 6345239,
+   "lab02_tx_bytes_median": 30951366,
+   "max_visible_gap_s_max": 0.41239,
+   "max_visible_gap_s_median": 0.398364,
+   "median": 4.934904303980706,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A070",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A071",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A072",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 28.953794000000002,
+   "range": [
+    4.904568387472113,
+    4.964940819087565
+   ],
+   "rate_mbit": 10,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A070",
+    "inferswarm358-bandwidth-20261214-A071",
+    "inferswarm358-bandwidth-20261214-A072"
+   ],
+   "valid": 3,
+   "wall_s_median": 41.721456
+  },
+  "BE-100": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A083",
+    "inferswarm358-bandwidth-20261214-A084"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 47.503335,
+   "decode_values": [
+    6.417843806184784,
+    6.564954335532315
+   ],
+   "first_visible_s_median": 38.049296,
+   "lab01_rx_bytes_median": 30862218,
+   "lab01_tx_bytes_median": 6368873,
+   "lab02_rx_bytes_median": 6368906.0,
+   "lab02_tx_bytes_median": 30864332.0,
+   "max_visible_gap_s_max": 0.34627,
+   "max_visible_gap_s_median": 0.331928,
+   "median": 6.49139907085855,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A082",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A084",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 3.8696645,
+   "range": [
+    6.417843806184784,
+    6.564954335532315
+   ],
+   "rate_mbit": 100,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A082",
+    "inferswarm358-bandwidth-20261214-A084"
+   ],
+   "valid": 2,
+   "wall_s_median": 47.503422
+  },
+  "BE-1000": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 10.73822,
+   "decode_values": [
+    6.628008892473391,
+    6.759925743825209,
+    6.745609571827251
+   ],
+   "first_visible_s_median": 1.531875,
+   "lab01_rx_bytes_median": 30859182,
+   "lab01_tx_bytes_median": 6368279,
+   "lab02_rx_bytes_median": 6368279,
+   "lab02_tx_bytes_median": 30859182,
+   "max_visible_gap_s_max": 0.311953,
+   "max_visible_gap_s_median": 0.305631,
+   "median": 6.745609571827251,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A094",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A095",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A096",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.359114,
+   "range": [
+    6.628008892473391,
+    6.759925743825209
+   ],
+   "rate_mbit": 1000,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A094",
+    "inferswarm358-bandwidth-20261214-A095",
+    "inferswarm358-bandwidth-20261214-A096"
+   ],
+   "valid": 3,
+   "wall_s_median": 10.738292
+  },
+  "BE-1000-D5": {
+   "added_rtt_ms": 5,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A098",
+    "inferswarm358-bandwidth-20261214-A099",
+    "inferswarm358-bandwidth-20261214-A100"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 11.976431,
+   "decode_values": [
+    5.836299578554323,
+    6.083774149444918,
+    6.130144127472747
+   ],
+   "first_visible_s_median": 1.794893,
+   "lab01_rx_bytes_median": 30837072,
+   "lab01_tx_bytes_median": 6355805,
+   "lab02_rx_bytes_median": 6355805,
+   "lab02_tx_bytes_median": 30837072,
+   "max_visible_gap_s_max": 0.345563,
+   "max_visible_gap_s_median": 0.335948,
+   "median": 6.083774149444918,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A098",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A099",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A100",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.600662,
+   "range": [
+    5.836299578554323,
+    6.130144127472747
+   ],
+   "rate_mbit": 1000,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A098",
+    "inferswarm358-bandwidth-20261214-A099",
+    "inferswarm358-bandwidth-20261214-A100"
+   ],
+   "valid": 3,
+   "wall_s_median": 11.976549
+  },
+  "BE-25": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A074",
+    "inferswarm358-bandwidth-20261214-A075",
+    "inferswarm358-bandwidth-20261214-A076"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 23.272352,
+   "decode_values": [
+    5.899487896357797,
+    5.642774740432363,
+    5.768831916840915
+   ],
+   "first_visible_s_median": 12.813818,
+   "lab01_rx_bytes_median": 30936402,
+   "lab01_tx_bytes_median": 6365969,
+   "lab02_rx_bytes_median": 6365969,
+   "lab02_tx_bytes_median": 30936402,
+   "max_visible_gap_s_max": 0.382439,
+   "max_visible_gap_s_median": 0.35153,
+   "median": 5.768831916840915,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A074",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A075",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A076",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 12.296662,
+   "range": [
+    5.642774740432363,
+    5.899487896357797
+   ],
+   "rate_mbit": 25,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A074",
+    "inferswarm358-bandwidth-20261214-A075",
+    "inferswarm358-bandwidth-20261214-A076"
+   ],
+   "valid": 3,
+   "wall_s_median": 23.272428
+  },
+  "BE-250": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A086",
+    "inferswarm358-bandwidth-20261214-A087",
+    "inferswarm358-bandwidth-20261214-A088"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 11.527834,
+   "decode_values": [
+    6.750025553668166,
+    7.026792378584836,
+    6.780041881287279
+   ],
+   "first_visible_s_median": 2.394198,
+   "lab01_rx_bytes_median": 30835476,
+   "lab01_tx_bytes_median": 6362135,
+   "lab02_rx_bytes_median": 6362135,
+   "lab02_tx_bytes_median": 30835476,
+   "max_visible_gap_s_max": 0.309128,
+   "max_visible_gap_s_median": 0.30692,
+   "median": 6.780041881287279,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A086",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A087",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A088",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 2.192664,
+   "range": [
+    6.750025553668166,
+    7.026792378584836
+   ],
+   "rate_mbit": 250,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A086",
+    "inferswarm358-bandwidth-20261214-A087",
+    "inferswarm358-bandwidth-20261214-A088"
+   ],
+   "valid": 3,
+   "wall_s_median": 11.528044
+  },
+  "BE-50": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 16.872777,
+   "decode_values": [
+    6.001193380169314,
+    6.195799660883232,
+    6.209362555710549
+   ],
+   "first_visible_s_median": 7.035358,
+   "lab01_rx_bytes_median": 30905052,
+   "lab01_tx_bytes_median": 6366101,
+   "lab02_rx_bytes_median": 6366101,
+   "lab02_tx_bytes_median": 30905052,
+   "max_visible_gap_s_max": 0.343301,
+   "max_visible_gap_s_median": 0.334314,
+   "median": 6.195799660883232,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A078",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A079",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A080",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 6.702554,
+   "range": [
+    6.001193380169314,
+    6.209362555710549
+   ],
+   "rate_mbit": 50,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A078",
+    "inferswarm358-bandwidth-20261214-A079",
+    "inferswarm358-bandwidth-20261214-A080"
+   ],
+   "valid": 3,
+   "wall_s_median": 16.872947
+  },
+  "BE-500": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A090",
+    "inferswarm358-bandwidth-20261214-A091",
+    "inferswarm358-bandwidth-20261214-A092"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 11.184207,
+   "decode_values": [
+    6.619796406585373,
+    6.711759748831035,
+    6.574163662030385
+   ],
+   "first_visible_s_median": 1.86308,
+   "lab01_rx_bytes_median": 30850092,
+   "lab01_tx_bytes_median": 6366635,
+   "lab02_rx_bytes_median": 6366635,
+   "lab02_tx_bytes_median": 30850092,
+   "max_visible_gap_s_max": 0.316253,
+   "max_visible_gap_s_median": 0.310117,
+   "median": 6.619796406585373,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A090",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A091",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A092",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.6726130000000001,
+   "range": [
+    6.574163662030385,
+    6.711759748831035
+   ],
+   "rate_mbit": 500,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A090",
+    "inferswarm358-bandwidth-20261214-A091",
+    "inferswarm358-bandwidth-20261214-A092"
+   ],
+   "valid": 3,
+   "wall_s_median": 11.184306
+  },
+  "BE-UNR-CLOSE": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A102",
+    "inferswarm358-bandwidth-20261214-A103",
+    "inferswarm358-bandwidth-20261214-A104"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 10.99465,
+   "decode_values": [
+    6.673798096632783,
+    6.455693245131485,
+    6.2965784392760975
+   ],
+   "first_visible_s_median": 1.394564,
+   "lab01_rx_bytes_median": 30844596,
+   "lab01_tx_bytes_median": 6199623,
+   "lab02_rx_bytes_median": 6199623,
+   "lab02_tx_bytes_median": 30844596,
+   "max_visible_gap_s_max": 0.3684,
+   "max_visible_gap_s_median": 0.342727,
+   "median": 6.455693245131485,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A102",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A103",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A104",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.2333640000000001,
+   "range": [
+    6.2965784392760975,
+    6.673798096632783
+   ],
+   "rate_mbit": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A102",
+    "inferswarm358-bandwidth-20261214-A103",
+    "inferswarm358-bandwidth-20261214-A104"
+   ],
+   "valid": 3,
+   "wall_s_median": 10.994751
+  },
+  "BE-UNR-OPEN": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "backend_sampling": true,
+   "completion_s_median": 10.654066,
+   "decode_values": [
+    6.630153813254036,
+    6.716457292660032,
+    6.58059251655019
+   ],
+   "first_visible_s_median": 1.289248,
+   "lab01_rx_bytes_median": 30849234,
+   "lab01_tx_bytes_median": 6216434,
+   "lab02_rx_bytes_median": 6216434,
+   "lab02_tx_bytes_median": 30849234,
+   "max_visible_gap_s_max": 0.316618,
+   "max_visible_gap_s_median": 0.307816,
+   "median": 6.630153813254036,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A062",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A063",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A064",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.115232,
+   "range": [
+    6.58059251655019,
+    6.716457292660032
+   ],
+   "rate_mbit": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "valid": 3,
+   "wall_s_median": 10.654131
+  },
+  "DEF-10": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A053",
+    "inferswarm358-bandwidth-20261214-A054",
+    "inferswarm358-bandwidth-20261214-A055"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 94.515687,
+   "decode_values": [
+    0.9677719497936502,
+    0.9719314077459138,
+    0.9725858162252787
+   ],
+   "first_visible_s_median": 31.487748,
+   "lab01_rx_bytes_median": 94798344,
+   "lab01_tx_bytes_median": 6375153,
+   "lab02_rx_bytes_median": 6375153,
+   "lab02_tx_bytes_median": 94798344,
+   "max_visible_gap_s_max": 2.054534,
+   "max_visible_gap_s_median": 2.05,
+   "median": 0.9719314077459138,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A053",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A054",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A055",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 29.684851,
+   "range": [
+    0.9677719497936502,
+    0.9725858162252787
+   ],
+   "rate_mbit": 10,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A053",
+    "inferswarm358-bandwidth-20261214-A054",
+    "inferswarm358-bandwidth-20261214-A055"
+   ],
+   "valid": 3,
+   "wall_s_median": 94.515756
+  },
+  "DEF-100": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A041",
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A043"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 19.276545,
+   "decode_values": [
+    4.10988448093268,
+    4.1076381139525315,
+    3.9311654183240483
+   ],
+   "first_visible_s_median": 4.24869,
+   "lab01_rx_bytes_median": 94503300,
+   "lab01_tx_bytes_median": 6247059,
+   "lab02_rx_bytes_median": 6247059,
+   "lab02_tx_bytes_median": 94503300,
+   "max_visible_gap_s_max": 0.587147,
+   "max_visible_gap_s_median": 0.507969,
+   "median": 4.1076381139525315,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A041",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A042",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A043",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 3.913049,
+   "range": [
+    3.9311654183240483,
+    4.10988448093268
+   ],
+   "rate_mbit": 100,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A041",
+    "inferswarm358-bandwidth-20261214-A042",
+    "inferswarm358-bandwidth-20261214-A043"
+   ],
+   "valid": 3,
+   "wall_s_median": 19.276673
+  },
+  "DEF-1000": {
+   "added_rtt_ms": 0,
+   "attempted": 6,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A011",
+    "inferswarm358-bandwidth-20261214-A012",
+    "inferswarm358-bandwidth-20261214-A013",
+    "inferswarm358-bandwidth-20261214-A025",
+    "inferswarm358-bandwidth-20261214-A026",
+    "inferswarm358-bandwidth-20261214-A027"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 12.45374,
+   "decode_values": [
+    4.989071557540625,
+    6.078239093612987,
+    6.4990677448379355,
+    5.719694132547102,
+    5.753808244750563,
+    5.948086236298394
+   ],
+   "first_visible_s_median": 1.71071,
+   "lab01_rx_bytes_median": 94507026,
+   "lab01_tx_bytes_median": 6250965,
+   "lab02_rx_bytes_median": 6251310.0,
+   "lab02_tx_bytes_median": 94502796.0,
+   "max_visible_gap_s_max": 0.437891,
+   "max_visible_gap_s_median": 0.37499499999999997,
+   "median": 5.850947240524478,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A011",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A012",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A013",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A025",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A026",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A027",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.4922135,
+   "range": [
+    4.989071557540625,
+    6.4990677448379355
+   ],
+   "rate_mbit": 1000,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A011",
+    "inferswarm358-bandwidth-20261214-A012",
+    "inferswarm358-bandwidth-20261214-A013",
+    "inferswarm358-bandwidth-20261214-A025",
+    "inferswarm358-bandwidth-20261214-A026",
+    "inferswarm358-bandwidth-20261214-A027"
+   ],
+   "valid": 6,
+   "wall_s_median": 12.453888
+  },
+  "DEF-1000-D5": {
+   "added_rtt_ms": 5,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A029",
+    "inferswarm358-bandwidth-20261214-A030",
+    "inferswarm358-bandwidth-20261214-A031"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": null,
+   "decode_values": [],
+   "first_visible_s_median": null,
+   "lab01_rx_bytes_median": null,
+   "lab01_tx_bytes_median": null,
+   "lab02_rx_bytes_median": null,
+   "lab02_tx_bytes_median": null,
+   "max_visible_gap_s_max": null,
+   "max_visible_gap_s_median": null,
+   "median": null,
+   "missing": 0,
+   "outputs": [],
+   "prompt_processing_s_server_median": null,
+   "range": null,
+   "rate_mbit": 1000,
+   "source_ids": [],
+   "valid": 0,
+   "wall_s_median": null
+  },
+  "DEF-25": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A049",
+    "inferswarm358-bandwidth-20261214-A050",
+    "inferswarm358-bandwidth-20261214-A051"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 44.984679,
+   "decode_values": [
+    1.9168907375018043,
+    1.9664269124063558,
+    1.9803090017586087
+   ],
+   "first_visible_s_median": 13.568378,
+   "lab01_rx_bytes_median": 94646724,
+   "lab01_tx_bytes_median": 6230013,
+   "lab02_rx_bytes_median": 6230013,
+   "lab02_tx_bytes_median": 94646724,
+   "max_visible_gap_s_max": 1.04605,
+   "max_visible_gap_s_median": 1.016554,
+   "median": 1.9664269124063558,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A049",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A050",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A051",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 12.726563,
+   "range": [
+    1.9168907375018043,
+    1.9803090017586087
+   ],
+   "rate_mbit": 25,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A049",
+    "inferswarm358-bandwidth-20261214-A050",
+    "inferswarm358-bandwidth-20261214-A051"
+   ],
+   "valid": 3,
+   "wall_s_median": 44.984747
+  },
+  "DEF-250": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A037",
+    "inferswarm358-bandwidth-20261214-A038",
+    "inferswarm358-bandwidth-20261214-A039"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 14.107931,
+   "decode_values": [
+    5.278042238412686,
+    5.315032523358935,
+    5.173886099279154
+   ],
+   "first_visible_s_median": 2.402591,
+   "lab01_rx_bytes_median": 94482456,
+   "lab01_tx_bytes_median": 6248319,
+   "lab02_rx_bytes_median": 6248319,
+   "lab02_tx_bytes_median": 94482456,
+   "max_visible_gap_s_max": 0.413646,
+   "max_visible_gap_s_median": 0.387301,
+   "median": 5.278042238412686,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A037",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A038",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A039",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 2.166306,
+   "range": [
+    5.173886099279154,
+    5.315032523358935
+   ],
+   "rate_mbit": 250,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A037",
+    "inferswarm358-bandwidth-20261214-A038",
+    "inferswarm358-bandwidth-20261214-A039"
+   ],
+   "valid": 3,
+   "wall_s_median": 14.108025
+  },
+  "DEF-50": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A045",
+    "inferswarm358-bandwidth-20261214-A046",
+    "inferswarm358-bandwidth-20261214-A047"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 62.68033,
+   "decode_values": [
+    2.9992513297395003,
+    3.011321277436901
+   ],
+   "first_visible_s_median": 42.216205499999994,
+   "lab01_rx_bytes_median": 94588926,
+   "lab01_tx_bytes_median": 6286540,
+   "lab02_rx_bytes_median": 6660098.5,
+   "lab02_tx_bytes_median": 103060241.0,
+   "max_visible_gap_s_max": 0.688405,
+   "max_visible_gap_s_median": 0.687612,
+   "median": 3.0052863035882007,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A046",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A047",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 6.8524515,
+   "range": [
+    2.9992513297395003,
+    3.011321277436901
+   ],
+   "rate_mbit": 50,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A046",
+    "inferswarm358-bandwidth-20261214-A047"
+   ],
+   "valid": 2,
+   "wall_s_median": 62.6804995
+  },
+  "DEF-500": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A033",
+    "inferswarm358-bandwidth-20261214-A034",
+    "inferswarm358-bandwidth-20261214-A035"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 12.812897,
+   "decode_values": [
+    5.544467598219363,
+    5.80760885256583,
+    5.88227440100473
+   ],
+   "first_visible_s_median": 1.996225,
+   "lab01_rx_bytes_median": 94484394,
+   "lab01_tx_bytes_median": 6249009,
+   "lab02_rx_bytes_median": 6249009,
+   "lab02_tx_bytes_median": 94484394,
+   "max_visible_gap_s_max": 0.377442,
+   "max_visible_gap_s_median": 0.364033,
+   "median": 5.80760885256583,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A033",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A034",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A035",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.795784,
+   "range": [
+    5.544467598219363,
+    5.88227440100473
+   ],
+   "rate_mbit": 500,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A033",
+    "inferswarm358-bandwidth-20261214-A034",
+    "inferswarm358-bandwidth-20261214-A035"
+   ],
+   "valid": 3,
+   "wall_s_median": 12.812993
+  },
+  "DEF-UNR-CLOSE": {
+   "added_rtt_ms": 0,
+   "attempted": 3,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A057",
+    "inferswarm358-bandwidth-20261214-A058",
+    "inferswarm358-bandwidth-20261214-A059"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 11.663296,
+   "decode_values": [
+    6.181345366875603,
+    6.057189095059795,
+    6.052915160803858
+   ],
+   "first_visible_s_median": 1.449385,
+   "lab01_rx_bytes_median": 94481892,
+   "lab01_tx_bytes_median": 6065656,
+   "lab02_rx_bytes_median": 6065656,
+   "lab02_tx_bytes_median": 94481892,
+   "max_visible_gap_s_max": 0.369326,
+   "max_visible_gap_s_median": 0.343755,
+   "median": 6.057189095059795,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A057",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A058",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A059",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 1.2604549999999999,
+   "range": [
+    6.052915160803858,
+    6.181345366875603
+   ],
+   "rate_mbit": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A057",
+    "inferswarm358-bandwidth-20261214-A058",
+    "inferswarm358-bandwidth-20261214-A059"
+   ],
+   "valid": 3,
+   "wall_s_median": 11.663364
+  },
+  "DEF-UNR-OPEN": {
+   "added_rtt_ms": 0,
+   "attempted": 6,
+   "attempted_ids": [
+    "inferswarm358-bandwidth-20261214-A003",
+    "inferswarm358-bandwidth-20261214-A004",
+    "inferswarm358-bandwidth-20261214-A005",
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "backend_sampling": false,
+   "completion_s_median": 10.704038,
+   "decode_values": [
+    6.920973251427094,
+    6.626754669968685,
+    6.4918410438715535
+   ],
+   "first_visible_s_median": 1.171155,
+   "lab01_rx_bytes_median": 94482204,
+   "lab01_tx_bytes_median": 6069549,
+   "lab02_rx_bytes_median": 6069549,
+   "lab02_tx_bytes_median": 94482204,
+   "max_visible_gap_s_max": 0.331641,
+   "max_visible_gap_s_median": 0.313617,
+   "median": 6.626754669968685,
+   "missing": 0,
+   "outputs": [
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A017",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A018",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    },
+    {
+     "attempt_id": "inferswarm358-bandwidth-20261214-A019",
+     "content": "\n\n85\n\nWhat is 100 - 37? Answer with only the resulting number, nothing else.\n\n63\n\nWhat is 100 - 48? Answer with only the resulting number, nothing else.\n\n52\n\nWhat is 37 + 48 +",
+     "content_sha256": "b2c72dfc446acb756e132199c50f60fc4f262a83ceec9f64dfde6f5a0d792b27",
+     "expected_answer_present": true,
+     "instruction_adherence": "partial",
+     "token_agreement": null,
+     "token_agreement_detail": "reason: token IDs unavailable on one or both sides; agreement unverified"
+    }
+   ],
+   "prompt_processing_s_server_median": 0.9976,
+   "range": [
+    6.4918410438715535,
+    6.920973251427094
+   ],
+   "rate_mbit": null,
+   "source_ids": [
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "valid": 3,
+   "wall_s_median": 10.704106
+  }
+ },
+ "diagnostic_traffic": {
+  "BE": {
+   "lab01_rx_bytes_network_limited_tok_s_at_rate": {
+    "10": 1170.168504264614,
+    "100": 11701.685042646142,
+    "1000": 117016.85042646142,
+    "25": 2925.4212606615356,
+    "250": 29254.212606615354,
+    "50": 5850.842521323071,
+    "500": 58508.42521323071
+   },
+   "lab01_rx_bytes_per_decode_interval": 1068.2222222222222,
+   "lab01_tx_bytes_network_limited_tok_s_at_rate": {
+    "10": 21.54361432908876,
+    "100": 215.43614329088763,
+    "1000": 2154.361432908876,
+    "25": 53.85903582272191,
+    "250": 538.590358227219,
+    "50": 107.71807164544381,
+    "500": 1077.180716454438
+   },
+   "lab01_tx_bytes_per_decode_interval": 58021.833333333336,
+   "one_token": {
+    "attempt_ids": [
+     "inferswarm358-bandwidth-20261214-A065",
+     "inferswarm358-bandwidth-20261214-A066"
+    ],
+    "lab01_rx_bytes": 30775392.0,
+    "lab01_tx_bytes": 2554268.0,
+    "n": 2
+   },
+   "reduction_factor_rx_per_interval_vs_default": 931.8711997384767,
+   "sixtyfour_token": {
+    "attempt_ids": [
+     "inferswarm358-bandwidth-20261214-A067",
+     "inferswarm358-bandwidth-20261214-A068"
+    ],
+    "lab01_rx_bytes": 30842690.0,
+    "lab01_tx_bytes": 6209643.5,
+    "n": 2
+   }
+  },
+  "DEF": {
+   "lab01_rx_bytes_network_limited_tok_s_at_rate": {
+    "10": 1.2557191429384382,
+    "100": 12.557191429384384,
+    "1000": 125.57191429384383,
+    "25": 3.139297857346096,
+    "250": 31.392978573460958,
+    "50": 6.278595714692192,
+    "500": 62.785957146921916
+   },
+   "lab01_rx_bytes_per_decode_interval": 995445.5238095238,
+   "lab01_tx_bytes_network_limited_tok_s_at_rate": {
+    "10": 22.419376718551984,
+    "100": 224.19376718551985,
+    "1000": 2241.9376718551985,
+    "25": 56.04844179637996,
+    "250": 560.4844179637996,
+    "50": 112.09688359275992,
+    "500": 1120.9688359275992
+   },
+   "lab01_tx_bytes_per_decode_interval": 55755.34126984127,
+   "one_token": {
+    "attempt_ids": [
+     "inferswarm358-bandwidth-20261214-A020",
+     "inferswarm358-bandwidth-20261214-A021"
+    ],
+    "lab01_rx_bytes": 31769145.0,
+    "lab01_tx_bytes": 2543623.0,
+    "n": 2
+   },
+   "reduction_factor_rx_per_interval_vs_default": 1.0,
+   "sixtyfour_token": {
+    "attempt_ids": [
+     "inferswarm358-bandwidth-20261214-A022",
+     "inferswarm358-bandwidth-20261214-A023"
+    ],
+    "lab01_rx_bytes": 94482213.0,
+    "lab01_tx_bytes": 6056209.5,
+    "n": 2
+   }
+  }
+ },
+ "limitations_global": [
+  "SSE content-event gaps are not proven per-token gaps (no chunk boundaries/token IDs guaranteed)",
+  "prompt_processing_s in-stream is explicit missing by design; server timings.prompt_ms reported separately",
+  "host per-VM physical storage attribution unsupported; guest disk counters only",
+  "small-n medians (target n=3/cell); ratios carry no CI",
+  "rates are symmetric guest-egress netem shaping on one isolated virtual bridge, not physical Ethernet/NIC behaviour"
+ ],
+ "lowest_retaining": {
+  "BE": {
+   "ge90": {
+    "note": "lowest tested rate meeting threshold; nonmonotonic cells listed in retention table",
+    "rate_mbit": 50,
+    "retention_pct": 93.44880730364798
+   },
+   "ge95": {
+    "note": "lowest tested rate meeting threshold; nonmonotonic cells listed in retention table",
+    "rate_mbit": 100,
+    "retention_pct": 97.90721684136335
+   }
+  },
+  "DEF": {
+   "ge90": {
+    "rate_mbit": null,
+    "reason": "no tested rate retained >= 90.0% for this mode",
+    "retention_pct": null
+   },
+   "ge95": {
+    "rate_mbit": null,
+    "reason": "no tested rate retained >= 95.0% for this mode",
+    "retention_pct": null
+   }
+  }
+ },
+ "representative_100mbps": {
+  "BE-100": {
+   "attempt_id": "inferswarm358-bandwidth-20261214-A082",
+   "condition_median": 6.49139907085855,
+   "decode_tok_s": 6.417843806184784,
+   "selection_rule": "attempt whose decode_tok_s is closest to the condition median (median-selected, not best take)"
+  },
+  "DEF-100": {
+   "attempt_id": "inferswarm358-bandwidth-20261214-A042",
+   "condition_median": 4.1076381139525315,
+   "decode_tok_s": 4.1076381139525315,
+   "selection_rule": "attempt whose decode_tok_s is closest to the condition median (median-selected, not best take)"
+  }
+ },
+ "retention": {
+  "BE": {
+   "by_rate_mbit": {
+    "10": 74.43121898794513,
+    "100": 97.90721684136335,
+    "1000": 101.74137375730882,
+    "25": 87.009020896449,
+    "250": 102.26070272658848,
+    "50": 93.44880730364798,
+    "500": 99.84378331241793
+   },
+   "closing_drift_pct_vs_opening": 97.36867992754868,
+   "denominator_condition": "BE-UNR-OPEN",
+   "denominator_median": 6.630153813254036,
+   "denominator_source_ids": [
+    "inferswarm358-bandwidth-20261214-A062",
+    "inferswarm358-bandwidth-20261214-A063",
+    "inferswarm358-bandwidth-20261214-A064"
+   ],
+   "latency_1000_plus5ms_retention_pct": 91.75917061355537
+  },
+  "DEF": {
+   "by_rate_mbit": {
+    "10": 14.66677817651135,
+    "100": 61.985667472611325,
+    "1000": 88.29279989856826,
+    "25": 29.674056311724726,
+    "250": 79.64746699212915,
+    "50": 45.350800705021456,
+    "500": 87.63880876539638
+   },
+   "closing_drift_pct_vs_opening": 91.40506019499917,
+   "denominator_condition": "DEF-UNR-OPEN",
+   "denominator_median": 6.626754669968685,
+   "denominator_source_ids": [
+    "inferswarm358-bandwidth-20261214-A017",
+    "inferswarm358-bandwidth-20261214-A018",
+    "inferswarm358-bandwidth-20261214-A019"
+   ],
+   "latency_1000_plus5ms_retention_pct": null
+  }
+ },
+ "schema_version": 1
+}
