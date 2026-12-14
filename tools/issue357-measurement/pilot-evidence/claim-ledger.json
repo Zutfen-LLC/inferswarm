@@ -338,12 +338,12 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100BS_NS sample inferswarm357-pilot-20261213-A023: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -356,7 +356,7 @@
    "condition": "SPLIT100BS_NS",
    "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
    "formula": "median of decode_tok_s over valid sample attempts in condition",
-   "limitations": "singleton (n=1): median/range withheld per F07; point value in values[]; configured rate only; achieved rate unverified (no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213; calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned)",
+   "limitations": "singleton (n=1): median/range withheld per F07; point value in values[]; configured rate only; achieved rate unverified (SPLIT100BS_NS sample inferswarm357-pilot-20261213-A023: missing calibration_refs)",
    "median": null,
    "median_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
    "metric": "decode rate",
@@ -382,12 +382,14 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A020: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A021: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A022: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -400,7 +402,7 @@
    "condition": "SPLIT100BS_S",
    "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
    "formula": "median of decode_tok_s over valid sample attempts in condition",
-   "limitations": "small-n screen; same-host limitation applies; configured rate only; achieved rate unverified (no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213; calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned)",
+   "limitations": "small-n screen; same-host limitation applies; configured rate only; achieved rate unverified (SPLIT100BS_S sample inferswarm357-pilot-20261213-A020: missing calibration_refs; SPLIT100BS_S sample inferswarm357-pilot-20261213-A021: missing calibration_refs; SPLIT100BS_S sample inferswarm357-pilot-20261213-A022: missing calibration_refs)",
    "median": 7.476060585994989,
    "median_null_reason": null,
    "metric": "decode rate",
@@ -429,12 +431,12 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100_NS sample inferswarm357-pilot-20261213-A018: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -447,7 +449,7 @@
    "condition": "SPLIT100_NS",
    "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
    "formula": "median of decode_tok_s over valid sample attempts in condition",
-   "limitations": "singleton (n=1): median/range withheld per F07; point value in values[]; configured rate only; achieved rate unverified (no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213; calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned)",
+   "limitations": "singleton (n=1): median/range withheld per F07; point value in values[]; configured rate only; achieved rate unverified (SPLIT100_NS sample inferswarm357-pilot-20261213-A018: missing calibration_refs)",
    "median": null,
    "median_null_reason": "singleton (n=1): median/range withheld per F07; point value in values[]",
    "metric": "decode rate",
@@ -473,12 +475,14 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -491,7 +495,7 @@
    "condition": "SPLIT100_S",
    "exclusions": "warmups, diagnostics, failed and non-sample attempts excluded; retained in attempted counts",
    "formula": "median of decode_tok_s over valid sample attempts in condition",
-   "limitations": "small-n screen; same-host limitation applies; configured rate only; achieved rate unverified (no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213; calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned)",
+   "limitations": "small-n screen; same-host limitation applies; configured rate only; achieved rate unverified (SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs)",
    "median": 4.582082109747703,
    "median_null_reason": null,
    "metric": "decode rate",
@@ -618,12 +622,17 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A020: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A021: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A022: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -634,7 +643,7 @@
    "claim_id": "K-BS100",
    "classification": "DERIVED",
    "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
-   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate only; achieved rate unverified: no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213; calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate only; achieved rate unverified: SPLIT100BS_S sample inferswarm357-pilot-20261213-A020: missing calibration_refs; SPLIT100BS_S sample inferswarm357-pilot-20261213-A021: missing calibration_refs; SPLIT100BS_S sample inferswarm357-pilot-20261213-A022: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs",
    "median": null,
    "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
    "metric": "decode rate",
@@ -702,12 +711,14 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -718,7 +729,7 @@
    "claim_id": "K-100-UNSHAPED",
    "classification": "DERIVED",
    "formula": "pct = 100*(median_num-median_den)/median_den; retention = 100*median_num/median_den",
-   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate only; achieved rate unverified: no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213; calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned",
+   "limitations": "small-n medians (valid n=3/3); ratio uncertainty not quantified (no CI); per-condition ranges do not overlap; configured rate only; achieved rate unverified: SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs; SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs",
    "median": null,
    "median_null_reason": "derived comparison is a point estimate, not an observed distribution",
    "metric": "decode rate",

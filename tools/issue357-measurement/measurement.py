@@ -408,23 +408,69 @@ def retention_percent(numerator_median, denominator_median):
     return 100.0 * numerator_median / denominator_median
 
 
-def _fmt_rate(v):
-    if isinstance(v, float) and v.is_integer(): return str(int(v))
-    return str(v)
+def configured_delay(row):
+    """Configured added RTT in ms (#354 convention); rate-only v1 means zero."""
+    profile = row.get("network_profile", {})
+    keys = ("added_rtt_ms", "delay_ms", "configured_delay_ms", "delay_ms_rtt", "added_delay_ms")
+    values = [obj[k] for obj in (row, profile) if isinstance(obj, dict) for k in keys if k in obj]
+    if not values:
+        return 0
+    if all(_finite_num(v) and v >= 0 and v == values[0] for v in values):
+        return values[0]
+    return None  # Invalid or contradictory settings are not zero delay.
 
 
-def _explicit_network_profile(row):
-    np = row.get("network_profile")
-    if isinstance(np, dict) and "placement" in np and ("rate_mbit" in np or "configured_rate_mbit" in np):
-        rate = np["rate_mbit"] if "rate_mbit" in np else np["configured_rate_mbit"]
-        return {"placement": np["placement"], "rate_mbit": rate}
-    if "configured_rate_mbit" in row and "placement" in row:
-        return {"placement": row["placement"], "rate_mbit": row["configured_rate_mbit"]}
+def _matches_profile(row, profile):
+    placement, rate, delay = profile["placement"], profile["rate_mbit"], profile["added_rtt_ms"]
+    if not placement or not is_valid_achieved_rate(rate) or delay is None or configured_delay(row) != delay:
+        return False
+    if "network_profile" in row:
+        explicit = row["network_profile"]
+        if not isinstance(explicit, dict) or explicit.get("placement") != placement:
+            return False
+        if "rate_mbit" not in explicit and "configured_rate_mbit" not in explicit:
+            return False
+    elif "configured_rate_mbit" not in row or "placement" not in row:
+        return False
+    # Reject contradictory nested and top-level bindings, including bool == 1.
+    for obj in (row, row.get("network_profile", {})):
+        if obj.get("placement", placement) != placement:
+            return False
+        for key in ("rate_mbit", "configured_rate_mbit"):
+            if key in obj and (not is_valid_achieved_rate(obj[key]) or obj[key] != rate):
+                return False
+    return True
+
+
+def _calibration_problem(row, campaign_id, profile):
+    if row.get("attempt_kind") != "calibration":
+        return "unknown calibration ID"
+    if row.get("campaign_id") != campaign_id:
+        return "campaign mismatch"
+    if not _matches_profile(row, profile):
+        return "missing or mismatched network profile"
+    if str(row.get("status", "")).lower() not in VALID_STATUSES:
+        return f"failed status {row.get('status')!r}"
+    cal = row.get("calibration")
+    for direction in ("lab01_to_lab02_mbps", "lab02_to_lab01_mbps"):
+        if not isinstance(cal, dict) or not is_valid_achieved_rate(cal.get(direction)):
+            return f"missing or invalid achieved rate {direction}"
     return None
 
 
-def evaluate_calibration(rows, manifest, condition_ids):
-    collapsed = latest_by_attempt(rows)
+def evaluate_calibration(rows, manifest, condition_ids, *, stats=None):
+    """Check the exact contributing IDs against original append order, not UTC."""
+    if stats is None:
+        stats = condition_stats(rows)
+    # latest_by_attempt preserves reservation order, not completion order.
+    # A calibration's authoritative result must precede even the first row
+    # of the sample; a reservation alone is never calibration evidence.
+    first, last = {}, {}
+    for pos, row in enumerate(rows):
+        aid = row.get("attempt_id")
+        if isinstance(aid, str) and aid:
+            first.setdefault(aid, pos)
+            last[aid] = pos
     campaign_id = manifest.get("campaign_id") if isinstance(manifest, dict) else None
     conditions = {}
     if isinstance(manifest, dict):
@@ -437,89 +483,65 @@ def evaluate_calibration(rows, manifest, condition_ids):
     elif not campaign_id:
         reasons.append("manifest missing campaign_id: calibration campaign cannot be established (campaign problem)")
     required_profiles = []
-    unknown = False
-    seen_cond_ids = []
-    for cid in condition_ids or []:
-        if cid in seen_cond_ids: continue
-        seen_cond_ids.append(cid)
-        cond = conditions.get(cid) if isinstance(cid, str) else None
+    verified = {}
+    for cid in dict.fromkeys(condition_ids or []):
+        cond = conditions.get(cid)
         if cond is None:
-            unknown = True
             reasons.append(f"unknown participating condition {cid!r}: condition not found in manifest conditions")
             continue
         rate = cond.get("rate_mbit")
         placement = cond.get("placement")
-        if rate is not None and placement != "single":
-            profile = {"placement": placement, "rate_mbit": rate}
-            if not any(p["placement"] == placement and _finite_num(p["rate_mbit"]) and _finite_num(rate) and p["rate_mbit"] == rate
-                       for p in required_profiles):
-                # also dedupe non-numeric identical rates deterministically
-                if not any(p["placement"] == placement and p["rate_mbit"] == rate for p in required_profiles):
-                    required_profiles.append(profile)
-    cal_rows = [r for r in collapsed if r.get("attempt_kind") == "calibration"]
-    matched_ids = []
-    verified_rates = []
-    satisfied_flags = []
-    for profile in required_profiles:
-        pstr = f"placement={profile['placement']} rate_mbit={_fmt_rate(profile['rate_mbit'])}"
-        satisfying = []
-        failed_diag = []
-        invalid_diag = []
-        for r in cal_rows:
-            explicit = _explicit_network_profile(r)
-            campaign_ok = bool(campaign_id) and r.get("campaign_id") == campaign_id
-            profile_ok = (explicit is not None and explicit["placement"] == profile["placement"]
-                          and _finite_num(explicit["rate_mbit"]) and _finite_num(profile["rate_mbit"])
-                          and explicit["rate_mbit"] == profile["rate_mbit"])
-            status_val = str(r.get("status", ""))
-            status_ok = status_val.lower() in VALID_STATUSES
-            cal = r.get("calibration") if isinstance(r.get("calibration"), dict) else {}
-            rates_ok = (is_valid_achieved_rate(cal.get("lab01_to_lab02_mbps"))
-                        and is_valid_achieved_rate(cal.get("lab02_to_lab01_mbps")))
-            if campaign_ok and profile_ok and status_ok and rates_ok:
-                satisfying.append((r, explicit, cal))
-            elif campaign_ok and profile_ok:
-                aid_diag = r.get("attempt_id")
-                if not status_ok:
-                    failed_diag.append(f"calibration {aid_diag} for profile {pstr} in campaign {campaign_id} has failed status {status_val!r}: calibration status is not valid")
-                for direction in ("lab01_to_lab02_mbps", "lab02_to_lab01_mbps"):
-                    if not is_valid_achieved_rate(cal.get(direction)):
-                        invalid_diag.append(f"calibration {aid_diag} for profile {pstr} in campaign {campaign_id} has missing or invalid achieved rate {direction} ({cal.get(direction)!r}): achieved rate unverified")
-        satisfied_flags.append(bool(satisfying))
-        if satisfying:
-            ids = []
-            for r, explicit, cal in satisfying:
-                aid = r.get("attempt_id")
-                ids.append(aid)
-                if aid not in matched_ids: matched_ids.append(aid)
-                verified_rates.append({"calibration_id": aid,
-                                       "lab01_to_lab02_mbps": cal.get("lab01_to_lab02_mbps"),
-                                       "lab02_to_lab01_mbps": cal.get("lab02_to_lab01_mbps"),
-                                       "configured_rate_mbit": explicit["rate_mbit"]})
-            reasons.append(f"matched calibration {', '.join(str(x) for x in ids)} for profile {pstr} in campaign {campaign_id}: achieved rates verified")
-        else:
-            reasons.append(f"no successful matched calibration for profile {pstr} in campaign {campaign_id}")
-            campaign_cal_rows = [r for r in cal_rows if campaign_id and r.get("campaign_id") == campaign_id]
-            if not campaign_cal_rows:
-                reasons.append(f"missing calibration for profile {pstr} in campaign {campaign_id}: no calibration rows for the manifest campaign")
-                if cal_rows:
-                    reasons.append(f"calibration rows exist only for other campaign(s) (campaign mismatch) for profile {pstr}; no calibration rows for manifest campaign {campaign_id}")
-            reasons.extend(failed_diag)
-            reasons.extend(invalid_diag)
-            if any(_explicit_network_profile(r) is None for r in campaign_cal_rows):
-                reasons.append(f"calibration rows for campaign {campaign_id} lack explicit network-profile binding for profile {pstr}: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned")
+        delay = configured_delay(cond)
+        if placement == "single" or (rate is None and delay == 0):
+            continue
+        profile = {"placement": placement, "rate_mbit": rate, "added_rtt_ms": delay}
+        if profile not in required_profiles:
+            required_profiles.append(profile)
+        sources = stats.get(cid, {}).get("source_ids", [])
+        if not sources:
+            reasons.append(f"{cid}: no contributing samples to verify")
+        for aid in sources:
+            sample = rows[last[aid]] if aid in last else {}
+            refs = sample.get("calibration_refs")
+            prefix = f"{cid} sample {aid}"
+            if not isinstance(refs, list) or not refs:
+                reasons.append(f"{prefix}: missing calibration_refs")
+                continue
+            if not campaign_id or sample.get("campaign_id") != campaign_id or not _matches_profile(sample, profile):
+                reasons.append(f"{prefix}: missing or mismatched campaign or network profile")
+                continue
+            matched = False
+            rejected = []
+            for ref in refs:
+                if not isinstance(ref, str) or ref not in last:
+                    rejected.append(f"unknown calibration ID {ref!r}")
+                    continue
+                if last[ref] >= first[aid]:
+                    rejected.append(f"calibration {ref} did not precede sample")
+                    continue
+                evidence = rows[last[ref]]
+                problem = _calibration_problem(evidence, campaign_id, profile)
+                if problem:
+                    rejected.append(f"calibration {ref}: {problem}")
+                    continue
+                matched = True
+                cal = evidence["calibration"]
+                verified[ref] = {"calibration_id": ref, "configured_rate_mbit": rate,
+                                 "added_rtt_ms": delay,
+                                 "lab01_to_lab02_mbps": cal["lab01_to_lab02_mbps"],
+                                 "lab02_to_lab01_mbps": cal["lab02_to_lab01_mbps"]}
+            if not matched:
+                reasons.append(f"{prefix}: {'; '.join(rejected)}")
     required = bool(required_profiles)
-    if not isinstance(manifest, dict) or not campaign_id or unknown:
-        eligible = False
-    elif not required:
-        eligible = True
-        reasons = ["calibration not required: no shaped split-network condition among participating conditions"]
-    else:
-        eligible = all(satisfied_flags)
+    eligible = not reasons
+    if eligible and required:
+        reasons.append("all contributing shaped samples reference prior verified calibrations")
+    elif eligible:
+        reasons.append("calibration not required: no shaped split-network condition among participating conditions")
     return {"eligible": eligible, "required": required,
             "required_profiles": required_profiles,
-            "matched_calibration_ids": matched_ids,
-            "verified_rates": verified_rates,
+            "matched_calibration_ids": list(verified),
+            "verified_rates": list(verified.values()),
             "reasons": reasons}
 
 
@@ -538,7 +560,7 @@ def build_claims(rows, cond_key="condition_label", value_key="decode_tok_s", met
             text = f"{cond} has no valid {metric} samples (attempted={s['attempted']})."
         lim = s["median_null_reason"] or "small-n screen; same-host limitation applies"
         if manifest is not None:
-            calib = evaluate_calibration(rows, manifest, [cond])
+            calib = evaluate_calibration(rows, manifest, [cond], stats=stats)
             approved = narration_eligible(s) and calib["eligible"]
             if not calib["eligible"] and calib["required"]:
                 lim = f"{lim}; configured rate only; achieved rate unverified ({'; '.join(calib['reasons'])})"

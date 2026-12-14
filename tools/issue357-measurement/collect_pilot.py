@@ -145,6 +145,8 @@ def validate_plan(plan):
             rv = step["rate_mbit"]
             if rv is not None and not M.is_valid_achieved_rate(rv):
                 errs.append(f"step {i} rate_mbit must be positive finite number or null")
+        if M.configured_delay(step) != 0:
+            errs.append(f"step {i} pilot shaper supports zero added RTT only")
         if "placement" in step:
             if not (isinstance(step["placement"], str) and step["placement"]):
                 errs.append(f"step {i} placement must be a nonempty string")
@@ -177,6 +179,7 @@ def main():
         if step.get("action") == "server":
             raise SystemExit("server lifecycle steps are operator-driver responsibility; "
                              "collector refuses to silently skip them (declare placement/backend_sampling in condition)")
+        delay = M.configured_delay(step)
         if step.get("calibrate"):
             if "rate_mbit" in step and step["rate_mbit"] != current_rate:
                 shape(guests, cfg, step["rate_mbit"]); current_rate = step["rate_mbit"]
@@ -188,7 +191,7 @@ def main():
             row = {"attempt_id": cid,
                    "campaign_id": a.campaign_id, "attempt_kind": "calibration", "status": "valid",
                    "condition_label": step["condition_label"], "ts_start_utc": utc(),
-                   "network_profile": {"placement": placement, "rate_mbit": rate},
+                   "network_profile": {"placement": placement, "rate_mbit": rate, "added_rtt_ms": delay},
                    "configured_rate_mbit": rate, "placement": placement}
             cal = calibrate(guests, cfg)
             cal_ok = all(M.is_valid_achieved_rate(cal.get(k)) for k in ("lab01_to_lab02_mbps", "lab02_to_lab01_mbps"))
@@ -196,7 +199,7 @@ def main():
             if not cal_ok: row["error"] = "calibration rates missing (see calibration field); not valid evidence of achieved rate"
             led.append({**row, "calibration": cal, "ts_end_utc": utc()})
             if cal_ok:
-                calib.setdefault((placement, rate), []).append(cid)
+                calib.setdefault((placement, rate, delay), []).append(cid)
             continue
         if "rate_mbit" in step and step["rate_mbit"] != current_rate:
             shape(guests, cfg, step["rate_mbit"]); current_rate = step["rate_mbit"]
@@ -213,8 +216,8 @@ def main():
                    "status": "started", "ts_start_utc": utc(), "clock": "collector.monotonic",
                    "condition_label": step["condition_label"], "condition": step.get("condition", {}),
                    "configured_rate_mbit": step.get("rate_mbit"), "placement": placement_val,
-                   "network_profile": {"placement": placement_val, "rate_mbit": step.get("rate_mbit")},
-                   "calibration_refs": list(calib.get((placement_val, step.get("rate_mbit")), [])),
+                   "network_profile": {"placement": placement_val, "rate_mbit": step.get("rate_mbit"), "added_rtt_ms": delay},
+                   "calibration_refs": list(calib.get((placement_val, step.get("rate_mbit"), delay), [])),
                    "stream": step.get("stream", True), "rep": rep}
             led.append(row)
             try:

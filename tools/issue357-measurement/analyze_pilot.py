@@ -55,7 +55,7 @@ def main():
     if a.manifest and not mpath.exists():
         raise SystemExit(f"--manifest given but not found: {mpath} (refusing to silently drop matched claims)")
     manifest_dict = json.loads(mpath.read_text()) if mpath.exists() else None
-    claims = M.build_claims(rows, manifest=manifest_dict)
+    claims = M.build_claims(rows_raw, manifest=manifest_dict)
     if a.comparisons:
         comps = json.loads(Path(a.comparisons).read_text())
     elif isinstance(manifest_dict, dict):
@@ -67,7 +67,7 @@ def main():
     comparison_calibrations = {}
     for c in comps:
         if manifest_dict is not None:
-            evaluation = M.evaluate_calibration(rows, manifest_dict, [c["numerator"], c["denominator"]])
+            evaluation = M.evaluate_calibration(rows_raw, manifest_dict, [c["numerator"], c["denominator"]], stats=stats)
         else:
             evaluation = _manifest_unavailable_evaluation()
         comparison_calibrations[c["id"]] = evaluation
@@ -76,7 +76,7 @@ def main():
     condition_calibrations = {}
     for cond in stats:
         if manifest_dict is not None:
-            condition_calibrations[cond] = M.evaluate_calibration(rows, manifest_dict, [cond])
+            condition_calibrations[cond] = M.evaluate_calibration(rows_raw, manifest_dict, [cond], stats=stats)
         else:
             condition_calibrations[cond] = _manifest_unavailable_evaluation()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)

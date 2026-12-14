@@ -94,8 +94,8 @@ pre-correction definition (first nonempty delta, whitespace-inclusive);
 generated content begins with newlines, per-token deltas were not
 retained, so whitespace-corrected visible time is >= the values above
 and not derivable from the pilot ledger. The corrected definition
-(first non-whitespace delta) applies to future collections. Matched
-claims below are NOT narration-approved in the regenerated ledger
+(first non-whitespace delta) applies to future collections. Shaped
+comparisons below are NOT narration-approved in the regenerated ledger
 because achieved rates are unverified (configured rates only).
 
 Matched claims (generated in `pilot-evidence/claim-ledger.json`):
@@ -244,6 +244,27 @@ reproduction with unchanged medians) and `TestFix1StreamingGaps`
 (whitespace between visible events, leading newlines, consecutive
 whitespace, whitespace-only stream, empty metadata events, single event,
 ordinary visible stream). RED at 041a5f15, GREEN after the correction.
+
+## FIX2 — calibration attribution
+
+FIX1 checked whether a matching calibration existed anywhere in the ledger.
+At `fe5a1350`, removing the pilot calibration rows and appending a successful
+100 Mbps calibration after collection approved both shaped comparisons even
+though no sample referenced it. `TestCalibrationAttribution` reproduces this
+case and the early-reservation/late-completion variant.
+
+Approval now requires a prior successful reference for every contributing
+shaped sample on either side. The analyzer uses the statistic's `source_ids`
+and the raw ledger order, comparing final calibration result to first sample
+entry. Sample and calibration must match the manifest campaign and explicit
+profile, including configured added RTT (`added_rtt_ms`, zero if omitted in
+rate-only v1). A 1000 Mbps calibration at zero delay cannot cover +5 ms.
+The existing pilot collector only shapes rate, so it rejects nonzero delay
+before collection. This correction adds no live delay shaping.
+
+Historical samples have no references. The derived diagnostics identify the
+uncovered samples; the original observations, estimates and historical
+approval decisions are unchanged.
 
 ## Limitations
 

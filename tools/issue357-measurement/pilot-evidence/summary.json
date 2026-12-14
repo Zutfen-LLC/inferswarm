@@ -7,12 +7,14 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -23,12 +25,17 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A020: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A021: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A022: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -141,12 +148,12 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100BS_NS sample inferswarm357-pilot-20261213-A023: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -157,12 +164,14 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A020: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A021: missing calibration_refs",
+     "SPLIT100BS_S sample inferswarm357-pilot-20261213-A022: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -173,12 +182,12 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100_NS sample inferswarm357-pilot-20261213-A018: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }
@@ -189,12 +198,14 @@
     "eligible": false,
     "matched_calibration_ids": [],
     "reasons": [
-     "no successful matched calibration for profile placement=split rate_mbit=100 in campaign inferswarm357-pilot-20261213",
-     "calibration rows for campaign inferswarm357-pilot-20261213 lack explicit network-profile binding for profile placement=split rate_mbit=100: explicit binding (placement and rate_mbit) is required and condition labels are not retroactively assigned"
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A015: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A016: missing calibration_refs",
+     "SPLIT100_S sample inferswarm357-pilot-20261213-A017: missing calibration_refs"
     ],
     "required": true,
     "required_profiles": [
      {
+      "added_rtt_ms": 0,
       "placement": "split",
       "rate_mbit": 100
      }

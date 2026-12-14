@@ -437,6 +437,17 @@ def _fix1_calibration(rate=100, campaign="fix1-campaign", status="valid",
     return row
 
 
+def _with_calibrations(*calibrations):
+    # Put the evidence before the samples and bind it explicitly, so FIX1
+    # negatives still exercise the particular campaign/profile/rate defect.
+    samples = _fix1_samples()
+    for sample in samples:
+        if sample["configured_rate_mbit"] is not None:
+            sample["calibration_refs"] = [c["attempt_id"] for c in calibrations
+                                          if c["condition_label"] == f"CAL-SPLIT{sample['configured_rate_mbit']}"]
+    return [*calibrations, *samples]
+
+
 class TestFix1CalibrationEligibility(unittest.TestCase):
     """F01: calibration evidence must fail closed, bound by campaign+profile."""
 
@@ -459,27 +470,27 @@ class TestFix1CalibrationEligibility(unittest.TestCase):
         self.assertTrue(summary["calibration"]["comparisons"]["K-SPLIT0-REF"]["eligible"])
 
     def test_unrelated_profile_does_not_satisfy(self):
-        rows = _fix1_samples() + [_fix1_calibration(rate=250)]
+        rows = _with_calibrations(_fix1_calibration(rate=250))
         claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
         self.assertFalse(claims["K-BS100"]["approved_for_narration"])   # 250 cal != 100 profile
         self.assertTrue(claims["K-250-UNSHAPED"]["approved_for_narration"])
 
     def test_wrong_campaign_does_not_satisfy(self):
-        rows = _fix1_samples() + [_fix1_calibration(rate=100, campaign="other-campaign")]
+        rows = _with_calibrations(_fix1_calibration(rate=100, campaign="other-campaign"))
         claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
         self.assertFalse(claims["K-BS100"]["approved_for_narration"])
         reasons = " ".join(claims["K-BS100"]["calibration"]["reasons"]).lower()
         self.assertIn("campaign", reasons)
 
     def test_failed_calibration_with_numeric_values_blocks(self):
-        rows = _fix1_samples() + [_fix1_calibration(rate=100, status="failed")]
+        rows = _with_calibrations(_fix1_calibration(rate=100, status="failed"))
         claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
         self.assertFalse(claims["K-BS100"]["approved_for_narration"])
         reasons = " ".join(claims["K-BS100"]["calibration"]["reasons"]).lower()
         self.assertTrue("failed" in reasons or "status" in reasons)
 
     def test_one_missing_direction_blocks_and_names_it(self):
-        rows = _fix1_samples() + [_fix1_calibration(rate=100, rates=(98.5, None))]
+        rows = _with_calibrations(_fix1_calibration(rate=100, rates=(98.5, None)))
         claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
         self.assertFalse(claims["K-BS100"]["approved_for_narration"])
         reasons = " ".join(claims["K-BS100"]["calibration"]["reasons"])
@@ -488,21 +499,21 @@ class TestFix1CalibrationEligibility(unittest.TestCase):
     def test_invalid_numeric_rates_rejected(self):
         for bad in (True, 0, -5, float("nan"), float("inf")):
             with self.subTest(bad=repr(bad)):
-                rows = _fix1_samples() + [_fix1_calibration(rate=100, rates=(bad, 97.25))]
+                rows = _with_calibrations(_fix1_calibration(rate=100, rates=(bad, 97.25)))
                 claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
                 self.assertFalse(claims["K-BS100"]["approved_for_narration"], bad)
                 reasons = " ".join(claims["K-BS100"]["calibration"]["reasons"])
                 self.assertIn("lab01_to_lab02", reasons, bad)
 
     def test_partial_profile_coverage_and_fully_valid_coverage(self):
-        rows = _fix1_samples() + [_fix1_calibration(rate=100)]
+        rows = _with_calibrations(_fix1_calibration(rate=100))
         claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
         self.assertTrue(claims["K-BS100"]["approved_for_narration"])
         self.assertFalse(claims["K-250-UNSHAPED"]["approved_for_narration"])  # 250 uncovered
         self.assertIn("fix1-campaign-CAL100", claims["K-BS100"]["calibration"]["matched_calibration_ids"])
         lim = claims["K-BS100"]["limitations"].lower()
         self.assertIn("achieved", lim); self.assertIn("verified", lim); self.assertIn("configured", lim)
-        rows2 = rows + [_fix1_calibration(rate=250)]
+        rows2 = _with_calibrations(_fix1_calibration(rate=100), _fix1_calibration(rate=250))
         claims2, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows2)
         self.assertTrue(claims2["K-BS100"]["approved_for_narration"])
         self.assertTrue(claims2["K-250-UNSHAPED"]["approved_for_narration"])
@@ -511,7 +522,7 @@ class TestFix1CalibrationEligibility(unittest.TestCase):
     def test_implicit_label_never_retroactively_assigned(self):
         # Historical shape: condition_label CAL-SPLIT100 + numeric rates, but no
         # explicit network-profile binding. Must fail closed.
-        rows = _fix1_samples() + [_fix1_calibration(rate=100, explicit=False)]
+        rows = _with_calibrations(_fix1_calibration(rate=100, explicit=False))
         claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
         self.assertFalse(claims["K-BS100"]["approved_for_narration"])
 
@@ -551,6 +562,109 @@ class TestFix1CalibrationEligibility(unittest.TestCase):
         for needle in ("configured_rate_mbit", "network_profile", "calibration_refs"):
             self.assertIn(needle, src, needle)
         self.assertIn("is_valid_achieved_rate", src)
+
+
+class TestCalibrationAttribution(unittest.TestCase):
+    def test_historical_pilot_and_unreferenced_late_calibration(self):
+        base = ROOT / "tools/issue357-measurement"
+        manifest = json.loads((base / "pilot-manifest.json").read_text())
+        rows = M.read_ledger(base / "pilot-evidence/attempt-ledger.jsonl")
+        late = {"attempt_id": "late", "campaign_id": manifest["campaign_id"],
+                "attempt_kind": "calibration", "condition_label": "CAL-SPLIT100",
+                "network_profile": {"placement": "split", "rate_mbit": 100}, "status": "valid",
+                "calibration": {"lab01_to_lab02_mbps": 95, "lab02_to_lab01_mbps": 95}}
+        altered = [r for r in rows if r.get("attempt_kind") != "calibration"] + [late]
+        for name, ledger in (("historical", rows), ("late", altered)):
+            with self.subTest(ledger=name):
+                claims, _ = _fix1_calibration_eligible_claims(manifest, ledger)
+                shaped = [claims[k] for k in ("K-BS100", "K-100-UNSHAPED")]
+                self.assertEqual([c["approved_for_narration"] for c in shaped], [False, False])
+                for claim in shaped:
+                    self.assertEqual(claim["calibration"]["matched_calibration_ids"], [])
+                    self.assertIn("pct_change", claim["point_estimates"])
+                self.assertTrue(claims["K-SPLIT0-REF"]["approved_for_narration"])
+
+    def test_unrelated_success_cannot_replace_unknown_failed_or_missing_ref(self):
+        good = _fix1_calibration(aid="good")
+        failed = _fix1_calibration(aid="failed", status="failed")
+        for refs in ([], ["unknown"], ["failed"], "good"):
+            with self.subTest(refs=refs):
+                rows = _with_calibrations(good, failed)
+                for row in rows:
+                    if row.get("attempt_kind") == "sample":
+                        row["calibration_refs"] = refs
+                claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+                self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+                self.assertEqual(claims["K-BS100"]["calibration"]["matched_calibration_ids"], [])
+
+    def test_completion_must_precede_sample_even_with_early_reservation(self):
+        cal, *samples = _with_calibrations(_fix1_calibration(aid="later"))
+        reserved = {"attempt_id": "later", "attempt_kind": "reserved", "status": "reserved"}
+        first = next(r for r in samples if r["condition_label"] == "SPLIT100_S")
+        for rows in (samples + [cal], [reserved, dict(first, status="started"), cal, *samples]):
+            with self.subTest(first=rows[0]["attempt_id"]):
+                claims, summary = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+                self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+                self.assertFalse(summary["calibration"]["conditions"]["SPLIT100_S"]["eligible"])
+
+    def test_every_contributor_must_match_but_excluded_rows_do_not_count(self):
+        for changes in ({"calibration_refs": []}, {"campaign_id": "other"},
+                        {"network_profile": {"placement": "split", "rate_mbit": 250}}):
+            with self.subTest(changes=changes):
+                rows = _with_calibrations(_fix1_calibration())
+                sample = next(r for r in rows if r["condition_label"] == "SPLIT100BS_S")
+                sample.update(changes)
+                claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+                self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+                self.assertFalse(claims["C-SPLIT100BS_S"]["approved_for_narration"])
+                self.assertTrue(claims["K-100-UNSHAPED"]["approved_for_narration"])
+                self.assertEqual(claims["C-SPLIT100BS_S"]["median"], 5.0)
+                sample["decode_tok_s"] = None
+                claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+                self.assertTrue(claims["K-BS100"]["approved_for_narration"])
+
+    def test_rate_only_pilot_cannot_silently_record_delay_as_zero(self):
+        import collect_pilot as C
+        for calibration in (True, False):
+            step = {"calibrate": calibration, "condition_label": "split", "rate_mbit": 1000}
+            self.assertEqual(C.validate_plan([dict(step, added_rtt_ms=0)]), [])
+            self.assertTrue(C.validate_plan([dict(step, added_rtt_ms=5)]))
+
+    def test_wrong_rate_even_if_referenced(self):
+        rows = _with_calibrations(_fix1_calibration(rate=250))
+        for sample in rows[1:]:
+            sample["calibration_refs"] = [rows[0]["attempt_id"]]
+        claims, _ = _fix1_calibration_eligible_claims(_fix1_manifest(), rows)
+        self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+        self.assertTrue(claims["K-250-UNSHAPED"]["approved_for_narration"])
+
+    def test_same_rate_different_delay_needs_distinct_prior_references(self):
+        manifest = _fix1_manifest()
+        delays = {"SPLIT100_S": 0, "SPLIT100BS_S": 5}
+        for cond in manifest["conditions"]:
+            if cond["id"] in delays:
+                cond.update(rate_mbit=1000, added_rtt_ms=delays[cond["id"]])
+        zero = _fix1_calibration(rate=1000, aid="zero")
+        delayed = _fix1_calibration(rate=1000, aid="delayed")
+        delayed["network_profile"]["added_rtt_ms"] = 5
+        rows = [zero, delayed, _fix1_calibration(rate=1000, aid="unused"), *_fix1_samples()]
+        for row in rows:
+            if row["condition_label"] in delays:
+                row["configured_rate_mbit"] = 1000
+                row["network_profile"].update(rate_mbit=1000, added_rtt_ms=delays[row["condition_label"]])
+                row["calibration_refs"] = ["zero"]
+        claims, _ = _fix1_calibration_eligible_claims(manifest, rows)
+        self.assertFalse(claims["K-BS100"]["approved_for_narration"])
+        self.assertTrue(claims["K-100-UNSHAPED"]["approved_for_narration"])
+        for row in rows:
+            if row["condition_label"] == "SPLIT100BS_S":
+                row["calibration_refs"] = ["delayed"]
+        claims, summary = _fix1_calibration_eligible_claims(manifest, rows)
+        self.assertTrue(claims["K-BS100"]["approved_for_narration"])
+        evaluation = claims["K-BS100"]["calibration"]
+        self.assertEqual(evaluation, summary["calibration"]["comparisons"]["K-BS100"])
+        self.assertCountEqual(evaluation["matched_calibration_ids"], ["zero", "delayed"])
+        self.assertEqual({p["added_rtt_ms"] for p in evaluation["required_profiles"]}, {0, 5})
 
 
 class TestFix1StreamingGaps(unittest.TestCase):

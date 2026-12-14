@@ -34,14 +34,16 @@ Frozen semantics (see tests/test_issue357_measurement_harness.py):
 - Analysis: per-condition median/min-max only for n>=2 (F07), singleton point
   estimates withheld from narration, matched claims from frozen medians,
   deterministic SVG/CSV charts, generated (never hardcoded) claim text.
-- Calibration eligibility fails closed (FIX1 F01): whether a claim needs
-  calibration is derived from the manifest conditions participating in it
-  (a shaped split-network condition requires it; single/unshaped conditions
-  are calibration-independent). Satisfying evidence must be a successful
-  calibration row for the same campaign with an explicit network-profile
-  binding (`network_profile`/`configured_rate_mbit`/`placement`) matching the
-  required profile and finite, positive, non-bool achieved rates in both
-  directions; condition labels alone never assign evidence retroactively.
+- Calibration eligibility fails closed (FIX1/FIX2): single-machine and
+  unrestricted conditions are independent of calibration. For every shaped
+  sample in the statistic's `source_ids`, `calibration_refs` must list at
+  least one successful calibration ID. Its final ledger row must precede
+  the sample's first row, including reservations. Sample, calibration and
+  manifest must agree on campaign, placement, configured rate and added RTT
+  (`added_rtt_ms`; omitted means zero in rate-only v1). Both achieved rates
+  must be finite, positive numbers, not booleans. The pilot shaper is
+  rate-only and rejects nonzero delay rather than labeling it as applied.
+  Condition labels alone never assign evidence retroactively.
   Missing/failed/incomplete/unrelated/invalid calibration blocks narration
   approval for the affected claims with explicit reasons while preserving
   the numerical estimates, and generated claims distinguish configured rate
