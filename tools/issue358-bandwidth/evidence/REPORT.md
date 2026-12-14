@@ -1,47 +1,37 @@
 # INFERSWARM-358 — Distributed inference bandwidth and latency characterization
 
 Parent #356 · prerequisite #357 via #364 · roadmap #367 · successor #365.
-Sanitized, self-contained research package. Raw private ledger retained
-outside Git; derived artifacts here regenerate from it with one command
-(below). Historical #354/#357 evidence is unchanged.
+The committed sanitized ledger reproduces all 11 generated files. The raw
+private ledger remains outside Git. Historical #354/#357 evidence is unchanged.
 
-## Plain-English summary (for someone on ordinary home networking)
+## What the two CPU guests showed
 
-We ran one small CPU-only model split across two virtual machines on one
-host, and then squeezed the virtual Ethernet link between them down through
-the same steps a home network might impose (Gigabit, 500, 250, 100, 50, 25,
-10 Mbit/s), with the sampler either on the coordinator ("default") or on the
-back-end worker (`-bs`, "backend sampling"). Three findings matter most:
+On a single Proxmox host, backend sampling preserved more decode speed as
+we narrowed the virtual link. At the 100 Mbit/s setting, default sampling
+retained 62.0% of its unrestricted opening speed and backend sampling
+retained 97.9%. At 50 Mbit/s the figures were 45.4% and 93.4%. Each rate
+label describes a configured profile. Receiver goodput is unknown.
 
-1. **Backend sampling is what makes a slow link survivable.** With default
-   sampling every shaped rate lost decode speed; at 100 Mbit/s the worker
-   returned only ~62% of unrestricted decode speed, at 25 Mbit/s ~30%, at
-   10 Mbit/s ~15% (about 1 token/s). With backend sampling the same link
-   held ~98% at 100 Mbit/s, ~93% at 50 Mbit/s, and still ~74% (4.9 tok/s)
-   at 10 Mbit/s.
-2. **But decode speed is not the whole wait.** The prompt itself has to
-   cross the link before the first visible word. At 10 Mbit/s that took
-   ~30 seconds in both modes, so a request felt unusable even when backend
-   sampling kept generation brisk afterwards. At 100 Mbit/s first visible
-   content arrived in ~4.2 s in both modes on clean attempts (backend
-   median is distorted by one post-failure stall; see Limitations)
-3. **A little extra latency is not free.** Adding 5 ms RTT at Gigabit cost
-   backend sampling ~10% decode speed (measured ping 5.46 ms vs 0.30 ms).
-   Ordinary LAN/Wi-Fi hops, VPNs or tunnels that add milliseconds will tax
-   every token round-trip; the default-sampling +5 ms cell is missing
-   (calibration failed closed, see Limitations), so no default-mode latency
-   number is claimed.
+- **Startup can outweigh generation.** At the 10 Mbit/s setting, backend
+  sampling produced 4.93 tokens/s after a 29.9 s median wait for visible
+  content. The high initial return volume warrants investigation in #359.
+  This test used one prompt length and cannot establish why those bytes
+  crossed the link or whether shorter prompts would reduce them.
+- **The 100 Mbit/s backend timings varied sharply.** A082 took 4.132 s
+  to first visible content. A083 failed with a connection reset. A084
+  took 71.966 s. The median of the two valid attempts was 38.049 s.
+  The default median was 4.249 s across three valid attempts.
+- **Latency mattered in the backend test.** At configured Gigabit, decode
+  dropped 9.8% as measured RTT rose from 0.303 to 5.458 ms. The default
+  delayed profile failed calibration. No cross-mode latency comparison
+  is available.
 
-Practical reading: on a wired home Gigabit LAN, backend sampling buys
-~15% over default and loses essentially nothing vs an unshaped virtual
-link. On a 100 Mbit/s link (old switch, powerline adapter having a bad
-day), backend sampling is the difference between degraded and fine.
-Below 50 Mbit/s, start-up (prompt transfer) dominates the wait no matter
-what; keep prompts short or keep the traffic local.
+These results motivate testing a physical home network in #365. They do
+not predict performance on a switch, Wi-Fi, a GPU or a different model.
 
 ## Question and method in brief
 
-Lowest tested Ethernet bandwidth retaining ≥90% (and ≥95%) of unrestricted
+Lowest configured virtual link rate retaining ≥90% (and ≥95%) of unrestricted
 distributed decode performance, independently for default and backend
 sampling; plus the influence of +5 ms RTT, sampler placement, prompt
 processing (prefill) and directional traffic on practical usability.
@@ -77,7 +67,7 @@ processing (prefill) and directional traffic on practical usability.
 
 ## Primary results (median decode tok/s; n = valid/attempted)
 
-| Profile | Default (cfg→achieved Mbit/s) | BE (cfg→achieved) |
+| Configured Mbit/s | Default tok/s (valid/attempted) | Backend tok/s (valid/attempted) |
 |---|---|---|
 | Unrestricted open | 6.627 (3/6*) | 6.630 (3/3) |
 | 1000 | 5.851 (6/6*) | 6.746 (3/3) |
@@ -111,25 +101,36 @@ Selections are among tested rates only — no interpolation. Default
 backend 250 (102.3%) slightly exceeds 1000 (101.7%) — nonmonotonic cells
 are within small-n spread and are shown, not smoothed.
 
-## Calibration evidence (achieved vs configured)
+## Calibration evidence and rate definitions
 
-All profiles calibrated bidirectionally before collection (iperf3 5 s each
-direction + ping 20×2; 0% loss and 0 retransmits on every successful
-calibration). Achieved (both directions, Mbit/s): 1000→960–962;
-500→483–484; 250→243–244; 100→100.0–102.1; 50→53.7–54.1; 25→26.6–27.7;
-10→13.8–15.7 (**netem overshoot at 10 Mbit/s is material: the "10" cells
-ran at ~14–16 Mbit/s achieved** — read their retention with that caveat);
-unrestricted→15.6–23.4 Gbit/s (virtual bridge). Idle RTT at zero added
-delay: 0.30–0.52 ms avg. +5 ms profile (backend): achieved 955/957 Mbit/s,
-ping avg 5.458 ms (added ≈5.15 ms over the 0.30 ms zero-delay baseline at
-the same rate — target met as measured, not assumed). Per-calibration rows
-with qdisc readbacks: `summary.json` → `calibrations`; raw rows in
-`sanitized-ledger.jsonl` (attempt_kind=calibration).
+The 20 successful calibrations used five seconds of iperf3 in each
+direction and 20 pings each way. They recorded zero ping loss and zero
+reported TCP retransmits. Three calibration attempts failed. The collector
+retained iperf3 `end.sum_sent`. All rate fields, including `achieved_*`
+and verified rates in the generated artifacts, describe sender throughput.
+Receiver goodput (`end.sum_received`) is unavailable in this package.
+
+| Configured Mbit/s | Sender range across directions, Mbit/s |
+|---|---|
+| 1000 | 960–962 |
+| 500 | 483–484 |
+| 250 | 243–244 |
+| 100 | 100.0–102.1 |
+| 50 | 53.7–54.1 |
+| 25 | 26.6–27.7 |
+| 10 | 13.8–15.7 |
+
+The discrepancy at 10 Mbit/s remains unexplained. The sender values alone
+cannot establish netem overshoot. Unrestricted sender rates spanned
+15.6–23.4 Gbit/s. Mean idle RTT without added delay ranged from 0.30 to
+0.52 ms. With added delay the backend Gigabit profile recorded 955/957
+Mbit/s sender throughput and 5.458 ms mean forward ping RTT. See
+`summary.json` and the calibration rows in `sanitized-ledger.jsonl`.
 
 ## Headline comparisons (claim ledger, calibration-approved)
 
 - 100 Mbit/s replication: BE 6.491 vs DEF 4.108 tok/s = **+58.0%** at
-  verified achieved ~100 Mbit/s (prior pilot +63.2% was calibration-invalid
+  the 100 Mbit/s setting (prior pilot +63.2% was calibration-invalid
   configured-rate only; the uplift roughly reproduces).
 - Gigabit backend uplift: BE-1000 vs DEF-1000 = **+15.3%** pooled
   (+17.2% against restarted-only DEF-1000 median). Backend sampling still
@@ -138,14 +139,12 @@ with qdisc readbacks: `summary.json` → `calibrations`; raw rows in
   matched 1000 Mbit/s. Default +5 ms: unavailable (see Limitations).
 - Practicality at 25/10 Mbit/s: default decode 1.97/0.97 tok/s with
   13.6 s/31.5 s to first visible content — not interactive. Backend decode
-  5.77/4.93 tok/s (≥87%/74% retention) but 12.8 s/29.9 s to first visible
+  5.77/4.93 tok/s (87.0%/74.4% retention) but 12.8 s/29.9 s to first visible
   content — generation is usable once started; start-up is not.
-- Prefill vs decode: server prompt-processing median grows from ~1.0–1.1 s
-  unrestricted to ~29 s at configured 10 Mbit/s in both modes (prompt
-  traffic ~31–32 MB return fixed cost crosses the shaped link). At low
-  rates the wait is prompt-dominated; at ≥250 Mbit/s decode dominates the
-  remaining time. (Server `timings.prompt_ms`; in-stream prompt end is
-  not observable and is explicit-missing by design.)
+- Server prompt time grew from about 1.0–1.1 s unrestricted to about
+  29 s at the 10 Mbit/s setting. The server timing does not isolate
+  network transfer from processing. The client stream does not directly
+  identify the end of prefill.
 
 ## Network traffic (incremental, diagnostics)
 
@@ -155,18 +154,15 @@ Matched 1-token/64-token pairs at unrestricted (n=2 each), interface bytes:
   (reproduces #354's 995,492 within 0.005%); forward 55,755 B/interval.
   1-token totals: fwd 2.54 MB, return 31.77 MB.
 - Backend: return **1,068 B/interval**; forward **58,022 B/interval**.
-  Backend sampling moves the per-token logits traffic from the return
-  direction to a ~58 KB sampled-token forward message — a ~932× reduction
-  in return bytes per interval (and the observable signature confirming
-  sampler placement on the worker; the server log itself prints no sampler
-  line at this verbosity).
-- Per-64-token-request totals are rate-independent (default return
-  ~94.5 MB, backend return ~30.9 MB at every rate), confirming shaping
-  changes speed, not volume. Total request bytes ≠ incremental decode
-  bytes; the slope above is the incremental figure. A naive
-  bandwidth/bytes-per-token ceiling overpredicts observed low-rate decode
-  (synchronous per-token round-trips serialize both directions), so #359
-  should not reuse it uncritically.
+  Return traffic fell by about 932×. Forward traffic remained similar
+  across modes. The flags and traffic pattern support worker-side
+  sampling. NIC counters cannot identify the tensors or establish that
+  forward bytes carried sampled tokens. The server log did not identify
+  the sampler location at this verbosity.
+- A 64-token request typically returned about 94.5 MB by default and
+  30.9 MB with backend sampling. The one-token observations include all
+  initial request work. Neither their payload nor their dependence on
+  prompt length is established. #359 should measure both directly.
 
 ## Output correctness
 
@@ -200,13 +196,14 @@ independently recomputed from raw timings with identical results.
   remediated before collection; recorded in the private infra log.
   Root cause undetermined.
 - Small n (target 3/cell; two cells n=2 valid). Ratios carry no CI.
-  Opening/closing drift (−8.6% default, −2.6% backend) bounds run-to-run
-  drift; default-mode shaping penalties near Gigabit (~12%) exceed drift
-  but the mechanism (netem pacing vs virtual-link artifact) is unresolved.
-- Shaping is guest-egress netem on one isolated virtual bridge — not
-  physical NIC/switch/Ethernet behaviour, and at configured 10 Mbit/s the
-  achieved rate overshot to ~14–16 Mbit/s. Do not transfer thresholds to
-  physical links, GPUs or larger models without recalibration (#365).
+  Default ran first with descending rates, backend second with ascending
+  rates. Reversing the rate order leaves mode confounded with run order.
+  Closing drift was −8.6% and −2.6% respectively. These observations do
+  not bound variation within either block. The cause of the default
+  Gigabit change remains unresolved.
+- Both guests used one isolated virtual bridge. Recalibrate physical paths
+  separately and collect both iperf3 sender and receiver summaries.
+
 - SSE delivery times are collector receipt times, not physical display
   timing or guaranteed per-token timing; content-event gaps may coalesce
   or split tokens. Host per-VM physical storage attribution unsupported
@@ -234,34 +231,20 @@ equivalent hardware, check achieved link rate and sampler placement first.
 
 ## #365 handoff (Qwen3.8-Flash-Next heterogeneous study)
 
-- Defensible Gigabit assumptions: backend sampling at ~960 Mbit/s achieved
-  retained ≥100% of its own unrestricted opening here and beat default by
-  ~15%; default sampling lost ~12% merely from shaped-Gigabit netem —
-  recalibrate the physical path and do not assume shaped-virtual equals
-  physical.
-- Sampler placement: `-bs` effect is observable as the return-traffic
-  collapse (~995 KB → ~1 KB per decode interval). Verify placement by
-  traffic signature + flags, not log lines (none printed at this verbosity).
-- Instrumentation: reuse collect358/analyze358 shape — per-profile
-  bidirectional calibration with prior-reference attribution, qdisc
-  readback, achieved-rate reporting (watch low-rate netem overshoot),
-  1/64-token diagnostics per mode, server prompt_ms separate from
-  first-visible, explicit missing reasons, fail-closed on calibration.
-- Latency sensitivity: +5 ms RTT at Gigabit cost backend decode ~10%
-  (one mode measured; default-mode cell missing). Budget RTT explicitly
-  for strata01→worker paths.
-- Traffic hypotheses to revalidate: B(N)=B1+(N−1)D per direction/mode with
-  D from diagnostics; fixed prompt return ~31–32 MB (default) / ~30.8 MB
-  (backend) for this 20-token prompt dominates low-rate start-up.
-- Unknowns for Qwen3.8: everything model-specific — per-token byte volumes
-  for a different architecture/placement, GPU coordinator RTT coupling,
-  whether output projection stays local, and physical-Gigabit contention
-  with two workers sharing an uplink. Treat VM curves as reference only.
+- Use the VM results as comparison points only. Measure each physical
+  path and the shared uplink with both workers active. Record both ends
+  of each transfer, per-hop RTT, retransmits and placement evidence.
+- Repeat matched 1/64-token diagnostics by direction and sampler mode.
+  Estimate incremental bytes as (B64 − B1) / 63. Measure initial traffic
+  separately. Verify output placement and sampler execution independently
+  where possible. Keep unresolved payload identities explicit.
+- Compare the incremental cost of the second worker. Do not apply the
+  observed 9.8% latency penalty as a per-hop constant.
 
 ## Reproduction
 
-Offline (from the raw private ledger):
-`python3 tools/issue358-bandwidth/analyze358.py --ledger <attempt-ledger.jsonl> --out <outdir>`
+From the repository root using the committed ledger:
+`python3 tools/issue358-bandwidth/analyze358.py --ledger tools/issue358-bandwidth/evidence/sanitized-ledger.jsonl --out /tmp/issue358-replay`
 Tests: `python3 -m unittest tests.test_issue358_bandwidth_latency
 tests.test_issue357_measurement_harness tests.test_issue354_evidence_correction`
 (98 tests: 86 prior + 12 new; regeneration verified byte-identical across
