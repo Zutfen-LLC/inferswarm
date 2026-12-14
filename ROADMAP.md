@@ -23,6 +23,18 @@ protocol, or telemetry schema prematurely.
 
 ---
 
+## Commodity hardware research queue
+
+After [#357](https://github.com/Zutfen-LLC/inferswarm/issues/357) validates collection, run these experiments in order.
+
+1. [#358](https://github.com/Zutfen-LLC/inferswarm/issues/358) measures Qwen4 sampling across bandwidth and latency profiles on two CPU guests.
+2. [#365](https://github.com/Zutfen-LLC/inferswarm/issues/365) follows immediately. Test Qwen3.8-Flash-Next Q4 on a 64 GiB host-memory budget with one RTX 3090 and zero, one or two 48 GiB CPU guests over physical Gigabit Ethernet. Both guests share one physical host. Compare usable capacity, paging, first visible response and sustained generation against local controls. Record what each additional worker contributes.
+3. Resume [#359](https://github.com/Zutfen-LLC/inferswarm/issues/359) and the remaining [#356](https://github.com/Zutfen-LLC/inferswarm/issues/356) Qwen4 studies after the Q4 pilot reports results or a blocker.
+
+Use the pilot to decide whether to run [#366](https://github.com/Zutfen-LLC/inferswarm/issues/366). Compare the same second physical worker with its RTX 3060 12 GB disabled and enabled. This follow-up does not block #359.
+
+Keep the two model series separate. Prepare reproducible community evidence including placement, prompts, commands, timings, failures and limits. This sequence sets research priority only. Service downtime, hardware execution, publication and runtime qualification remain separate decisions.
+
 ## Completed foundation
 
 ### Phase 0 — baseline and routing evidence — COMPLETE
