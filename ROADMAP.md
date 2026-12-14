@@ -25,7 +25,7 @@ protocol, or telemetry schema prematurely.
 
 ## Commodity hardware research queue
 
-After [#357](https://github.com/Zutfen-LLC/inferswarm/issues/357) validates collection, run these experiments in order.
+With [#357](https://github.com/Zutfen-LLC/inferswarm/issues/357) accepted, run these experiments in order.
 
 1. [#358](https://github.com/Zutfen-LLC/inferswarm/issues/358) measures Qwen4 sampling across bandwidth and latency profiles on two CPU guests.
 2. [#365](https://github.com/Zutfen-LLC/inferswarm/issues/365) follows immediately. Test Qwen3.8-Flash-Next Q4 on a 64 GiB host-memory budget with one RTX 3090 and zero, one or two 48 GiB CPU guests over physical Gigabit Ethernet. Both guests share one physical host. Compare usable capacity, paging, first visible response and sustained generation against local controls. Record what each additional worker contributes.
@@ -34,6 +34,15 @@ After [#357](https://github.com/Zutfen-LLC/inferswarm/issues/357) validates coll
 Use the pilot to decide whether to run [#366](https://github.com/Zutfen-LLC/inferswarm/issues/366). Compare the same second physical worker with its RTX 3060 12 GB disabled and enabled. This follow-up does not block #359.
 
 Keep the two model series separate. Prepare reproducible community evidence including placement, prompts, commands, timings, failures and limits. This sequence sets research priority only. Service downtime, hardware execution, publication and runtime qualification remain separate decisions.
+
+### PCIe bandwidth and placement research
+
+This track leaves the #358 → #365 → #359 order unchanged.
+
+- [#368](https://github.com/Zutfen-LLC/inferswarm/issues/368) measures how narrower PCIe links affect the same GPU and layer placement. Compare resident execution with repeated weight transfers. Then test an actual mining motherboard with 4–8 GB cards on x1 risers. Measure shared uplink contention as cards are added. Report which larger models become usable, the wait for first output and sustained generation speed against single-card plus RAM controls.
+- [#369](https://github.com/Zutfen-LLC/inferswarm/issues/369) uses measured PCIe and Ethernet paths to rank legal placements offline. Account for local residency, per-device memory overhead, transfer frequency, host staging and shared bottlenecks. Explain when the planner should use a small card for resident layers, assign another role or leave it idle. Validate predictions on held-out runs before proposing runtime adoption.
+
+Keep hardware execution and cache-only donation [#306](https://github.com/Zutfen-LLC/inferswarm/issues/306) separate. Nominal lane speed alone establishes neither usable capacity nor inference performance.
 
 ## Completed foundation
 
