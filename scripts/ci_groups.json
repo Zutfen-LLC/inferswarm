@@ -244,7 +244,8 @@
     "test_cross_cutting_smoke",
     "test_ci_test_retention",
     "test_issue354_evidence_correction",
-    "test_issue357_measurement_harness"
+    "test_issue357_measurement_harness",
+    "test_issue358_bandwidth_latency"
    ]
   }
  },
@@ -1951,6 +1952,9 @@
   "tests/test_issue357_measurement_harness.py": [
    "repo-integrity"
   ],
+  "tests/test_issue358_bandwidth_latency.py": [
+   "repo-integrity"
+  ],
   "tests/test_moe_native_cache.py": [
    "moe-overlap-prototype"
   ],
@@ -1973,6 +1977,9 @@
    "issue-99-103"
   ],
   "tools/issue357-measurement/": [
+   "repo-integrity"
+  ],
+  "tools/issue358-bandwidth/": [
    "repo-integrity"
   ],
   "tools/moe-overlap/": [
