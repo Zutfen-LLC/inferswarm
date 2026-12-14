@@ -1,0 +1,117 @@
+{
+ "schema_version": 1,
+ "campaign_id": "inferswarm358-bandwidth-20261214",
+ "issue": "Zutfen-LLC/inferswarm#358",
+ "parent": "#356",
+ "prerequisite": "#357 via #364",
+ "roadmap": "#367",
+ "successor": "#365",
+ "workload": {
+  "prompt": "What is 37 + 48? Answer with only the resulting number, nothing else.",
+  "prompt_sha256": "4f12c77c7b5c9777bb6c9fb4482846d0291991a47b6ca7e00b7a9c40829cfe32",
+  "prompt_token_ids": {
+   "value": null,
+   "missing_reason": "token IDs recorded at runtime from server response when present; manifest pins prompt bytes/hash (#354: 20 tokens)"
+  },
+  "max_tokens": 64,
+  "sampling": {
+   "temperature": 0,
+   "top_p": 1,
+   "seed": 354,
+   "ignore_eos": true,
+   "cache_prompt": false
+  }
+ },
+ "model": {
+  "repo": "Xylolabs/Qwen4-35B-A3B-GGUF",
+  "revision": "a35c2735aae6bc52f038dd1cbc33aa417c596224",
+  "file": "Qwen4-35B-A3B-Q4_K_M.gguf",
+  "bytes": 35173707360,
+  "sha256": "f407d44ed39ee70442c97ca9b37d7f6594427562114ac562631562214367a752"
+ },
+ "build": {
+  "llama_cpp": "b12969",
+  "llama_cpp_commit": "74e7f44650e264c311e777cd894e24f9847dc050",
+  "llama_server_sha256": "7d9bc975261b05d8e3c7f318aa5ebcdf91627a684f71f6bbe20d003864c81d78",
+  "ggml_rpc_server_sha256": "eafae0868fb76ed5b273723db02123496f986437f5242fff1c827331f295052b"
+ },
+ "conditions": [
+  {"id": "DEF-UNR-OPEN", "placement": "split", "rate_mbit": null, "added_rtt_ms": 0, "backend_sampling": false, "stream": true},
+  {"id": "DEF-1000", "placement": "split", "rate_mbit": 1000, "added_rtt_ms": 0, "backend_sampling": false, "stream": true},
+  {"id": "DEF-500", "placement": "split", "rate_mbit": 500, "added_rtt_ms": 0, "backend_sampling": false, "stream": true},
+  {"id": "DEF-250", "placement": "split", "rate_mbit": 250, "added_rtt_ms": 0, "backend_sampling": false, "stream": true},
+  {"id": "DEF-100", "placement": "split", "rate_mbit": 100, "added_rtt_ms": 0, "backend_sampling": false, "stream": true},
+  {"id": "DEF-50", "placement": "split", "rate_mbit": 50, "added_rtt_ms": 0, "backend_sampling": false, "stream": true},
+  {"id": "DEF-25", "placement": "split", "rate_mbit": 25, "added_rtt_ms": 0, "backend_sampling": false, "stream": true},
+  {"id": "DEF-10", "placement": "split", "rate_mbit": 10, "added_rtt_ms": 0, "backend_sampling": false, "stream": true},
+  {"id": "DEF-1000-D5", "placement": "split", "rate_mbit": 1000, "added_rtt_ms": 5, "backend_sampling": false, "stream": true},
+  {"id": "DEF-UNR-CLOSE", "placement": "split", "rate_mbit": null, "added_rtt_ms": 0, "backend_sampling": false, "stream": true},
+  {"id": "BE-UNR-OPEN", "placement": "split", "rate_mbit": null, "added_rtt_ms": 0, "backend_sampling": true, "stream": true},
+  {"id": "BE-1000", "placement": "split", "rate_mbit": 1000, "added_rtt_ms": 0, "backend_sampling": true, "stream": true},
+  {"id": "BE-500", "placement": "split", "rate_mbit": 500, "added_rtt_ms": 0, "backend_sampling": true, "stream": true},
+  {"id": "BE-250", "placement": "split", "rate_mbit": 250, "added_rtt_ms": 0, "backend_sampling": true, "stream": true},
+  {"id": "BE-100", "placement": "split", "rate_mbit": 100, "added_rtt_ms": 0, "backend_sampling": true, "stream": true},
+  {"id": "BE-50", "placement": "split", "rate_mbit": 50, "added_rtt_ms": 0, "backend_sampling": true, "stream": true},
+  {"id": "BE-25", "placement": "split", "rate_mbit": 25, "added_rtt_ms": 0, "backend_sampling": true, "stream": true},
+  {"id": "BE-10", "placement": "split", "rate_mbit": 10, "added_rtt_ms": 0, "backend_sampling": true, "stream": true},
+  {"id": "BE-1000-D5", "placement": "split", "rate_mbit": 1000, "added_rtt_ms": 5, "backend_sampling": true, "stream": true},
+  {"id": "BE-UNR-CLOSE", "placement": "split", "rate_mbit": null, "added_rtt_ms": 0, "backend_sampling": true, "stream": true}
+ ],
+ "comparisons": [
+  {"id": "R-DEF-1000", "label": "DEF-1000 retention vs DEF-UNR-OPEN", "numerator": "DEF-1000", "denominator": "DEF-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-DEF-500", "label": "DEF-500 retention vs DEF-UNR-OPEN", "numerator": "DEF-500", "denominator": "DEF-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-DEF-250", "label": "DEF-250 retention vs DEF-UNR-OPEN", "numerator": "DEF-250", "denominator": "DEF-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-DEF-100", "label": "DEF-100 retention vs DEF-UNR-OPEN", "numerator": "DEF-100", "denominator": "DEF-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-DEF-50", "label": "DEF-50 retention vs DEF-UNR-OPEN", "numerator": "DEF-50", "denominator": "DEF-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-DEF-25", "label": "DEF-25 retention vs DEF-UNR-OPEN", "numerator": "DEF-25", "denominator": "DEF-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-DEF-10", "label": "DEF-10 retention vs DEF-UNR-OPEN", "numerator": "DEF-10", "denominator": "DEF-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-DEF-1000-D5", "label": "DEF-1000-D5 retention vs DEF-UNR-OPEN", "numerator": "DEF-1000-D5", "denominator": "DEF-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-BE-1000", "label": "BE-1000 retention vs BE-UNR-OPEN", "numerator": "BE-1000", "denominator": "BE-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-BE-500", "label": "BE-500 retention vs BE-UNR-OPEN", "numerator": "BE-500", "denominator": "BE-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-BE-250", "label": "BE-250 retention vs BE-UNR-OPEN", "numerator": "BE-250", "denominator": "BE-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-BE-100", "label": "BE-100 retention vs BE-UNR-OPEN", "numerator": "BE-100", "denominator": "BE-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-BE-50", "label": "BE-50 retention vs BE-UNR-OPEN", "numerator": "BE-50", "denominator": "BE-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-BE-25", "label": "BE-25 retention vs BE-UNR-OPEN", "numerator": "BE-25", "denominator": "BE-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-BE-10", "label": "BE-10 retention vs BE-UNR-OPEN", "numerator": "BE-10", "denominator": "BE-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "R-BE-1000-D5", "label": "BE-1000-D5 retention vs BE-UNR-OPEN", "numerator": "BE-1000-D5", "denominator": "BE-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (retention)"},
+  {"id": "DRIFT-DEF", "label": "DEF-UNR-CLOSE drift vs DEF-UNR-OPEN", "numerator": "DEF-UNR-CLOSE", "denominator": "DEF-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (closing drift, reported separately, never pooled)"},
+  {"id": "DRIFT-BE", "label": "BE-UNR-CLOSE drift vs BE-UNR-OPEN", "numerator": "BE-UNR-CLOSE", "denominator": "BE-UNR-OPEN", "metric": "decode_tok_s", "formula": "100*median_num/median_den (closing drift, reported separately, never pooled)"},
+  {"id": "K-BE-1000", "label": "BE-1000 vs DEF-1000 (backend sampling at Gigabit)", "numerator": "BE-1000", "denominator": "DEF-1000", "metric": "decode_tok_s", "formula": "100*(median_num-median_den)/median_den"},
+  {"id": "K-BE-500", "label": "BE-500 vs DEF-500", "numerator": "BE-500", "denominator": "DEF-500", "metric": "decode_tok_s", "formula": "100*(median_num-median_den)/median_den"},
+  {"id": "K-BE-250", "label": "BE-250 vs DEF-250", "numerator": "BE-250", "denominator": "DEF-250", "metric": "decode_tok_s", "formula": "100*(median_num-median_den)/median_den"},
+  {"id": "K-BE-100", "label": "BE-100 vs DEF-100 (replication of prior ~60-63% configured-100Mbps uplift)", "numerator": "BE-100", "denominator": "DEF-100", "metric": "decode_tok_s", "formula": "100*(median_num-median_den)/median_den"},
+  {"id": "K-BE-50", "label": "BE-50 vs DEF-50", "numerator": "BE-50", "denominator": "DEF-50", "metric": "decode_tok_s", "formula": "100*(median_num-median_den)/median_den"},
+  {"id": "K-BE-25", "label": "BE-25 vs DEF-25", "numerator": "BE-25", "denominator": "DEF-25", "metric": "decode_tok_s", "formula": "100*(median_num-median_den)/median_den"},
+  {"id": "K-BE-10", "label": "BE-10 vs DEF-10", "numerator": "BE-10", "denominator": "DEF-10", "metric": "decode_tok_s", "formula": "100*(median_num-median_den)/median_den"},
+  {"id": "K-BE-1000-D5", "label": "BE-1000-D5 vs DEF-1000-D5", "numerator": "BE-1000-D5", "denominator": "DEF-1000-D5", "metric": "decode_tok_s", "formula": "100*(median_num-median_den)/median_den"},
+  {"id": "K-LAT-DEF", "label": "DEF-1000-D5 vs DEF-1000 (matched +5ms RTT effect, default)", "numerator": "DEF-1000-D5", "denominator": "DEF-1000", "metric": "decode_tok_s", "formula": "100*(median_num-median_den)/median_den"},
+  {"id": "K-LAT-BE", "label": "BE-1000-D5 vs BE-1000 (matched +5ms RTT effect, backend)", "numerator": "BE-1000-D5", "denominator": "BE-1000", "metric": "decode_tok_s", "formula": "100*(median_num-median_den)/median_den"}
+ ],
+ "repetitions_per_cell": 3,
+ "order": "Frozen before timing. Two server lifecycles (mode switch requires llama-server restart with -bs). Default block: unrestricted-open, diagnostics, 1000,500,250,100,50,25,10 descending, 1000+5ms immediately after 1000 zero-delay, unrestricted-close. Backend block: unrestricted-open, diagnostics, 10,25,50,100,250,500,1000 ascending (reversed rate order vs default block to counterbalance fast-to-slow ordering), 1000+5ms immediately after 1000 zero-delay, unrestricted-close. One warmup per server lifecycle, retained separately. Opening/closing controls never pooled. Rate order within each mode is systematic but reversed across modes; opening/closing brackets estimate drift.",
+ "stop_rules": [
+  "guest swap_used_mb>0 before an attempt: record and stop collection",
+  "host available memory <80 GiB",
+  "isolation loss, shaping applied to non-data NIC, or qdisc readback mismatch",
+  "calibration failure for a profile: that profile's samples are not collected under a failed calibration; failure retained",
+  "live budget: no new attempt after 110 min from first VM startup; final 10 min reserved for restoration/shutdown",
+  "counter reset: record explicit missing, do not fabricate"
+ ],
+ "exclusions": "warmup/diagnostic/calibration/failed attempts retained in ledger, excluded from timed medians",
+ "cache_definitions": {
+  "cold_verified": "guest disk cache dropped inside guest AND host cache verified cold",
+  "guest_cold_host_unverified": "guest-local reset only",
+  "warm_reuse": "process restart with verified warm state",
+  "unknown": "state not established; default for timed cells (servers freshly loaded, one warmup each)"
+ },
+ "primary_metrics": [
+  "decode_tok_s",
+  "first_visible_s",
+  "completion_s",
+  "wall_s",
+  "prompt_processing_s"
+ ],
+ "time_budget_minutes": 120,
+ "shaping": "Guest-local tc netem on data NIC egress in BOTH guests, identical mechanism for every shaped profile: netem rate <R>mbit delay <added_rtt_ms/2>ms (delay omitted at zero added RTT). Symmetric because each guest shapes its own egress. Achieved rate/RTT verified by bidirectional iperf3 + ping + qdisc readback before each block, outside timed inference. Unrestricted = no qdisc.",
+ "safety": "Guest-local shaping only on data NIC; no host bridge/cache changes beyond bringing the existing isolated lab bridge up; VMs powered off at end, disks retained; no strata01 access"
+}
